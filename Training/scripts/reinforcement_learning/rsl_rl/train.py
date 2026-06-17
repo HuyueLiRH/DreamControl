@@ -27,6 +27,12 @@ parser.add_argument("--task", type=str, default=None, help="Name of the task.")
 parser.add_argument("--seed", type=int, default=None, help="Seed used for the environment")
 parser.add_argument("--max_iterations", type=int, default=5000, help="RL Policy training iterations.")
 parser.add_argument(
+    "--no_init_at_random_ep_len",
+    action="store_true",
+    default=False,
+    help="Start rollouts at episode phase zero instead of randomizing initial episode lengths.",
+)
+parser.add_argument(
     "--reset_optimizer_on_resume",
     action="store_true",
     default=False,
@@ -235,6 +241,8 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     if agent_cfg.run_name:
         log_dir += f"_{agent_cfg.run_name}"
     log_dir = os.path.join(log_root_path, log_dir)
+    init_at_random_ep_len = not args_cli.no_init_at_random_ep_len
+    print(f"[INFO]: RSL-RL init_at_random_ep_len={init_at_random_ep_len}")
 
     # create isaac environment
     env = gym.make(args_cli.task, cfg=env_cfg, render_mode="rgb_array" if args_cli.video else None)
@@ -296,9 +304,12 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     dump_yaml(os.path.join(log_dir, "params", "agent.yaml"), agent_cfg)
     dump_pickle(os.path.join(log_dir, "params", "env.pkl"), env_cfg)
     dump_pickle(os.path.join(log_dir, "params", "agent.pkl"), agent_cfg)
+    os.makedirs(os.path.join(log_dir, "params"), exist_ok=True)
+    with open(os.path.join(log_dir, "params", "init_at_random_ep_len.txt"), "w", encoding="utf-8") as file:
+        file.write(f"{init_at_random_ep_len}\n")
     # import pdb; pdb.set_trace()
     # run training
-    runner.learn(num_learning_iterations=agent_cfg.max_iterations, init_at_random_ep_len=True)
+    runner.learn(num_learning_iterations=agent_cfg.max_iterations, init_at_random_ep_len=init_at_random_ep_len)
 
     # close the simulator
     env.close()

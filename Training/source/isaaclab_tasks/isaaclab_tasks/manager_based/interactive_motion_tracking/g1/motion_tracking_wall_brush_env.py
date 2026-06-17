@@ -2,18 +2,21 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 from isaaclab.managers import EventTermCfg as EventTerm
+from isaaclab.managers import CurriculumTermCfg as CurrTerm
 from isaaclab.managers import ObservationGroupCfg as ObsGroup
 from isaaclab.managers import ObservationTermCfg as ObsTerm
 from isaaclab.managers import RewardTermCfg as RewTerm
 from isaaclab.managers import SceneEntityCfg
 from isaaclab.managers import TerminationTermCfg as DoneTerm
 from isaaclab.managers.action_manager import ActionTerm, ActionTermCfg
+from isaaclab.actuators import ImplicitActuatorCfg
 from isaaclab.utils import configclass
 from isaaclab.utils.noise import AdditiveUniformNoiseCfg as Unoise
 from isaaclab.envs.mdp.actions.joint_actions import JointPositionAction
 import isaaclab.sim as sim_utils
 import isaaclab.utils.math as math_utils
 import isaaclab_tasks.manager_based.locomotion.velocity.mdp as mdp
+import os
 import torch
 
 from isaaclab.assets import Articulation, AssetBaseCfg
@@ -43,7 +46,7 @@ from isaaclab_tasks.utils.motion_lib.motion_lib_base import JointNamesOrder, Joi
 
 
 VISUALIZE_MARKERS = False
-BRUSH_LINK = "right_hand_index_1_link"
+BRUSH_LINK = "right_hand_middle_0_link"
 TORSO_HEAD_LINKS = [
     "pelvis",
     "waist_yaw_link",
@@ -122,8 +125,95 @@ LEG_LINKS = [
     "right_ankle_pitch_link",
     "right_ankle_roll_link",
 ]
+G1_INSPIRE_WHOLEBODY_USD_ENV = "G1_INSPIRE_WHOLEBODY_USD"
+G1_INSPIRE_WHOLEBODY_DEFAULT_USD_PATH = (
+    "/project/huyue/src/unitree_sim_isaaclab_assets/assets/robots/"
+    "g1-29dof_wholebody_inspire/g1_29dof_with_inspire_rev_1_0.usd"
+)
+G1_INSPIRE_WHOLEBODY_BRUSH_LINK = "R_middle_proximal"
+G1_INSPIRE_LEFT_HAND_LINKS = [
+    "left_wrist_roll_link",
+    "left_wrist_pitch_link",
+    "left_wrist_yaw_link",
+    "L_index_proximal",
+    "L_index_intermediate",
+    "L_middle_proximal",
+    "L_middle_intermediate",
+    "L_pinky_proximal",
+    "L_pinky_intermediate",
+    "L_ring_proximal",
+    "L_ring_intermediate",
+    "L_thumb_proximal_base",
+    "L_thumb_proximal",
+    "L_thumb_intermediate",
+    "L_thumb_distal",
+]
+G1_INSPIRE_RIGHT_HAND_LINKS = [
+    "right_wrist_roll_link",
+    "right_wrist_pitch_link",
+    "right_wrist_yaw_link",
+    "R_index_proximal",
+    "R_index_intermediate",
+    "R_middle_proximal",
+    "R_middle_intermediate",
+    "R_pinky_proximal",
+    "R_pinky_intermediate",
+    "R_ring_proximal",
+    "R_ring_intermediate",
+    "R_thumb_proximal_base",
+    "R_thumb_proximal",
+    "R_thumb_intermediate",
+    "R_thumb_distal",
+]
+G1_INSPIRE_RIGHT_HAND_NONBRUSH_LINKS = [
+    link for link in G1_INSPIRE_RIGHT_HAND_LINKS if link != G1_INSPIRE_WHOLEBODY_BRUSH_LINK
+]
+G1_INSPIRE_LEFT_ARM_LINKS = [
+    "left_shoulder_pitch_link",
+    "left_shoulder_roll_link",
+    "left_shoulder_yaw_link",
+    "left_elbow_link",
+    *G1_INSPIRE_LEFT_HAND_LINKS,
+]
+G1_INSPIRE_NONBRUSH_LINKS = TORSO_HEAD_LINKS + G1_INSPIRE_LEFT_ARM_LINKS + RIGHT_NONHAND_ARM_LINKS + LEG_LINKS
 NONBRUSH_LINKS = TORSO_HEAD_LINKS + LEFT_ARM_LINKS + RIGHT_NONHAND_ARM_LINKS + LEG_LINKS
 ILLEGAL_WALL_CONTACT_LINKS = NONBRUSH_LINKS
+
+
+def _g1_inspire_wholebody_usd_path() -> str:
+    return os.environ.get(G1_INSPIRE_WHOLEBODY_USD_ENV, G1_INSPIRE_WHOLEBODY_DEFAULT_USD_PATH)
+
+
+KIMODO_G1SKEL34_USD_ENV = "KIMODO_G1SKEL34_USD"
+KIMODO_G1SKEL34_DEFAULT_USD_PATH = (
+    "HumanoidVerse/humanoidverse/data/robots/g1/"
+    "g1_kimodo_g1skel34_robot_only_collision_attached.usd"
+)
+KIMODO_BRUSH_LINK = "right_" "wrist_yaw_link"
+KIMODO_LEFT_ARM_LINKS = [
+    "left_shoulder_pitch_link",
+    "left_shoulder_roll_link",
+    "left_shoulder_yaw_link",
+    "left_elbow_link",
+    "left_wrist_roll_link",
+    "left_wrist_pitch_link",
+    "left_wrist_yaw_link",
+]
+KIMODO_RIGHT_NONBRUSH_ARM_LINKS = [
+    "right_shoulder_pitch_link",
+    "right_shoulder_roll_link",
+    "right_shoulder_yaw_link",
+    "right_elbow_link",
+    "right_wrist_roll_link",
+    "right_wrist_pitch_link",
+]
+KIMODO_NONBRUSH_LINKS = TORSO_HEAD_LINKS + KIMODO_LEFT_ARM_LINKS + KIMODO_RIGHT_NONBRUSH_ARM_LINKS + LEG_LINKS
+
+
+def _kimodo_g1skel34_usd_path() -> str:
+    return os.environ.get(KIMODO_G1SKEL34_USD_ENV, KIMODO_G1SKEL34_DEFAULT_USD_PATH)
+
+
 SELF_COLLISION_PAIR_GROUPS = [
     ("right_hand_torso", RIGHT_HAND_LINKS, TORSO_HEAD_LINKS, 0.075),
     ("left_hand_torso", LEFT_HAND_LINKS, TORSO_HEAD_LINKS, 0.075),
@@ -284,8 +374,11 @@ AGILE_TEACHER_JOINT_OBS_ORDER = [
     "right_wrist_yaw_joint",
 ]
 AGILE_TEACHER_POLICY_PATH = (
-    "/root/autodl-tmp/WBC-AGILE/agile/data/policy/velocity_height_g1/"
-    "unitree_g1_velocity_height_teacher.pt"
+    os.environ.get(
+        "AGILE_TEACHER_POLICY_PATH",
+        "/root/autodl-tmp/WBC-AGILE/agile/data/policy/velocity_height_g1/"
+        "unitree_g1_velocity_height_teacher.pt",
+    )
 )
 AGILE_LOWER_BODY_POLICY_OUTPUT_SCALE_ORDERED = [
     0.5475464463233948,
@@ -542,11 +635,22 @@ class WallBrushMotionResidualJointPositionAction(JointPositionAction):
 
     def __init__(self, cfg, env):
         super().__init__(cfg, env)
-        missing = [name for name in self._joint_names if name not in JointNamesOrder]
-        if missing:
-            raise ValueError(f"Wall-brush residual action joints must be in JointNamesOrder. Missing: {missing}")
+        motion_joint_action_ids = []
+        motion_joint_order_ids = []
+        self._missing_motion_reference_joint_names = []
+        for action_id, name in enumerate(self._joint_names):
+            if name in JointNamesOrder:
+                motion_joint_action_ids.append(action_id)
+                motion_joint_order_ids.append(JointNamesOrder.index(name))
+            else:
+                self._missing_motion_reference_joint_names.append(name)
+        if not motion_joint_action_ids:
+            raise ValueError(
+                "Wall-brush residual action requires at least one joint that exists in the motion prior order."
+            )
+        self._motion_joint_action_ids = torch.tensor(motion_joint_action_ids, device=self.device, dtype=torch.long)
         self._motion_joint_order_ids = torch.tensor(
-            [JointNamesOrder.index(name) for name in self._joint_names], device=self.device, dtype=torch.long
+            motion_joint_order_ids, device=self.device, dtype=torch.long
         )
 
     def _reference_joint_pos(self) -> torch.Tensor:
@@ -557,7 +661,9 @@ class WallBrushMotionResidualJointPositionAction(JointPositionAction):
             motion_res = _motion_state(self._env, getattr(self.cfg, "reference_time_offset", 0.0))
         if motion_res is None:
             return self._asset.data.default_joint_pos[:, self._joint_ids]
-        return motion_res["dof_pos"][:, self._motion_joint_order_ids]
+        reference = self._asset.data.default_joint_pos[:, self._joint_ids].clone()
+        reference[:, self._motion_joint_action_ids] = motion_res["dof_pos"][:, self._motion_joint_order_ids]
+        return reference
 
     def process_actions(self, actions: torch.Tensor):
         self._raw_actions[:] = actions
@@ -750,6 +856,170 @@ def reset_wall_brush_smoothness_buffers(env, env_ids: torch.Tensor):
         env.wall_brush_action_delta_valid[env_ids] = False
 
 
+def _root_pos_local(env, asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")) -> torch.Tensor:
+    asset: Articulation = env.scene[asset_cfg.name]
+    return asset.data.root_pos_w - env.scene.env_origins
+
+
+def _base_to_wall_distance(env, motion_res: dict, asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")) -> torch.Tensor:
+    root_pos = _root_pos_local(env, asset_cfg)
+    return motion_res["wall_mid"][:, 0] - root_pos[:, 0]
+
+
+def _hand_target_error(env, asset_cfg: SceneEntityCfg, motion_res: dict) -> torch.Tensor:
+    tip = _brush_tip_pos(env, asset_cfg, motion_res)
+    return torch.norm(tip - motion_res["brush_tip_pos"], dim=1)
+
+
+def _ensure_wall_brush_no_retreat_buffers(env):
+    count_shape = (env.scene.num_envs,)
+    if _buffer_needs_reset(env, "wall_brush_initial_base_to_wall_distance", count_shape, torch.float32):
+        env.wall_brush_initial_base_to_wall_distance = torch.zeros(count_shape, device=env.device, dtype=torch.float32)
+    if _buffer_needs_reset(env, "wall_brush_initial_hand_target_error", count_shape, torch.float32):
+        env.wall_brush_initial_hand_target_error = torch.zeros(count_shape, device=env.device, dtype=torch.float32)
+    if _buffer_needs_reset(env, "wall_brush_initial_root_pos", (env.scene.num_envs, 3), torch.float32):
+        env.wall_brush_initial_root_pos = torch.zeros((env.scene.num_envs, 3), device=env.device, dtype=torch.float32)
+    if _buffer_needs_reset(env, "wall_brush_initial_foot_xy", (env.scene.num_envs, len(FOOT_LINKS), 2), torch.float32):
+        env.wall_brush_initial_foot_xy = torch.zeros(
+            (env.scene.num_envs, len(FOOT_LINKS), 2), device=env.device, dtype=torch.float32
+        )
+
+
+def _foot_xy_local(env, asset_cfg: SceneEntityCfg = SceneEntityCfg("robot")) -> torch.Tensor:
+    asset: Articulation = env.scene[asset_cfg.name]
+    ids = _body_ids_from_names(asset, FOOT_LINKS, env.device)
+    if ids.numel() != len(FOOT_LINKS):
+        return torch.zeros((env.scene.num_envs, len(FOOT_LINKS), 2), device=env.device, dtype=torch.float32)
+    return asset.data.body_state_w[:, ids, :2] - env.scene.env_origins[:, :2].unsqueeze(1)
+
+
+def reset_wall_brush_no_retreat_buffers(
+    env,
+    env_ids: torch.Tensor,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]),
+):
+    """Cache reset-time standoff and hand error for no-retreat shaping."""
+    _ensure_wall_brush_no_retreat_buffers(env)
+    motion_res = _motion_state(env)
+    if motion_res is None:
+        env.wall_brush_initial_base_to_wall_distance[env_ids] = 0.0
+        env.wall_brush_initial_hand_target_error[env_ids] = 0.0
+        env.wall_brush_initial_root_pos[env_ids] = _root_pos_local(env)[env_ids]
+        env.wall_brush_initial_foot_xy[env_ids] = _foot_xy_local(env)[env_ids]
+        return
+    base_dist = _base_to_wall_distance(env, motion_res)
+    hand_err = _hand_target_error(env, asset_cfg, motion_res)
+    env.wall_brush_initial_base_to_wall_distance[env_ids] = base_dist[env_ids]
+    env.wall_brush_initial_hand_target_error[env_ids] = hand_err[env_ids]
+    env.wall_brush_initial_root_pos[env_ids] = _root_pos_local(env)[env_ids]
+    env.wall_brush_initial_foot_xy[env_ids] = _foot_xy_local(env)[env_ids]
+
+
+def base_to_wall_standoff_reward(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
+    std: float = 0.08,
+) -> torch.Tensor:
+    motion_res = _motion_state(env)
+    if motion_res is None:
+        return _zero_reward(env)
+    current = _base_to_wall_distance(env, motion_res, asset_cfg)
+    reference = motion_res["wall_mid"][:, 0] - motion_res["root_pos"][:, 0]
+    return torch.exp(-((current - reference).abs() / std) ** 2)
+
+
+def early_retreat_penalty(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
+    first_seconds: float = 2.0,
+    margin: float = 0.03,
+    scale: float = 0.12,
+) -> torch.Tensor:
+    motion_res = _motion_state(env)
+    if motion_res is None:
+        return _zero_reward(env)
+    _ensure_wall_brush_no_retreat_buffers(env)
+    current = _base_to_wall_distance(env, motion_res, asset_cfg)
+    growth = current - env.wall_brush_initial_base_to_wall_distance
+    active = ((env.episode_length_buf.float() * env.step_dt) <= first_seconds).float()
+    return ((growth - margin).clamp_min(0.0) / scale) ** 2 * active
+
+
+def hand_distance_growth_penalty(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]),
+    margin: float = 0.02,
+    scale: float = 0.10,
+) -> torch.Tensor:
+    motion_res = _motion_state(env)
+    if motion_res is None:
+        return _zero_reward(env)
+    _ensure_wall_brush_no_retreat_buffers(env)
+    current = _hand_target_error(env, asset_cfg, motion_res)
+    growth = current - env.wall_brush_initial_hand_target_error
+    return ((growth - margin).clamp_min(0.0) / scale) ** 2
+
+
+def base_retreat_over_threshold(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
+    threshold: float = 0.25,
+) -> torch.Tensor:
+    motion_res = _motion_state(env)
+    if motion_res is None:
+        return torch.zeros(env.scene.num_envs, device=env.device, dtype=torch.bool)
+    _ensure_wall_brush_no_retreat_buffers(env)
+    current = _base_to_wall_distance(env, motion_res, asset_cfg)
+    return (current - env.wall_brush_initial_base_to_wall_distance) > threshold
+
+
+def base_retreat_over_threshold_penalty(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
+    threshold: float = 0.25,
+    scale: float = 0.10,
+) -> torch.Tensor:
+    motion_res = _motion_state(env)
+    if motion_res is None:
+        return _zero_reward(env)
+    _ensure_wall_brush_no_retreat_buffers(env)
+    current = _base_to_wall_distance(env, motion_res, asset_cfg)
+    excess = current - env.wall_brush_initial_base_to_wall_distance - threshold
+    return (excess.clamp_min(0.0) / scale) ** 2
+
+
+def base_drift_penalty(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
+    xy_scale: float = 0.12,
+    z_scale: float = 0.18,
+) -> torch.Tensor:
+    _ensure_wall_brush_no_retreat_buffers(env)
+    delta = _root_pos_local(env, asset_cfg) - env.wall_brush_initial_root_pos
+    xy_drift = torch.norm(delta[:, :2], dim=1)
+    z_drift = torch.abs(delta[:, 2])
+    return (xy_drift / max(float(xy_scale), 1e-6)) ** 2 + 0.25 * (
+        z_drift / max(float(z_scale), 1e-6)
+    ) ** 2
+
+
+def foot_slip_from_reset_penalty(
+    env,
+    scale: float = 0.05,
+    active_only: bool = False,
+) -> torch.Tensor:
+    _ensure_wall_brush_no_retreat_buffers(env)
+    current = _foot_xy_local(env)
+    slip = torch.norm(current - env.wall_brush_initial_foot_xy, dim=2).max(dim=1).values
+    penalty = (slip / max(float(scale), 1e-6)) ** 2
+    if active_only:
+        motion_res = _motion_state(env)
+        if motion_res is None:
+            return _zero_reward(env)
+        penalty = penalty * motion_res["stroke_active"].float()
+    return penalty
+
+
 def _body_id(asset: Articulation, asset_cfg: SceneEntityCfg) -> int:
     if isinstance(asset_cfg.body_ids, slice):
         return asset.body_names.index(BRUSH_LINK)
@@ -850,7 +1120,7 @@ def reset_root_state_for_wall_brush_stance(
 def _brush_tip_pos(env, asset_cfg: SceneEntityCfg, motion_res: dict) -> torch.Tensor:
     asset: Articulation = env.scene[asset_cfg.name]
     link_pos = asset.data.body_state_w[:, _body_id(asset, asset_cfg), :3].clone() - env.scene.env_origins
-    return link_pos
+    return link_pos + motion_res["brush_offset"]
 
 
 def _body_wall_clearance(env, asset_cfg: SceneEntityCfg, motion_res: dict) -> torch.Tensor:
@@ -1034,6 +1304,139 @@ def brush_tip_line_progress(
     broad = torch.exp(-((err / broad_std) ** 2))
     fine = torch.exp(-((err / fine_std) ** 2))
     return (0.4 * broad + 0.6 * fine) * active
+
+
+def _brush_tip_velocity(env, asset_cfg: SceneEntityCfg) -> torch.Tensor:
+    asset: Articulation = env.scene[asset_cfg.name]
+    body_id = _body_id(asset, asset_cfg)
+    state = asset.data.body_state_w[:, body_id]
+    return state[:, 7:10]
+
+
+def right_hand_dense_position_reward(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]),
+    std: float = 0.045,
+) -> torch.Tensor:
+    motion_res = _motion_state(env)
+    if motion_res is None:
+        return _zero_reward(env)
+    return torch.exp(-(_hand_target_error(env, asset_cfg, motion_res) / std) ** 2)
+
+
+def right_hand_wall_normal_alignment_reward(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]),
+    std: float = 0.35,
+) -> torch.Tensor:
+    motion_res = _motion_state(env)
+    if motion_res is None:
+        return _zero_reward(env)
+    asset: Articulation = env.scene[asset_cfg.name]
+    body_id = _body_id(asset, asset_cfg)
+    quat = math_utils.quat_unique(asset.data.body_quat_w[:, body_id])
+    local_x = torch.zeros((env.scene.num_envs, 3), device=env.device)
+    local_x[:, 0] = 1.0
+    tool_axis = math_utils.quat_apply(quat, local_x)
+    wall_normal = torch.zeros_like(tool_axis)
+    wall_normal[:, 0] = 1.0
+    alignment_error = 1.0 - torch.abs(torch.sum(tool_axis * wall_normal, dim=1)).clamp(0.0, 1.0)
+    return torch.exp(-((alignment_error / std) ** 2)) * motion_res["stroke_active"].float()
+
+
+def right_hand_tangential_velocity_reward(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]),
+    std: float = 0.20,
+) -> torch.Tensor:
+    motion_res = _motion_state(env)
+    next_motion_res = _motion_state(env, time_offset=env.step_dt)
+    if motion_res is None or next_motion_res is None:
+        return _zero_reward(env)
+    tip_vel = _brush_tip_velocity(env, asset_cfg)
+    ref_vel = (next_motion_res["brush_tip_pos"] - motion_res["brush_tip_pos"]) / max(float(env.step_dt), 1.0e-6)
+    tangential_error = torch.norm(tip_vel[:, 1:3] - ref_vel[:, 1:3], dim=1)
+    return torch.exp(-((tangential_error / std) ** 2)) * motion_res["stroke_active"].float()
+
+
+def right_hand_normal_velocity_penalty(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]),
+    scale: float = 0.20,
+) -> torch.Tensor:
+    motion_res = _motion_state(env)
+    if motion_res is None:
+        return _zero_reward(env)
+    tip_vel = _brush_tip_velocity(env, asset_cfg)
+    return (torch.abs(tip_vel[:, 0]) / scale) ** 2 * motion_res["stroke_active"].float()
+
+
+def _wall_brush_curriculum_gate(env, min_stage: int = 1) -> torch.Tensor:
+    stage_tensor = getattr(env, "wall_brush_curriculum_stage_tensor", None)
+    if stage_tensor is None or stage_tensor.shape != (env.scene.num_envs,):
+        stage_tensor = torch.zeros(env.scene.num_envs, device=env.device, dtype=torch.float32)
+    return (stage_tensor.to(device=env.device, dtype=torch.float32) >= float(min_stage)).float()
+
+
+def right_hand_dense_position_curriculum_reward(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]),
+    std: float = 0.045,
+    min_stage: int = 1,
+) -> torch.Tensor:
+    return right_hand_dense_position_reward(env, asset_cfg, std) * _wall_brush_curriculum_gate(env, min_stage)
+
+
+def right_hand_wall_normal_alignment_curriculum_reward(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]),
+    std: float = 0.35,
+    min_stage: int = 1,
+) -> torch.Tensor:
+    return right_hand_wall_normal_alignment_reward(env, asset_cfg, std) * _wall_brush_curriculum_gate(env, min_stage)
+
+
+def right_hand_tangential_velocity_curriculum_reward(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]),
+    std: float = 0.20,
+    min_stage: int = 1,
+) -> torch.Tensor:
+    return right_hand_tangential_velocity_reward(env, asset_cfg, std) * _wall_brush_curriculum_gate(env, min_stage)
+
+
+def right_hand_normal_velocity_curriculum_penalty(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]),
+    scale: float = 0.20,
+    min_stage: int = 1,
+) -> torch.Tensor:
+    return right_hand_normal_velocity_penalty(env, asset_cfg, scale) * _wall_brush_curriculum_gate(env, min_stage)
+
+
+def right_arm_joint_prior_tracking_reward(
+    env,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot", joint_names=FALCON_RESIDUAL8D_JOINTS, preserve_order=True),
+    motion_joint_names: list[str] = FALCON_RESIDUAL8D_JOINTS,
+    std: float = 0.18,
+) -> torch.Tensor:
+    motion_res = _motion_state(env)
+    if motion_res is None:
+        return _zero_reward(env)
+    asset: Articulation = env.scene[asset_cfg.name]
+    joint_ids = asset_cfg.joint_ids
+    if isinstance(joint_ids, slice):
+        current = asset.data.joint_pos
+    else:
+        current = asset.data.joint_pos[:, joint_ids]
+    motion_joint_ids = torch.as_tensor(
+        [JointNamesOrder.index(name) for name in motion_joint_names],
+        device=env.device,
+        dtype=torch.long,
+    )
+    ref = motion_res["dof_pos"][:, motion_joint_ids]
+    err = torch.mean(torch.abs(current - ref), dim=1)
+    return torch.exp(-((err / std) ** 2))
 
 
 def brush_tip_phase_lag_violation(
@@ -1629,7 +2032,7 @@ def brush_tip_target_error_obs(
     asset: Articulation = env.scene[asset_cfg.name]
     body_id = _body_id(asset, asset_cfg)
     root_rot_inv = math_utils.quat_conjugate(math_utils.quat_unique(asset.data.root_quat_w))
-    tip = asset.data.body_state_w[:, body_id, :3] - env.scene.env_origins
+    tip = asset.data.body_state_w[:, body_id, :3] - env.scene.env_origins + motion_res["brush_offset"]
     delta = motion_res["brush_tip_pos"] - tip
     return math_utils.quat_apply(root_rot_inv, delta)
 
@@ -2437,6 +2840,337 @@ class G1WallBrushDreamControlButtonPressAlignedAntiJitterRewards(G1WallBrushDrea
 
 
 @configclass
+class G1WallBrushDreamControlG1InspireWholebodySmokeRewards(G1RewardsBase):
+    """Minimal reward set for wholebody G1 Inspire wall-brush task smoke."""
+
+    alive_reward = RewTerm(func=mdp.is_alive, weight=1.0)
+    joint_deviation_ref = RewTerm(
+        func=joint_deviation_ref_l1,
+        weight=-0.1,
+        params={"asset_cfg": SceneEntityCfg("robot", joint_names=JointNamesOrder, preserve_order=True), "joint_mask": JOINTS_MASK},
+    )
+    brush_tip_reference = RewTerm(
+        func=brush_tip_reference_tracking,
+        weight=1.0,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[G1_INSPIRE_WHOLEBODY_BRUSH_LINK]), "std": 0.08},
+    )
+    brush_tip_contact = RewTerm(
+        func=brush_tip_wall_contact,
+        weight=1.0,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", body_names=[G1_INSPIRE_WHOLEBODY_BRUSH_LINK]),
+            "broad_std": 0.12,
+            "fine_std": 0.04,
+        },
+    )
+    brush_tip_contact_band = RewTerm(
+        func=brush_tip_wall_band_violation,
+        weight=-0.1,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", body_names=[G1_INSPIRE_WHOLEBODY_BRUSH_LINK]),
+            "target_band": 0.035,
+            "scale": 0.08,
+        },
+    )
+    brush_tip_row = RewTerm(
+        func=brush_tip_row_accuracy,
+        weight=1.0,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", body_names=[G1_INSPIRE_WHOLEBODY_BRUSH_LINK]),
+            "broad_std": 0.22,
+            "fine_std": 0.06,
+        },
+    )
+    brush_tip_progress = RewTerm(
+        func=brush_tip_line_progress,
+        weight=0.25,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", body_names=[G1_INSPIRE_WHOLEBODY_BRUSH_LINK]),
+            "broad_std": 0.30,
+            "fine_std": 0.12,
+        },
+    )
+
+
+@configclass
+class G1WallBrushDreamControlKimodoSmokeRewards(G1RewardsBase):
+    """Minimal KIMODO G1 reward set using right_wrist_yaw_link plus dataset brush_offset."""
+
+    feet_slide = None
+    alive_reward = RewTerm(func=mdp.is_alive, weight=1.0)
+    joint_deviation_ref = RewTerm(
+        func=joint_deviation_ref_l1,
+        weight=-0.1,
+        params={"asset_cfg": SceneEntityCfg("robot", joint_names=JointNamesOrder, preserve_order=True), "joint_mask": JOINTS_MASK},
+    )
+    brush_tip_reference = RewTerm(
+        func=brush_tip_reference_tracking,
+        weight=1.0,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]), "std": 0.08},
+    )
+    brush_tip_contact = RewTerm(
+        func=brush_tip_wall_contact,
+        weight=1.0,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]),
+            "broad_std": 0.12,
+            "fine_std": 0.04,
+        },
+    )
+    brush_tip_contact_band = RewTerm(
+        func=brush_tip_wall_band_violation,
+        weight=-0.1,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]),
+            "target_band": 0.035,
+            "scale": 0.08,
+        },
+    )
+    brush_tip_row = RewTerm(
+        func=brush_tip_row_accuracy,
+        weight=1.0,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]),
+            "broad_std": 0.22,
+            "fine_std": 0.06,
+        },
+    )
+    brush_tip_progress = RewTerm(
+        func=brush_tip_line_progress,
+        weight=0.25,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]),
+            "broad_std": 0.30,
+            "fine_std": 0.12,
+        },
+    )
+
+
+@configclass
+class G1WallBrushDreamControlKimodoFalconResidual8DRewards(G1WallBrushDreamControlKimodoSmokeRewards):
+    """KIMODO FALCON-style residual rewards that keep the KIMODO brush-tip semantics."""
+
+    action_rate_l2 = RewTerm(func=mdp.action_rate_l2, weight=-0.012)
+    action_accel_l2 = RewTerm(func=action_accel_l2, weight=-0.004)
+    residual_action_l2 = RewTerm(func=mdp.action_l2, weight=-0.025)
+
+
+@configclass
+class G1WallBrushDreamControlKimodoDebugRewards(G1WallBrushDreamControlKimodoFalconResidual8DRewards):
+    """Debug variant keeps baseline reward semantics while exposing a separate task id for instrumentation."""
+
+
+@configclass
+class G1WallBrushDreamControlKimodoNoRetreatRewards(G1WallBrushDreamControlKimodoFalconResidual8DRewards):
+    """No-retreat shaping for the observed reset-time backward step."""
+
+    base_standoff = RewTerm(func=base_to_wall_standoff_reward, weight=1.5)
+    early_retreat = RewTerm(func=early_retreat_penalty, weight=-8.0)
+    hand_distance_growth = RewTerm(
+        func=hand_distance_growth_penalty,
+        weight=-4.0,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK])},
+    )
+    base_retreat_limit = RewTerm(func=base_retreat_over_threshold_penalty, weight=-25.0)
+
+
+@configclass
+class G1WallBrushDreamControlKimodoCurriculumCloseStartRewards(G1WallBrushDreamControlKimodoNoRetreatRewards):
+    """Close-start curriculum reward mix: stronger hand/prior terms before full randomization."""
+
+    joint_deviation_ref = RewTerm(
+        func=joint_deviation_ref_l1,
+        weight=-0.18,
+        params={"asset_cfg": SceneEntityCfg("robot", joint_names=JointNamesOrder, preserve_order=True), "joint_mask": JOINTS_MASK},
+    )
+    brush_tip_reference = RewTerm(
+        func=brush_tip_reference_tracking,
+        weight=2.5,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]), "std": 0.06},
+    )
+    right_arm_joint_prior = RewTerm(
+        func=right_arm_joint_prior_tracking_reward,
+        weight=1.5,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", joint_names=FALCON_RESIDUAL8D_JOINTS, preserve_order=True),
+            "motion_joint_names": FALCON_RESIDUAL8D_JOINTS,
+            "std": 0.16,
+        },
+    )
+
+
+@configclass
+class G1WallBrushDreamControlKimodoHandDenseRewards(G1WallBrushDreamControlKimodoNoRetreatRewards):
+    """Dense right-hand and right-arm prior shaping for wall brushing."""
+
+    right_hand_dense_position = RewTerm(
+        func=right_hand_dense_position_reward,
+        weight=3.0,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]), "std": 0.05},
+    )
+    right_hand_wall_normal_alignment = RewTerm(
+        func=right_hand_wall_normal_alignment_reward,
+        weight=0.8,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]), "std": 0.35},
+    )
+    right_hand_tangential_velocity = RewTerm(
+        func=right_hand_tangential_velocity_reward,
+        weight=1.0,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]), "std": 0.20},
+    )
+    right_hand_normal_velocity = RewTerm(
+        func=right_hand_normal_velocity_penalty,
+        weight=-0.6,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]), "scale": 0.20},
+    )
+    brush_tip_smoothness = RewTerm(
+        func=brush_tip_smoothness_l2,
+        weight=-0.12,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]), "jerk_scale": 80.0},
+    )
+    right_arm_joint_prior = RewTerm(
+        func=right_arm_joint_prior_tracking_reward,
+        weight=1.2,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", joint_names=FALCON_RESIDUAL8D_JOINTS, preserve_order=True),
+            "motion_joint_names": FALCON_RESIDUAL8D_JOINTS,
+            "std": 0.18,
+        },
+    )
+
+
+@configclass
+class G1WallBrushDreamControlKimodoStrictPriorRewards(G1WallBrushDreamControlKimodoHandDenseRewards):
+    """Stricter residual regularization and prior tracking for unnatural-motion ablations."""
+
+    joint_deviation_ref = RewTerm(
+        func=joint_deviation_ref_l1,
+        weight=-0.25,
+        params={"asset_cfg": SceneEntityCfg("robot", joint_names=JointNamesOrder, preserve_order=True), "joint_mask": JOINTS_MASK},
+    )
+    right_arm_joint_prior = RewTerm(
+        func=right_arm_joint_prior_tracking_reward,
+        weight=2.5,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", joint_names=FALCON_RESIDUAL8D_JOINTS, preserve_order=True),
+            "motion_joint_names": FALCON_RESIDUAL8D_JOINTS,
+            "std": 0.13,
+        },
+    )
+    action_rate_l2 = RewTerm(func=mdp.action_rate_l2, weight=-0.03)
+    action_accel_l2 = RewTerm(func=action_accel_l2, weight=-0.01)
+    residual_action_l2 = RewTerm(func=mdp.action_l2, weight=-0.08)
+
+
+@configclass
+class G1WallBrushDreamControlKimodoRightArmResidual16DRewards(G1WallBrushDreamControlKimodoHandDenseRewards):
+    """16D action variant combines no-retreat, hand-dense, and residual regularization."""
+
+    residual_action_l2 = RewTerm(func=mdp.action_l2, weight=-0.04)
+    action_rate_l2 = RewTerm(func=mdp.action_rate_l2, weight=-0.018)
+
+
+@configclass
+class G1WallBrushDreamControlKimodoCurriculumNoRetreatStrictPriorRightArm16DRewards(
+    G1WallBrushDreamControlKimodoStrictPriorRewards
+):
+    """Curriculum variant combining no-retreat, strict prior, 16D residual, and dense stability guards."""
+
+    alive_reward = RewTerm(func=mdp.is_alive, weight=3.0)
+    base_standoff = RewTerm(func=base_to_wall_standoff_reward, weight=3.5, params={"std": 0.055})
+    early_retreat = RewTerm(func=early_retreat_penalty, weight=-18.0, params={"margin": 0.015, "scale": 0.08})
+    hand_distance_growth = RewTerm(
+        func=hand_distance_growth_penalty,
+        weight=-8.0,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]), "margin": 0.015, "scale": 0.08},
+    )
+    base_retreat_limit = RewTerm(func=base_retreat_over_threshold_penalty, weight=-45.0)
+    base_drift = RewTerm(func=base_drift_penalty, weight=-10.0, params={"xy_scale": 0.16, "z_scale": 0.22})
+    root_upright = RewTerm(
+        func=root_upright_violation,
+        weight=-8.0,
+        params={"asset_cfg": SceneEntityCfg("robot"), "angle_threshold_deg": 8.0, "scale_deg": 16.0},
+    )
+    root_height_floor = RewTerm(
+        func=root_height_floor_violation,
+        weight=-10.0,
+        params={"asset_cfg": SceneEntityCfg("robot"), "min_height": 0.72, "scale": 0.15},
+    )
+    joint_deviation_ref = RewTerm(
+        func=joint_deviation_ref_l1,
+        weight=-0.38,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", joint_names=JointNamesOrder, preserve_order=True),
+            "joint_mask": JOINTS_MASK,
+        },
+    )
+    upper_body_joint_prior = RewTerm(
+        func=joint_deviation_ref_l1,
+        weight=-0.60,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", joint_names=JointNamesOrder, preserve_order=True),
+            "joint_mask": UPPER_BODY_JOINTS_MASK,
+        },
+    )
+    right_arm_joint_prior = RewTerm(
+        func=right_arm_joint_prior_tracking_reward,
+        weight=3.5,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", joint_names=FALCON_RESIDUAL8D_JOINTS, preserve_order=True),
+            "motion_joint_names": FALCON_RESIDUAL8D_JOINTS,
+            "std": 0.11,
+        },
+    )
+    right_hand_dense_position = RewTerm(
+        func=right_hand_dense_position_curriculum_reward,
+        weight=4.0,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]), "std": 0.045, "min_stage": 1},
+    )
+    right_hand_wall_normal_alignment = RewTerm(
+        func=right_hand_wall_normal_alignment_curriculum_reward,
+        weight=1.0,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]), "std": 0.35, "min_stage": 1},
+    )
+    right_hand_tangential_velocity = RewTerm(
+        func=right_hand_tangential_velocity_curriculum_reward,
+        weight=1.2,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]), "std": 0.20, "min_stage": 1},
+    )
+    right_hand_normal_velocity = RewTerm(
+        func=right_hand_normal_velocity_curriculum_penalty,
+        weight=-0.9,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]), "scale": 0.18, "min_stage": 1},
+    )
+    brush_tip_reference = RewTerm(
+        func=brush_tip_reference_tracking,
+        weight=2.0,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]), "std": 0.08},
+    )
+    brush_tip_smoothness = RewTerm(
+        func=brush_tip_smoothness_l2,
+        weight=-0.16,
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK]), "jerk_scale": 80.0},
+    )
+    feet_slide = RewTerm(
+        func=foot_slip_from_reset_penalty,
+        weight=-1.5,
+        params={"scale": 0.05, "active_only": False},
+    )
+    nonbrush_wall_clearance = RewTerm(
+        func=body_wall_clearance_violation,
+        weight=-24.0,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", body_names=KIMODO_NONBRUSH_LINKS),
+            "min_clearance": 0.10,
+            "active_only": False,
+        },
+    )
+    residual_action_l2 = RewTerm(func=mdp.action_l2, weight=-0.09)
+    action_rate_l2 = RewTerm(func=mdp.action_rate_l2, weight=-0.035)
+    action_accel_l2 = RewTerm(func=action_accel_l2, weight=-0.012)
+
+
+@configclass
 class G1WallBrushDreamControlButtonPressBalanceRewards(G1WallBrushDreamControlButtonPressAlignedRewards):
     """ButtonPress-scale survival curriculum that permits balance residuals before brush tracking."""
 
@@ -2921,6 +3655,60 @@ class WallBrushDreamControlEventCfg(WallBrushCurriculumEventCfg):
 
 
 @configclass
+class WallBrushKimodoNoRetreatEventCfg(WallBrushDreamControlEventCfg):
+    reset_no_retreat_buffers = EventTerm(
+        func=reset_wall_brush_no_retreat_buffers,
+        mode="reset",
+        params={"asset_cfg": SceneEntityCfg("robot", body_names=[KIMODO_BRUSH_LINK])},
+    )
+
+
+def wall_brush_close_start_curriculum(
+    env,
+    env_ids: torch.Tensor,
+    stage0_steps: int = 6_000,
+    stage1_steps: int = 18_000,
+) -> torch.Tensor:
+    """Expose close-start curriculum stage metadata for reset/reward diagnostics."""
+    del env_ids
+    common_step_counter = int(getattr(env, "common_step_counter", 0))
+    if common_step_counter < stage0_steps:
+        stage = 0
+        path_fraction = 0.35
+        randomization_scale = 0.0
+        target_episode_length_s = 4.0
+    elif common_step_counter < stage1_steps:
+        stage = 1
+        path_fraction = 0.70
+        randomization_scale = 0.5
+        target_episode_length_s = 7.0
+    else:
+        stage = 2
+        path_fraction = 1.0
+        randomization_scale = 1.0
+        target_episode_length_s = 10.0
+    env.wall_brush_curriculum_stage = stage
+    env.wall_brush_curriculum_path_fraction = path_fraction
+    env.wall_brush_curriculum_randomization_scale = randomization_scale
+    env.wall_brush_curriculum_target_episode_length_s = target_episode_length_s
+    env.wall_brush_curriculum_stage_tensor = torch.full(
+        (env.scene.num_envs,), float(stage), device=env.device, dtype=torch.float32
+    )
+    env.wall_brush_curriculum_path_fraction_tensor = torch.full(
+        (env.scene.num_envs,), float(path_fraction), device=env.device, dtype=torch.float32
+    )
+    env.wall_brush_curriculum_randomization_scale_tensor = torch.full(
+        (env.scene.num_envs,), float(randomization_scale), device=env.device, dtype=torch.float32
+    )
+    return torch.tensor(float(stage), device=env.device)
+
+
+@configclass
+class WallBrushKimodoCloseStartCurriculumCfg:
+    close_start = CurrTerm(func=wall_brush_close_start_curriculum)
+
+
+@configclass
 class WallBrushCurriculumTerminationsCfg(TerminationsCfg):
     nonbrush_wall_penetration = None
 
@@ -2940,6 +3728,13 @@ class WallBrushDreamControlTerminationsCfg(WallBrushNoWallCollisionTerminationsC
     torso_below_threshold = DoneTerm(func=root_below_threshold, params={"thres": 0.3})
     torso_angle_below_threshold = DoneTerm(func=root_angle_below_threshold, params={"thres": 0.5})
     self_collision_proxy = None
+
+
+@configclass
+class WallBrushKimodoNoRetreatHardTerminationsCfg(WallBrushDreamControlTerminationsCfg):
+    """Optional hard termination for base retreat ablations."""
+
+    base_retreat = DoneTerm(func=base_retreat_over_threshold, params={"threshold": 0.25})
 
 
 @configclass
@@ -3190,7 +3985,7 @@ class WallBrushMotionResidualJointPositionActionCfg(mdp.JointPositionActionCfg):
 class WallBrushAgileLowerBodyActionCfg(ActionTermCfg):
     class_type: type[ActionTerm] = WallBrushAgileLowerBodyAction
     joint_names: list[str] = AGILE_LOWER_BODY_JOINTS
-    policy_path: str = "/root/autodl-tmp/WBC-AGILE/agile/data/policy/velocity_height_g1/unitree_g1_velocity_height_teacher.pt"
+    policy_path: str = AGILE_TEACHER_POLICY_PATH
     fixed_command: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.70)
     policy_output_scale: dict[str, float] = AGILE_LOWER_BODY_POLICY_OUTPUT_SCALE
 
@@ -3254,6 +4049,68 @@ class WallBrushFalconResidual8DActionsCfg(ActionsCfgBase):
         ],
         preserve_order=True,
         scale=0.06,
+        use_default_offset=False,
+        reference_mode="current",
+    )
+    agile_lower_body = WallBrushAgileLowerBodyActionCfg(asset_name="robot")
+
+
+@configclass
+class WallBrushStrictPriorResidual8DActionsCfg(ActionsCfgBase):
+    joint_pos = WallBrushMotionResidualJointPositionActionCfg(
+        asset_name="robot",
+        joint_names=[
+            "waist_yaw_joint",
+            "right_shoulder_pitch_joint",
+            "right_shoulder_roll_joint",
+            "right_shoulder_yaw_joint",
+            "right_elbow_joint",
+            "right_wrist_roll_joint",
+            "right_wrist_pitch_joint",
+            "right_wrist_yaw_joint",
+        ],
+        preserve_order=True,
+        scale=0.025,
+        use_default_offset=False,
+        reference_mode="current",
+    )
+    agile_lower_body = WallBrushAgileLowerBodyActionCfg(asset_name="robot")
+
+
+@configclass
+class WallBrushRightArmResidual16DActionsCfg(ActionsCfgBase):
+    joint_pos = None
+    constrained_upper_body = WallBrushMotionResidualJointPositionActionCfg(
+        asset_name="robot",
+        joint_names=[
+            "waist_yaw_joint",
+            "waist_roll_joint",
+            "waist_pitch_joint",
+            "left_shoulder_pitch_joint",
+            "left_shoulder_roll_joint",
+            "left_shoulder_yaw_joint",
+            "left_elbow_joint",
+            "left_wrist_roll_joint",
+            "left_wrist_pitch_joint",
+        ],
+        preserve_order=True,
+        scale=0.015,
+        use_default_offset=False,
+        reference_mode="current",
+    )
+    right_arm_residual = WallBrushMotionResidualJointPositionActionCfg(
+        asset_name="robot",
+        joint_names=[
+            "right_shoulder_pitch_joint",
+            "right_shoulder_roll_joint",
+            "right_shoulder_yaw_joint",
+            "right_elbow_joint",
+            "right_wrist_roll_joint",
+            "right_wrist_pitch_joint",
+            "right_wrist_yaw_joint",
+        ],
+        preserve_order=True,
+        scale=0.085,
         use_default_offset=False,
         reference_mode="current",
     )
@@ -3518,6 +4375,176 @@ class G1WallBrushNoWallCollisionDreamControlButtonPressAlignedAntiJitterEnvCfg(G
     rewards: G1WallBrushDreamControlButtonPressAlignedAntiJitterRewards = (
         G1WallBrushDreamControlButtonPressAlignedAntiJitterRewards()
     )
+
+
+@configclass
+class G1WallBrushNoWallCollisionDreamControlButtonPressAlignedAntiJitterG1InspireWholebodySmokeEnvCfg(
+    G1WallBrushNoWallCollisionDreamControlEnvCfg
+):
+    """Smoke-only G1 Inspire wholebody task variant with root unlocked and R_middle_proximal brush body."""
+
+    actions: ActionsCfg = ActionsCfg()
+    rewards: G1WallBrushDreamControlG1InspireWholebodySmokeRewards = (
+        G1WallBrushDreamControlG1InspireWholebodySmokeRewards()
+    )
+    events: WallBrushDreamControlEventCfg = WallBrushDreamControlEventCfg()
+    terminations: WallBrushDreamControlTerminationsCfg = WallBrushDreamControlTerminationsCfg()
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.scene.robot = G1_MINIMAL_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
+        self.scene.robot.spawn.usd_path = _g1_inspire_wholebody_usd_path()
+        self.scene.robot.spawn.activate_contact_sensors = True
+        self.scene.robot.spawn.articulation_props.fix_root_link = False
+        self.scene.robot.spawn.articulation_props.enabled_self_collisions = False
+        self.scene.robot.actuators["hands"] = ImplicitActuatorCfg(
+            joint_names_expr=[
+                ".*_index_.*_joint",
+                ".*_middle_.*_joint",
+                ".*_ring_.*_joint",
+                ".*_pinky_.*_joint",
+                ".*_thumb_.*_joint",
+            ],
+            effort_limit=30.0,
+            velocity_limit=10.0,
+            stiffness=10.0,
+            damping=0.2,
+            armature=0.001,
+        )
+        self.decimation = 4
+        self.episode_length_s = 10.0
+        self.sim.dt = 0.005
+
+
+@configclass
+class G1WallBrushNoWallCollisionDreamControlKimodoSmokeEnvCfg(G1WallBrushNoWallCollisionDreamControlEnvCfg):
+    """Smoke-only KIMODO G1 wall-brush variant with root unlocked and 27D DreamControl actions."""
+
+    actions: ActionsCfg = ActionsCfg()
+    rewards: G1WallBrushDreamControlKimodoSmokeRewards = G1WallBrushDreamControlKimodoSmokeRewards()
+    events: WallBrushDreamControlEventCfg = WallBrushDreamControlEventCfg()
+    terminations: WallBrushDreamControlTerminationsCfg = WallBrushDreamControlTerminationsCfg()
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.scene.robot = G1_MINIMAL_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
+        self.scene.contact_forces = None
+        self.scene.robot.spawn.usd_path = _kimodo_g1skel34_usd_path()
+        self.scene.robot.spawn.activate_contact_sensors = True
+        self.scene.robot.spawn.articulation_props.fix_root_link = False
+        self.scene.robot.spawn.articulation_props.enabled_self_collisions = False
+        self.scene.robot.articulation_root_prim_path = "/pelvis/pelvis"
+        self.scene.robot.init_state.joint_pos["waist_roll_joint"] = 0.0
+        self.scene.robot.init_state.joint_pos["waist_pitch_joint"] = 0.0
+        self.scene.robot.actuators.pop("hands", None)
+        self.scene.robot.actuators["waist_extra"] = ImplicitActuatorCfg(
+            joint_names_expr=["waist_roll_joint", "waist_pitch_joint"],
+            effort_limit=300.0,
+            velocity_limit=100.0,
+            stiffness=200.0,
+            damping=5.0,
+            armature=0.01,
+        )
+        self.decimation = 4
+        self.episode_length_s = 10.0
+        self.sim.dt = 0.005
+
+
+@configclass
+class G1WallBrushNoWallCollisionDreamControlKimodoFalconResidual8DEnvCfg(
+    G1WallBrushNoWallCollisionDreamControlKimodoSmokeEnvCfg
+):
+    """KIMODO G1 wall-brush variant with frozen AGILE lower body and 8D upper residual action."""
+
+    actions: WallBrushFalconResidual8DActionsCfg = WallBrushFalconResidual8DActionsCfg()
+    rewards: G1WallBrushDreamControlKimodoFalconResidual8DRewards = (
+        G1WallBrushDreamControlKimodoFalconResidual8DRewards()
+    )
+
+
+@configclass
+class G1WallBrushNoWallCollisionDreamControlKimodoDebugEnvCfg(
+    G1WallBrushNoWallCollisionDreamControlKimodoFalconResidual8DEnvCfg
+):
+    """Debug task id for visual diagnostics and dense metric logging."""
+
+    rewards: G1WallBrushDreamControlKimodoDebugRewards = G1WallBrushDreamControlKimodoDebugRewards()
+    events: WallBrushKimodoNoRetreatEventCfg = WallBrushKimodoNoRetreatEventCfg()
+
+
+@configclass
+class G1WallBrushNoWallCollisionDreamControlKimodoNoRetreatEnvCfg(
+    G1WallBrushNoWallCollisionDreamControlKimodoFalconResidual8DEnvCfg
+):
+    """No-retreat task variant for reset-time base standoff shaping."""
+
+    rewards: G1WallBrushDreamControlKimodoNoRetreatRewards = G1WallBrushDreamControlKimodoNoRetreatRewards()
+    events: WallBrushKimodoNoRetreatEventCfg = WallBrushKimodoNoRetreatEventCfg()
+
+
+@configclass
+class G1WallBrushNoWallCollisionDreamControlKimodoCurriculumCloseStartEnvCfg(
+    G1WallBrushNoWallCollisionDreamControlKimodoNoRetreatEnvCfg
+):
+    """Close-start curriculum: short/easy first stage, then gradually restores the full 10s task."""
+
+    rewards: G1WallBrushDreamControlKimodoCurriculumCloseStartRewards = (
+        G1WallBrushDreamControlKimodoCurriculumCloseStartRewards()
+    )
+    curriculum: WallBrushKimodoCloseStartCurriculumCfg = WallBrushKimodoCloseStartCurriculumCfg()
+
+
+@configclass
+class G1WallBrushNoWallCollisionDreamControlKimodoHandDenseEnvCfg(
+    G1WallBrushNoWallCollisionDreamControlKimodoNoRetreatEnvCfg
+):
+    """Hand-dense task variant with no-retreat shaping and dense right-hand velocity/orientation rewards."""
+
+    rewards: G1WallBrushDreamControlKimodoHandDenseRewards = G1WallBrushDreamControlKimodoHandDenseRewards()
+
+
+@configclass
+class G1WallBrushNoWallCollisionDreamControlKimodoStrictPriorEnvCfg(
+    G1WallBrushNoWallCollisionDreamControlKimodoHandDenseEnvCfg
+):
+    """Strict-prior task variant with smaller residual action scale and stronger residual regularization."""
+
+    actions: WallBrushStrictPriorResidual8DActionsCfg = WallBrushStrictPriorResidual8DActionsCfg()
+    rewards: G1WallBrushDreamControlKimodoStrictPriorRewards = G1WallBrushDreamControlKimodoStrictPriorRewards()
+
+
+@configclass
+class G1WallBrushNoWallCollisionDreamControlKimodoRightArmResidual16DEnvCfg(
+    G1WallBrushNoWallCollisionDreamControlKimodoHandDenseEnvCfg
+):
+    """16D residual ablation: constrained torso/left arm plus higher-capacity right arm residual."""
+
+    actions: WallBrushRightArmResidual16DActionsCfg = WallBrushRightArmResidual16DActionsCfg()
+    rewards: G1WallBrushDreamControlKimodoRightArmResidual16DRewards = (
+        G1WallBrushDreamControlKimodoRightArmResidual16DRewards()
+    )
+
+
+@configclass
+class G1WallBrushNoWallCollisionDreamControlKimodoCurriculumNoRetreatStrictPriorRightArm16DEnvCfg(
+    G1WallBrushNoWallCollisionDreamControlKimodoRightArmResidual16DEnvCfg
+):
+    """Combined curriculum variant for the post-retreat-failure KIMODO wall-brush experiment."""
+
+    actions: WallBrushRightArmResidual16DActionsCfg = WallBrushRightArmResidual16DActionsCfg()
+    rewards: G1WallBrushDreamControlKimodoCurriculumNoRetreatStrictPriorRightArm16DRewards = (
+        G1WallBrushDreamControlKimodoCurriculumNoRetreatStrictPriorRightArm16DRewards()
+    )
+    events: WallBrushKimodoNoRetreatEventCfg = WallBrushKimodoNoRetreatEventCfg()
+    curriculum: WallBrushKimodoCloseStartCurriculumCfg = WallBrushKimodoCloseStartCurriculumCfg()
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.scene.contact_forces = None
+        self.sim.physx.gpu_max_rigid_patch_count = max(
+            int(self.sim.physx.gpu_max_rigid_patch_count),
+            20 * 2**15,
+        )
 
 
 @configclass

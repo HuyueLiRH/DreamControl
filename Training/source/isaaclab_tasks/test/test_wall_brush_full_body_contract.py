@@ -35,6 +35,7 @@ def _first_existing(*paths: Path) -> Path:
 
 
 LOCAL_REPO_ROOT = _find_repo_root(ARTIFACT_ROOT)
+DREAMCONTROL_REPO_ROOT = LOCAL_REPO_ROOT.parent if LOCAL_REPO_ROOT.name == "Training" else LOCAL_REPO_ROOT
 LOCAL_SCRIPTS_ROOT = _first_existing(LOCAL_REPO_ROOT / "Training" / "scripts", LOCAL_REPO_ROOT / "scripts")
 
 TASK_SOURCE = _first_existing(
@@ -85,6 +86,30 @@ PLAY_SCRIPT = _first_existing(
     Path("/root/autodl-tmp/IsaacLab/scripts/reinforcement_learning/rsl_rl/play_wall_brush_fixed_view.py"),
     LOCAL_SCRIPTS_ROOT / "reinforcement_learning" / "rsl_rl" / "play_wall_brush_fixed_view.py",
     ARTIFACT_ROOT / "play_wall_brush_fixed_view.py",
+)
+KINEMATIC_PLAY_SCRIPT = _first_existing(
+    LOCAL_SCRIPTS_ROOT / "reinforcement_learning" / "rsl_rl" / "play_wall_brush_kinematic_prior.py",
+    ARTIFACT_ROOT / "play_wall_brush_kinematic_prior.py",
+)
+OVERLAY_PLAY_SCRIPT = _first_existing(
+    LOCAL_SCRIPTS_ROOT / "reinforcement_learning" / "rsl_rl" / "play_wall_brush_policy_vs_prior_overlay.py",
+    ARTIFACT_ROOT / "play_wall_brush_policy_vs_prior_overlay.py",
+)
+OVERLAY_DEBUG_SCRIPT = _first_existing(
+    LOCAL_SCRIPTS_ROOT / "reinforcement_learning" / "rsl_rl" / "debug_wall_brush_overlay_alignment.py",
+    ARTIFACT_ROOT / "debug_wall_brush_overlay_alignment.py",
+)
+ASSET_CONTRACT_INSPECT_SCRIPT = _first_existing(
+    LOCAL_SCRIPTS_ROOT / "reinforcement_learning" / "rsl_rl" / "inspect_wall_brush_asset_contract.py",
+    ARTIFACT_ROOT / "inspect_wall_brush_asset_contract.py",
+)
+ISAAC_ASSET_FK_VALIDATE_SCRIPT = _first_existing(
+    LOCAL_SCRIPTS_ROOT / "reinforcement_learning" / "rsl_rl" / "validate_wall_brush_isaac_asset_fk.py",
+    ARTIFACT_ROOT / "validate_wall_brush_isaac_asset_fk.py",
+)
+WORKSTATION_ENV_SCRIPT = _first_existing(
+    DREAMCONTROL_REPO_ROOT / "scripts" / "workstation_wall_brush_env.sh",
+    ARTIFACT_ROOT / "workstation_wall_brush_env.sh",
 )
 CLASS_NAME = "G1WallBrushNoWallCollisionDreamControlEnvCfg"
 TASK_ID = "Isaac-Motion-Tracking-Wall-Brush-NoWallCollision-DreamControl-v0"
@@ -148,11 +173,12 @@ STAGED250_REF = (
     "../TrajGen/sample/Wall_Brush_27/"
     "wall_brush_27_prior_references_dreamcontrol_staged250_standprefix_approach_stroke_recover.npz"
 )
-AGILE_TEACHER_POLICY = (
-    "/root/autodl-tmp/WBC-AGILE/agile/data/policy/velocity_height_g1/"
-    "unitree_g1_velocity_height_teacher.pt"
-)
-FINGERTIP_BRUSH_LINK = "right_hand_index_1_link"
+VISUAL_SOURCE_REF = "wall_brush_27_prior_references_dreamcontrol_staged250_visual_source_v1.npz"
+AGILE_TEACHER_POLICY_DEFAULT_ROOT = "/root/autodl-tmp/WBC-AGILE/agile/data/policy/velocity_height_g1/"
+AGILE_TEACHER_POLICY_DEFAULT_FILE = "unitree_g1_velocity_height_teacher.pt"
+AGILE_TEACHER_POLICY_ENV = "AGILE_TEACHER_POLICY_PATH"
+BRUSH_MOUNT_LINK = "right_hand_middle_0_link"
+LEGACY_FINGERTIP_BRUSH_LINK = "right_hand_index_1_link"
 WRIST_BRUSH_LINK = "right_wrist_yaw_link"
 
 
@@ -169,6 +195,16 @@ def _class_block(source: str, name: str) -> str:
         source[match.end() :],
         flags=re.MULTILINE,
     )
+    end = match.end() + next_match.start() if next_match else len(source)
+    return source[match.start() : end]
+
+
+def _function_block(source: str, name: str) -> str:
+    signature_pattern = rf"^def {name}\([^)]*\)(?:\s*->\s*[^:]+)?:\n"
+    match = re.search(signature_pattern, source, flags=re.MULTILINE)
+    if not match:
+        raise AssertionError(f"{name} is not defined")
+    next_match = re.search(r"^def \w+\([^)]*\)(?:\s*->\s*[^:]+)?:\n", source[match.end() :], flags=re.MULTILINE)
     end = match.end() + next_match.start() if next_match else len(source)
     return source[match.start() : end]
 
@@ -236,6 +272,65 @@ class WallBrushFullBodyContractTest(unittest.TestCase):
         self.assertIn("self.sim.dt = 0.005", block)
         self.assertIn("G1WallBrushNoWallCollisionEnvCfg", block)
         self.assertIn("terminations: WallBrushDreamControlTerminationsCfg", block)
+
+    def test_asset_contract_inspector_checks_real_hand_usd_and_brush_link(self):
+        script_source = ASSET_CONTRACT_INSPECT_SCRIPT.read_text(encoding="utf-8")
+
+        self.assertIn("HumanoidVerse/humanoidverse/data/robots/g1/g1_27dof_with_hands_min_collisions_flat_white.usd", script_source)
+        self.assertIn("g1_27dof_with_hands_min_collisions_flat_white.usd", script_source)
+        self.assertIn("expected_usd_path_suffix", script_source)
+        self.assertIn("usd_path_matches_expected", script_source)
+        self.assertIn("BRUSH_LINK", script_source)
+        self.assertIn("right_hand_middle_0_link", script_source)
+        self.assertIn("required_links_missing", script_source)
+        self.assertIn("body_names_contains_gripper", script_source)
+        self.assertIn("hand_masses", script_source)
+        self.assertIn("hand_default_joint_pos", script_source)
+        self.assertIn("collision_counts", script_source)
+        self.assertIn("enabled_self_collisions", script_source)
+        self.assertIn("json.dumps", script_source)
+
+    def test_isaac_asset_fk_validator_uses_loaded_hand_asset_not_urdf_only(self):
+        script_source = ISAAC_ASSET_FK_VALIDATE_SCRIPT.read_text(encoding="utf-8")
+
+        self.assertIn("HumanoidVerse/humanoidverse/data/robots/g1/g1_27dof_with_hands_min_collisions_flat_white.usd", script_source)
+        self.assertIn("expected_usd_path_suffix", script_source)
+        self.assertIn("--expected_usd_path_suffix", script_source)
+        self.assertIn("args_cli.expected_usd_path_suffix", script_source)
+        self.assertIn("usd_path_matches_expected", script_source)
+        self.assertIn("right_hand_index_1_link", script_source)
+        self.assertIn("body_link_state_w", script_source)
+        self.assertIn("write_joint_state_to_sim", script_source)
+        self.assertIn("write_root_pose_to_sim", script_source)
+        self.assertIn("dreamcontrol_dof_pos", script_source)
+        self.assertIn("visual_brush_tip_ref", script_source)
+        self.assertIn("kimodo_to_dreamcontrol_matrix", script_source)
+        self.assertIn("source_contract_failures", script_source)
+        self.assertNotIn("pytorch_kinematics", script_source)
+
+    def test_isaac_asset_fk_validator_can_sweep_candidate_hand_links(self):
+        script_source = ISAAC_ASSET_FK_VALIDATE_SCRIPT.read_text(encoding="utf-8")
+
+        self.assertIn("--candidate_body_links", script_source)
+        self.assertIn("--tip_offset_source", script_source)
+        self.assertIn("candidate_body_link_summaries", script_source)
+        self.assertIn("best_body_link", script_source)
+        self.assertIn("dreamcontrol_brush_offset", script_source)
+        self.assertIn("right_hand_index_0_link", script_source)
+        self.assertIn("right_hand_middle_1_link", script_source)
+
+    def test_workstation_env_defaults_training_prior_to_visual_source_bundle(self):
+        env_source = WORKSTATION_ENV_SCRIPT.read_text(encoding="utf-8")
+
+        self.assertIn(
+            f"export WALL_BRUSH_PRIOR=\"${{WALL_BRUSH_PRIOR:-/project/huyue/src/TrajGen/sample/Wall_Brush_27/{VISUAL_SOURCE_REF}}}\"",
+            env_source,
+        )
+        self.assertNotIn(
+            "export WALL_BRUSH_PRIOR=/project/huyue/src/TrajGen/sample/Wall_Brush_27/"
+            "wall_brush_27_prior_references_dreamcontrol_staged250_standprefix_approach_stroke_recover.npz",
+            env_source,
+        )
 
     def test_full_body_task_reset_contract_matches_button_press_style(self):
         source = _source()
@@ -337,6 +432,147 @@ class WallBrushFullBodyContractTest(unittest.TestCase):
         self.assertIn("action_mode_reference", play_source)
         self.assertIn("--action_smoothing_alpha", play_source)
         self.assertIn("smooth_actions", play_source)
+
+    def test_fixed_view_supports_no_checkpoint_zero_residual_playback(self):
+        play_source = PLAY_SCRIPT.read_text(encoding="utf-8")
+
+        self.assertIn("--zero_actions", play_source)
+        self.assertIn("--skip_checkpoint", play_source)
+        self.assertIn('resume_path = "zero_residual_no_checkpoint"', play_source)
+        self.assertIn("args_cli.zero_actions or args_cli.skip_checkpoint", play_source)
+        self.assertIn("torch.zeros((raw_env.num_envs, action_dim)", play_source)
+
+    def test_kinematic_replay_renders_reference_robot_as_translucent_ghost(self):
+        play_source = KINEMATIC_PLAY_SCRIPT.read_text(encoding="utf-8")
+        ghost_block = _function_block(play_source, "_make_reference_robot_translucent")
+
+        self.assertIn("--ghost_opacity", play_source)
+        self.assertIn("--ghost_color", play_source)
+        self.assertIn("UsdPreviewSurface", ghost_block)
+        self.assertIn("CreateDisplayOpacityAttr", ghost_block)
+        self.assertIn("UsdGeom.Subset", ghost_block)
+        self.assertIn('prim.GetName() == "visuals"', ghost_block)
+        self.assertIn("prim.SetInstanceable(False)", ghost_block)
+        self.assertIn("sim_utils.PreviewSurfaceCfg", ghost_block)
+        self.assertIn("sim_utils.bind_visual_material", ghost_block)
+        self.assertIn("stronger_than_descendants=True", ghost_block)
+
+    def test_kinematic_replay_alpha_composites_ghost_robot_over_background(self):
+        play_source = KINEMATIC_PLAY_SCRIPT.read_text(encoding="utf-8")
+
+        self.assertIn("--no_ghost_composite", play_source)
+        self.assertIn("import numpy as np", play_source)
+        self.assertIn("def _set_reference_robot_visibility", play_source)
+        self.assertIn("def _alpha_composite_robot", play_source)
+        self.assertIn("np.abs", play_source)
+        self.assertIn("frame_with_robot = env.render()", play_source)
+        self.assertIn("_set_reference_robot_visibility(stage, visual_paths, False)", play_source)
+        self.assertIn("frame_without_robot = env.render()", play_source)
+        self.assertIn("_alpha_composite_robot(frame_with_robot, frame_without_robot, args_cli.ghost_opacity)", play_source)
+
+    def test_kinematic_replay_defaults_to_motion_lib_prior_writer(self):
+        play_source = KINEMATIC_PLAY_SCRIPT.read_text(encoding="utf-8")
+
+        self.assertIn("--reference_pose_source", play_source)
+        self.assertIn('default="motion_lib_27"', play_source)
+        self.assertIn('"npz_pose"', play_source)
+        self.assertIn("def _write_motion_state", play_source)
+        self.assertIn("motion_res = _write_motion_state(env.unwrapped, args_cli.prior_id, step)", play_source)
+        self.assertIn("JointNamesOrder", play_source)
+
+    def test_overlay_playback_renders_solid_policy_and_translucent_reference_in_one_video(self):
+        play_source = OVERLAY_PLAY_SCRIPT.read_text(encoding="utf-8")
+
+        self.assertIn("args_cli.checkpoint", play_source)
+        self.assertIn("--zero_actions", play_source)
+        self.assertIn("--skip_checkpoint", play_source)
+        self.assertIn("--ghost_opacity", play_source)
+        self.assertIn("RslRlVecEnvWrapper", play_source)
+        self.assertIn("policy(obs)", play_source)
+        self.assertIn("def _snapshot_robot_state", play_source)
+        self.assertIn("def _restore_robot_state", play_source)
+        self.assertIn("def _write_reference_robot_state", play_source)
+        self.assertIn("def _alpha_composite_robot", play_source)
+        self.assertIn("render_env = env.env", play_source)
+        self.assertIn("frame_solid = render_env.render()", play_source)
+        self.assertIn("_write_reference_robot_state(env.unwrapped, args_cli.prior_id, overlay_step)", play_source)
+        self.assertIn("frame_reference = render_env.render()", play_source)
+        self.assertIn("frame_background = render_env.render()", play_source)
+        self.assertIn("_alpha_composite_robot(frame_solid, frame_reference, frame_background, args_cli.ghost_opacity)", play_source)
+
+    def test_overlay_reference_ghost_defaults_to_motion_lib_prior_writer(self):
+        play_source = OVERLAY_PLAY_SCRIPT.read_text(encoding="utf-8")
+
+        self.assertIn("--reference_pose_source", play_source)
+        self.assertIn('default="motion_lib_27"', play_source)
+        self.assertIn('"npz_pose"', play_source)
+        self.assertIn("def _write_reference_robot_state", play_source)
+        self.assertIn("_write_reference_robot_state(env.unwrapped, args_cli.prior_id, overlay_step)", play_source)
+        self.assertIn("JointNamesOrder", play_source)
+
+    def test_replay_scripts_distinguish_visual_qpos_from_training_27dof_npz_modes(self):
+        for script in (KINEMATIC_PLAY_SCRIPT, OVERLAY_PLAY_SCRIPT):
+            play_source = script.read_text(encoding="utf-8")
+
+            self.assertIn('"motion_lib_27"', play_source)
+            self.assertIn('"dreamcontrol_27dof"', play_source)
+            self.assertIn('"visual_qpos"', play_source)
+            self.assertIn('"npz_pose"', play_source)
+            self.assertIn("def _load_npz_pose_data(path: str, pose_source: str)", play_source)
+            self.assertIn('if pose_source == "visual_qpos":', play_source)
+            self.assertIn('"visual_qpos_36_from_kimodo_stage"', play_source)
+            self.assertIn('if pose_source in ("dreamcontrol_27dof", "npz_pose"):', play_source)
+            self.assertLess(
+                play_source.index('if "dreamcontrol_dof_pos" in data.files:'),
+                play_source.index('elif "dreamcontrol_dof_pos_29" in data.files:'),
+            )
+            self.assertIn('source_key = "dreamcontrol_dof_pos"', play_source)
+            self.assertIn("duration_s=", play_source)
+
+    def test_overlay_playback_marks_reference_brush_tip_separately_from_solid_tip(self):
+        play_source = OVERLAY_PLAY_SCRIPT.read_text(encoding="utf-8")
+
+        self.assertIn('REFERENCE_TIP_MARKER_PATH = "/Visuals/WallBrushOverlay/reference_brush_tip"', play_source)
+        self.assertIn('prim_path="/Visuals/WallBrushOverlay/solid_brush_tip"', play_source)
+        self.assertIn("prim_path=REFERENCE_TIP_MARKER_PATH", play_source)
+        self.assertIn("def _set_marker_visibility", play_source)
+        self.assertIn("def _update_solid_markers", play_source)
+        self.assertIn("def _update_reference_tip_marker", play_source)
+        self.assertIn("_set_marker_visibility(stage, REFERENCE_TIP_MARKER_PATH, False)", play_source)
+        self.assertIn("_update_reference_tip_marker(env.unwrapped, markers)", play_source)
+        self.assertIn("_set_marker_visibility(stage, REFERENCE_TIP_MARKER_PATH, True)", play_source)
+
+    def test_overlay_alignment_debug_script_reports_prior_semantics_and_geometry(self):
+        self.assertTrue(OVERLAY_DEBUG_SCRIPT.exists(), f"{OVERLAY_DEBUG_SCRIPT} is missing")
+        debug_source = OVERLAY_DEBUG_SCRIPT.read_text(encoding="utf-8")
+
+        self.assertIn('DEFAULT_DEBUG_FRAMES = tuple(range(0, 331, 30))', debug_source)
+        self.assertIn("--output_dir", debug_source)
+        self.assertIn("--debug_frames", debug_source)
+        self.assertIn("debug_overlay_metrics.json", debug_source)
+        self.assertIn("debug_frame_{frame:03d}.png", debug_source)
+        self.assertIn('"prior_semantics"', debug_source)
+        self.assertIn('"joint_pose_motion"', debug_source)
+        self.assertIn('"raw_prior"', debug_source)
+        self.assertIn('"decoded_prior"', debug_source)
+        self.assertIn('"joint_name_mapping"', debug_source)
+        self.assertIn('"model_tip_world"', debug_source)
+        self.assertIn('"prior_tip_world"', debug_source)
+        self.assertIn('"reference_tip_world"', debug_source)
+        self.assertIn('"wall_plane_signed_distance"', debug_source)
+        self.assertIn('"estimated_time_lag"', debug_source)
+        self.assertIn('"candidate_reference_points"', debug_source)
+        self.assertIn("--candidate_links", debug_source)
+        self.assertIn("right_wrist_yaw_link", debug_source)
+        self.assertIn("legacy_brush_offset", debug_source)
+        self.assertIn('"T_sim_to_render"', debug_source)
+        self.assertIn('"T_wall_to_world"', debug_source)
+        self.assertIn('"T_root_to_world"', debug_source)
+        self.assertIn('"determinant"', debug_source)
+        self.assertIn('"inverse_roundtrip_error"', debug_source)
+        self.assertIn("def _estimate_time_lag", debug_source)
+        self.assertIn("def _joint_mapping_table", debug_source)
+        self.assertIn("JointNamesOrder", debug_source)
 
     def test_eval_supports_default_joint_action_isolation_mode(self):
         eval_source = EVAL_SCRIPT.read_text(encoding="utf-8")
@@ -453,15 +689,16 @@ class WallBrushFullBodyContractTest(unittest.TestCase):
         )
         self.assertIn("rsl_rl_ppo_cfg:G1FlatPPORunnerCfg", init_source)
 
-    def test_brush_proxy_is_fingertip_link_without_legacy_brush_offset(self):
+    def test_brush_proxy_uses_mount_link_plus_dreamcontrol_brush_offset(self):
         source = _source()
         eval_source = EVAL_SCRIPT.read_text(encoding="utf-8")
         play_source = PLAY_SCRIPT.read_text(encoding="utf-8")
 
-        self.assertIn(f'BRUSH_LINK = "{FINGERTIP_BRUSH_LINK}"', source)
+        self.assertIn(f'BRUSH_LINK = "{BRUSH_MOUNT_LINK}"', source)
+        self.assertNotIn(f'BRUSH_LINK = "{LEGACY_FINGERTIP_BRUSH_LINK}"', source)
         self.assertNotIn(f'BRUSH_LINK = "{WRIST_BRUSH_LINK}"', source)
-        self.assertIn(f'default="{FINGERTIP_BRUSH_LINK}"', eval_source)
-        self.assertIn(f'BRUSH_LINK = "{FINGERTIP_BRUSH_LINK}"', play_source)
+        self.assertIn(f'default="{BRUSH_MOUNT_LINK}"', eval_source)
+        self.assertIn(f'BRUSH_LINK = "{BRUSH_MOUNT_LINK}"', play_source)
         self.assertNotIn(f'default="{WRIST_BRUSH_LINK}"', eval_source)
         self.assertNotIn(f'BRUSH_LINK = "{WRIST_BRUSH_LINK}"', play_source)
 
@@ -471,10 +708,8 @@ class WallBrushFullBodyContractTest(unittest.TestCase):
             flags=re.DOTALL,
         )
         self.assertIsNotNone(brush_tip_fn)
-        self.assertIn("return link_pos", brush_tip_fn.group("body"))
-        self.assertNotIn("motion_res[\"brush_offset\"]", brush_tip_fn.group("body"))
-        self.assertNotIn("+ motion_res[\"brush_offset\"]", eval_source)
-        self.assertNotIn("+ motion_res[\"brush_offset\"]", play_source)
+        self.assertIn('motion_res["brush_offset"]', brush_tip_fn.group("body"))
+        self.assertIn('return link_pos + motion_res["brush_offset"]', brush_tip_fn.group("body"))
 
     def test_standstill_row_contact_curriculum_keeps_warmstart_stability_and_adds_contact(self):
         source = _source()
@@ -606,7 +841,9 @@ class WallBrushFullBodyContractTest(unittest.TestCase):
         self.assertIn("set_joint_position_target", action_block)
 
         self.assertIn("class_type: type[ActionTerm] = WallBrushAgileLowerBodyAction", action_cfg_block)
-        self.assertIn(AGILE_TEACHER_POLICY, action_cfg_block)
+        self.assertIn(AGILE_TEACHER_POLICY_DEFAULT_ROOT, source)
+        self.assertIn(AGILE_TEACHER_POLICY_DEFAULT_FILE, source)
+        self.assertIn(AGILE_TEACHER_POLICY_ENV, action_cfg_block)
         self.assertIn("fixed_command: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.70)", action_cfg_block)
         self.assertIn("joint_names: list[str] = AGILE_LOWER_BODY_JOINTS", action_cfg_block)
 
@@ -722,7 +959,9 @@ class WallBrushFullBodyContractTest(unittest.TestCase):
         self.assertNotIn('"waist_pitch_joint"', actions_block)
         self.assertIn("scale=0.06", actions_block)
         self.assertIn('reference_mode="current"', actions_block)
-        self.assertIn(AGILE_TEACHER_POLICY, source)
+        self.assertIn(AGILE_TEACHER_POLICY_DEFAULT_ROOT, source)
+        self.assertIn(AGILE_TEACHER_POLICY_DEFAULT_FILE, source)
+        self.assertIn(AGILE_TEACHER_POLICY_ENV, source)
 
         self.assertIn("virtual_wall_force_band = RewTerm", rewards_block)
         self.assertIn("brush_normal_alignment = RewTerm", rewards_block)

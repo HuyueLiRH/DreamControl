@@ -63,7 +63,7 @@ parser.add_argument(
 parser.add_argument("--coverage_threshold", type=float, default=0.70, help="Training-milestone row coverage threshold.")
 parser.add_argument("--target_coverage_threshold", type=float, default=0.85, help="Acceptance-target row coverage threshold.")
 parser.add_argument("--backtracking_threshold", type=float, default=0.15, help="Allowed active-stroke backward-progress ratio.")
-parser.add_argument("--brush_link", type=str, default="right_hand_index_1_link", help="Brush proxy link name.")
+parser.add_argument("--brush_link", type=str, default="right_hand_middle_0_link", help="Brush mount link name.")
 parser.add_argument(
     "--trace_prior_ids",
     type=str,
@@ -477,7 +477,7 @@ def _measure(raw_env, brush_link: str):
     body_state_w = _as_torch(asset.data.body_state_w)
     root_quat_w = _as_torch(asset.data.root_quat_w)
     body_id = asset.body_names.index(brush_link)
-    brush_tip = body_state_w[:, body_id, :3] - raw_env.scene.env_origins
+    brush_tip = body_state_w[:, body_id, :3] - raw_env.scene.env_origins + motion_res["brush_offset"]
 
     wall_x_error = torch.abs(brush_tip[:, 0] - motion_res["wall_mid"][:, 0])
     row_yz_error = torch.norm(brush_tip[:, 1:3] - motion_res["brush_tip_pos"][:, 1:3], dim=1)
@@ -500,6 +500,7 @@ def _measure(raw_env, brush_link: str):
     root_pos = _as_torch(asset.data.root_pos_w) - raw_env.scene.env_origins
     root_position_error = torch.norm(root_pos - motion_res["root_pos"], dim=1)
     root_orientation_error_deg = torch.rad2deg(math_utils.quat_error_magnitude(motion_res["root_rot"], root_quat_w))
+    base_to_wall_distance = wall_x - root_pos[:, 0]
     self_collision_violation, self_collision_margin = _self_collision_proxy_stats(raw_env, asset, body_pos)
 
     return {
@@ -521,6 +522,7 @@ def _measure(raw_env, brush_link: str):
         "mean_right_arm_joint_prior_error_rad": torch.mean(right_arm_joint_error, dim=1),
         "root_position_error_m": root_position_error,
         "root_orientation_error_deg": root_orientation_error_deg,
+        "base_to_wall_distance_m": base_to_wall_distance,
         "self_collision_proxy_violation": self_collision_violation,
         "self_collision_margin_m": self_collision_margin,
     }
@@ -741,6 +743,9 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     max_brush_tip_jerk_mps3 = torch.zeros(num_envs, device=device)
     row_error_samples = [[] for _ in range(num_envs)]
     torso_yaw_samples = [[] for _ in range(num_envs)]
+    initial_base_to_wall_distance = _measure(raw, args_cli.brush_link)["base_to_wall_distance_m"].clone()
+    max_first2s_base_retreat = torch.zeros(num_envs, device=device)
+    first2_steps = max(1, int(round(2.0 / max(float(raw.step_dt), 1.0e-6))))
 
     with torch.inference_mode():
         for step in range(args_cli.num_steps):
@@ -855,6 +860,12 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             active_steps += active_f
             newly_active = active & (first_active_step < 0)
             first_active_step[newly_active] = step + 1
+            if step < first2_steps:
+                first2_retreat = (metrics["base_to_wall_distance_m"] - initial_base_to_wall_distance).clamp_min(0.0)
+                max_first2s_base_retreat = torch.maximum(
+                    max_first2s_base_retreat,
+                    torch.where(alive, first2_retreat, max_first2s_base_retreat),
+                )
 
             action_delta_mask = active & has_prev_actions
             active_action_delta_steps += action_delta_mask.float()
@@ -1137,6 +1148,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
                 "mean_right_arm_joint_prior_error_rad": float((sum_right_arm_joint_prior_error[idx] / denom[idx]).item()),
                 "mean_root_position_error_m": float((sum_root_position_error[idx] / denom[idx]).item()),
                 "mean_root_orientation_error_deg": float((sum_root_orientation_error[idx] / denom[idx]).item()),
+                "max_first2s_base_retreat_m": float(max_first2s_base_retreat[idx].item()),
                 "min_torso_clearance_m": float(min_torso_clearance[idx].item()) if active_count > 0 else 0.0,
                 "min_nonbrush_clearance_m": float(min_nonbrush_clearance[idx].item()) if active_count > 0 else 0.0,
                 "min_right_hand_clearance_m": float(min_right_hand_clearance[idx].item()) if active_count > 0 else 0.0,
@@ -1305,6 +1317,8 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         "mean_row_coverage": _safe_mean([row["row_coverage"] for row in valid]),
         "mean_backtracking_ratio": _safe_mean([row["backtracking_ratio"] for row in valid]),
         "max_backtracking_ratio": max([row["backtracking_ratio"] for row in valid], default=0.0),
+        "mean_first2s_base_retreat_m": _safe_mean([row["max_first2s_base_retreat_m"] for row in valid]),
+        "max_first2s_base_retreat_m": max([row["max_first2s_base_retreat_m"] for row in valid], default=0.0),
         "min_torso_clearance_m": min([row["min_torso_clearance_m"] for row in valid], default=0.0),
         "min_nonbrush_clearance_m": min([row["min_nonbrush_clearance_m"] for row in valid], default=0.0),
         "min_right_hand_clearance_m": min([row["min_right_hand_clearance_m"] for row in valid], default=0.0),
