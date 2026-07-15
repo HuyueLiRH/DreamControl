@@ -22,6 +22,17 @@ parser.add_argument("--num_steps", type=int, default=500, help="Maximum policy s
 parser.add_argument("--task", type=str, default="Isaac-Motion-Tracking-Wall-Brush-v0", help="Task name.")
 parser.add_argument("--agent", type=str, default="rsl_rl_cfg_entry_point", help="RL agent config entry point.")
 parser.add_argument("--seed", type=int, default=None, help="Environment seed.")
+parser.add_argument(
+    "--enable_observation_corruption",
+    action="store_true",
+    help="Keep the task-configured bounded observation noise enabled during evaluation.",
+)
+parser.add_argument(
+    "--observation_noise_scale",
+    type=float,
+    default=1.0,
+    help="Scale all configured uniform observation-noise bounds when corruption is enabled.",
+)
 parser.add_argument("--use_pretrained_checkpoint", action="store_true", help="Use a published pretrained checkpoint.")
 parser.add_argument("--output", type=str, default="/project/huyue/logs/wall_brush/eval/wall_brush_102prior_eval.json", help="JSON output path.")
 parser.add_argument("--contact_x_threshold", type=float, default=0.03, help="Legal brush-tip contact tolerance in meters.")
@@ -105,6 +116,24 @@ parser.add_argument(
     action="store_true",
     help="Create the environment and evaluate zero/reference actions without resolving or loading a checkpoint.",
 )
+parser.add_argument(
+    "--distill_dataset_output",
+    type=str,
+    default="",
+    help="Optional torch dataset output containing commanded observations and deterministic teacher actions.",
+)
+parser.add_argument(
+    "--distill_axis",
+    choices=("horizontal", "vertical"),
+    default=None,
+    help="Teacher family attached to every exported distillation sample.",
+)
+parser.add_argument(
+    "--distill_stride",
+    type=int,
+    default=2,
+    help="Export one teacher sample every N policy steps.",
+)
 cli_args.add_rsl_rl_args(parser)
 AppLauncher.add_app_launcher_args(parser)
 args_cli, hydra_args = parser.parse_known_args()
@@ -136,6 +165,13 @@ from isaaclab_tasks.manager_based.interactive_motion_tracking.g1.wall_brush_succ
 from isaaclab_tasks.utils import get_checkpoint_path
 from isaaclab_tasks.utils.hydra import hydra_task_config
 from isaaclab_tasks.utils.motion_lib.motion_lib_base import JointNamesOrder
+
+from wall_brush_distillation_contract import (
+    ACTION_DIM,
+    STUDENT_OBSERVATION_DIM,
+    TEACHER_OBSERVATION_DIM,
+    axis_one_hot,
+)
 
 
 installed_version = metadata.version("rsl-rl-lib")
@@ -247,6 +283,8 @@ RIGHT_ARM_JOINT_NAMES = [
     "right_wrist_pitch_joint",
     "right_wrist_yaw_joint",
 ]
+LOWER_BODY_JOINT_NAMES = list(JointNamesOrder[:13])
+LEFT_ARM_JOINT_NAMES = list(JointNamesOrder[13:20])
 SELF_COLLISION_PAIR_GROUPS = [
     ("right_hand_torso", RIGHT_HAND_NAMES, TORSO_HEAD_NAMES, 0.075),
     ("left_hand_torso", LEFT_HAND_NAMES, TORSO_HEAD_NAMES, 0.075),
@@ -273,6 +311,21 @@ def _build_runner(env, agent_cfg):
     if agent_cfg.class_name == "DistillationRunner":
         return DistillationRunner(env, agent_cfg.to_dict(), log_dir=None, device=agent_cfg.device)
     raise ValueError(f"Unsupported runner class: {agent_cfg.class_name}")
+
+
+def load_runner_for_inference(runner, resume_path: str) -> None:
+    """Load policy/value weights while intentionally ignoring optimizer state."""
+
+    runner.load(
+        resume_path,
+        load_cfg={
+            "actor": True,
+            "critic": True,
+            "optimizer": False,
+            "iteration": False,
+            "rnd": True,
+        },
+    )
 
 
 def _reset_to_prior_ids(raw_env, num_envs: int):
@@ -562,9 +615,33 @@ def _safe_mean(values):
     return sum(values) / len(values) if values else 0.0
 
 
+def _p95(values: list[float]) -> float:
+    if not values:
+        return 0.0
+    ordered = sorted(values)
+    return ordered[min(len(ordered) - 1, int(0.95 * (len(ordered) - 1)))]
+
+
 def _policy_obs(env):
     obs_result = env.get_observations()
     return obs_result[0] if isinstance(obs_result, tuple) else obs_result
+
+
+def actor_observation_tensor(observations) -> torch.Tensor:
+    """Extract the policy tensor from legacy tensors or RSL-RL 5 TensorDict observations."""
+
+    if torch.is_tensor(observations):
+        return observations
+    try:
+        candidate = observations["policy"]
+    except (KeyError, TypeError, IndexError):
+        try:
+            candidate = observations["actor"]
+        except (KeyError, TypeError, IndexError) as exc:
+            raise ValueError(f"cannot find actor observation tensor in {type(observations).__name__}") from exc
+    if not torch.is_tensor(candidate):
+        raise ValueError(f"actor observation must be a tensor, got {type(candidate).__name__}")
+    return candidate
 
 
 def action_mode_reference(raw_env) -> torch.Tensor:
@@ -625,7 +702,20 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     env_cfg.seed = agent_cfg.seed
     env_cfg.sim.device = args_cli.device if args_cli.device is not None else env_cfg.sim.device
     if hasattr(env_cfg.observations, "policy") and hasattr(env_cfg.observations.policy, "enable_corruption"):
-        env_cfg.observations.policy.enable_corruption = False
+        policy_obs_cfg = env_cfg.observations.policy
+        policy_obs_cfg.enable_corruption = args_cli.enable_observation_corruption
+        if args_cli.enable_observation_corruption:
+            noise_scale = max(0.0, float(args_cli.observation_noise_scale))
+            for term_name in dir(policy_obs_cfg):
+                if term_name.startswith("_"):
+                    continue
+                term_cfg = getattr(policy_obs_cfg, term_name)
+                noise_cfg = getattr(term_cfg, "noise", None)
+                if noise_cfg is None:
+                    continue
+                for bound_name in ("n_min", "n_max"):
+                    if hasattr(noise_cfg, bound_name):
+                        setattr(noise_cfg, bound_name, getattr(noise_cfg, bound_name) * noise_scale)
 
     log_root_path = os.path.abspath(os.path.join("logs", "rsl_rl", agent_cfg.experiment_name))
     if args_cli.skip_checkpoint:
@@ -650,10 +740,17 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         policy = None
     else:
         runner = _build_runner(env, agent_cfg)
-        runner.load(resume_path)
+        load_runner_for_inference(runner, resume_path)
         policy = runner.get_inference_policy(device=env.unwrapped.device)
 
     raw = env.unwrapped
+    if args_cli.distill_dataset_output:
+        if args_cli.distill_axis is None:
+            raise ValueError("--distill_axis is required with --distill_dataset_output")
+        if args_cli.zero_actions or args_cli.default_actions or args_cli.reference_actions or args_cli.skip_checkpoint:
+            raise ValueError("distillation export requires a checkpoint teacher policy")
+        if int(args_cli.distill_stride) <= 0:
+            raise ValueError("--distill_stride must be positive")
     if args_cli.default_stand_reset:
         prior_ids = _reset_to_default_stand(raw, args_cli.num_envs)
     else:
@@ -670,7 +767,14 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     action_dim = int(raw.action_manager.total_action_dim)
     right_arm_action_ids = _joint_order_indices(RIGHT_ARM_JOINT_NAMES, device)
     right_arm_action_ids = right_arm_action_ids[right_arm_action_ids < action_dim]
+    lower_body_action_ids = _joint_order_indices(LOWER_BODY_JOINT_NAMES, device)
+    lower_body_action_ids = lower_body_action_ids[lower_body_action_ids < action_dim]
+    left_arm_action_ids = _joint_order_indices(LEFT_ARM_JOINT_NAMES, device)
+    left_arm_action_ids = left_arm_action_ids[left_arm_action_ids < action_dim]
     asset: Articulation = raw.scene["robot"]
+    lower_body_joint_ids = torch.tensor(
+        [asset.joint_names.index(name) for name in LOWER_BODY_JOINT_NAMES], device=device, dtype=torch.long
+    )
     all_body_ids = torch.arange(len(asset.body_names), device=device, dtype=torch.long)
     illegal_body_ids = _body_ids(asset, ILLEGAL_WALL_CONTACT_NAMES, device)
     torso_head_ids = _body_ids(asset, TORSO_HEAD_NAMES, device)
@@ -756,6 +860,10 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     max_active_action_delta_l2 = torch.zeros(num_envs, device=device)
     sum_active_right_arm_action_delta_l2 = torch.zeros(num_envs, device=device)
     max_active_right_arm_action_delta_l2 = torch.zeros(num_envs, device=device)
+    stability_steps = torch.zeros(num_envs, device=device)
+    sum_root_roll_pitch_ang_vel_sq = torch.zeros(num_envs, device=device)
+    sum_base_lateral_speed_sq = torch.zeros(num_envs, device=device)
+    sum_lower_body_joint_vel_sq = torch.zeros(num_envs, device=device)
     prev_brush_tip = torch.zeros((num_envs, 3), device=device)
     has_prev_brush_tip = torch.zeros(num_envs, dtype=torch.bool, device=device)
     prev_brush_tip_vel = torch.zeros((num_envs, 3), device=device)
@@ -773,9 +881,16 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     max_brush_tip_jerk_mps3 = torch.zeros(num_envs, device=device)
     row_error_samples = [[] for _ in range(num_envs)]
     torso_yaw_samples = [[] for _ in range(num_envs)]
+    root_roll_pitch_ang_vel_samples = [[] for _ in range(num_envs)]
+    lower_body_action_delta_samples = [[] for _ in range(num_envs)]
+    left_arm_action_delta_samples = [[] for _ in range(num_envs)]
     initial_base_to_wall_distance = _measure(raw, args_cli.brush_link)["base_to_wall_distance_m"].clone()
     max_first2s_base_retreat = torch.zeros(num_envs, device=device)
     first2_steps = max(1, int(round(2.0 / max(float(raw.step_dt), 1.0e-6))))
+    teacher_dataset_observations = []
+    teacher_dataset_actions = []
+    teacher_dataset_prior_ids = []
+    teacher_dataset_steps = []
 
     with torch.inference_mode():
         for step in range(args_cli.num_steps):
@@ -836,6 +951,25 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
                 actions = policy(obs)
             actions = smooth_actions(actions, smoothed_actions, smoothing_alpha)
             smoothed_actions = actions.clone()
+            if args_cli.distill_dataset_output and step % int(args_cli.distill_stride) == 0:
+                teacher_observation = actor_observation_tensor(obs)
+                if teacher_observation.ndim != 2 or teacher_observation.shape[1] != TEACHER_OBSERVATION_DIM:
+                    shape = tuple(teacher_observation.shape)
+                    raise ValueError(
+                        f"teacher policy observation must be [N, {TEACHER_OBSERVATION_DIM}], got {shape}"
+                    )
+                command = torch.tensor(
+                    axis_one_hot(args_cli.distill_axis), device=device, dtype=teacher_observation.dtype
+                )
+                command = command.unsqueeze(0).expand(teacher_observation.shape[0], -1)
+                commanded_observation = torch.cat([teacher_observation, command], dim=1)
+                sample_mask = alive_before_step
+                teacher_dataset_observations.append(commanded_observation[sample_mask].detach().cpu())
+                teacher_dataset_actions.append(actions[sample_mask].detach().cpu())
+                teacher_dataset_prior_ids.append(prior_ids[sample_mask].detach().cpu())
+                teacher_dataset_steps.append(
+                    torch.full((int(sample_mask.sum().item()),), step, dtype=torch.int32)
+                )
             action_delta = torch.norm(actions - prev_actions, dim=1)
             if right_arm_action_ids.numel() > 0:
                 right_arm_action_delta = torch.norm(
@@ -843,6 +977,12 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
                 )
             else:
                 right_arm_action_delta = torch.zeros(num_envs, device=device)
+            lower_body_action_delta = torch.norm(
+                actions[:, lower_body_action_ids] - prev_actions[:, lower_body_action_ids], dim=1
+            )
+            left_arm_action_delta = torch.norm(
+                actions[:, left_arm_action_ids] - prev_actions[:, left_arm_action_ids], dim=1
+            )
             obs, _, dones, _ = env.step(actions)
             if policy is not None and version.parse(installed_version) >= version.parse("4.0.0"):
                 policy.reset(dones)
@@ -883,6 +1023,18 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             alive = alive & ~dones_bool
             if not torch.any(alive):
                 break
+
+            stability_mask = alive
+            stability_f = stability_mask.float()
+            root_roll_pitch_ang_vel = torch.norm(_as_torch(asset.data.root_ang_vel_b)[:, :2], dim=1)
+            base_lateral_speed = torch.norm(_as_torch(asset.data.root_lin_vel_b)[:, :2], dim=1)
+            lower_body_joint_vel_sq = torch.mean(
+                torch.square(_as_torch(asset.data.joint_vel)[:, lower_body_joint_ids]), dim=1
+            )
+            stability_steps += stability_f
+            sum_root_roll_pitch_ang_vel_sq += torch.square(root_roll_pitch_ang_vel) * stability_f
+            sum_base_lateral_speed_sq += torch.square(base_lateral_speed) * stability_f
+            sum_lower_body_joint_vel_sq += lower_body_joint_vel_sq * stability_f
 
             metrics = _measure(raw, args_cli.brush_link)
             active = metrics["active"] & alive
@@ -1073,6 +1225,10 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
                             "foot_slip_m": float(foot_slip[env_id].item()),
                             "action_delta_l2": float(action_delta[env_id].item()),
                             "right_arm_action_delta_l2": float(right_arm_action_delta[env_id].item()),
+                            "lower_body_action_delta_l2": float(lower_body_action_delta[env_id].item()),
+                            "left_arm_action_delta_l2": float(left_arm_action_delta[env_id].item()),
+                            "root_roll_pitch_ang_vel_rps": float(root_roll_pitch_ang_vel[env_id].item()),
+                            "base_lateral_speed_mps": float(base_lateral_speed[env_id].item()),
                             "brush_tip_speed_mps": float(tip_speed[env_id].item()),
                             "brush_tip_accel_mps2": float(tip_accel_norm[env_id].item()),
                             "brush_tip_jerk_mps3": float(tip_jerk_norm[env_id].item()),
@@ -1089,6 +1245,12 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             for env_id in active_ids:
                 row_error_samples[env_id].append(float(row_values[env_id]))
                 torso_yaw_samples[env_id].append(float(yaw_values[env_id]))
+            stability_ids = stability_mask.nonzero(as_tuple=False).flatten().detach().cpu().tolist()
+            for env_id in stability_ids:
+                root_roll_pitch_ang_vel_samples[env_id].append(float(root_roll_pitch_ang_vel[env_id].item()))
+                if bool(has_prev_actions[env_id].item()):
+                    lower_body_action_delta_samples[env_id].append(float(lower_body_action_delta[env_id].item()))
+                    left_arm_action_delta_samples[env_id].append(float(left_arm_action_delta[env_id].item()))
 
             prev_actions[alive_before_step] = actions[alive_before_step]
             has_prev_actions[alive_before_step] = True
@@ -1116,6 +1278,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         forward = float(forward_progress[idx].item())
         backtracking_ratio = backward / max(forward + backward, 1e-6)
         action_delta_denom = active_action_delta_steps[idx].clamp_min(1.0)
+        stability_denom = stability_steps[idx].clamp_min(1.0)
         tip_vel_denom = brush_tip_vel_steps[idx].clamp_min(1.0)
         tip_accel_denom = brush_tip_accel_steps[idx].clamp_min(1.0)
         tip_jerk_denom = brush_tip_jerk_steps[idx].clamp_min(1.0)
@@ -1198,6 +1361,18 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
                     (sum_active_right_arm_action_delta_l2[idx] / action_delta_denom).item()
                 ),
                 "max_active_right_arm_action_delta_l2": float(max_active_right_arm_action_delta_l2[idx].item()),
+                "rms_root_roll_pitch_ang_vel_rps": float(
+                    torch.sqrt(sum_root_roll_pitch_ang_vel_sq[idx] / stability_denom).item()
+                ),
+                "p95_root_roll_pitch_ang_vel_rps": _p95(root_roll_pitch_ang_vel_samples[idx]),
+                "rms_base_lateral_speed_mps": float(
+                    torch.sqrt(sum_base_lateral_speed_sq[idx] / stability_denom).item()
+                ),
+                "rms_lower_body_joint_vel_rps": float(
+                    torch.sqrt(sum_lower_body_joint_vel_sq[idx] / stability_denom).item()
+                ),
+                "p95_lower_body_action_delta_l2": _p95(lower_body_action_delta_samples[idx]),
+                "p95_left_arm_action_delta_l2": _p95(left_arm_action_delta_samples[idx]),
                 "mean_brush_tip_speed_mps": float((sum_brush_tip_speed_mps[idx] / tip_vel_denom).item()),
                 "max_brush_tip_speed_mps": float(max_brush_tip_speed_mps[idx].item()),
                 "mean_brush_tip_accel_mps2": float((sum_brush_tip_accel_mps2[idx] / tip_accel_denom).item()),
@@ -1267,6 +1442,9 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     summary = {
         "task": args_cli.task,
         "checkpoint": resume_path,
+        "seed": int(agent_cfg.seed),
+        "observation_corruption_enabled": bool(args_cli.enable_observation_corruption),
+        "observation_noise_scale": float(args_cli.observation_noise_scale),
         "reset_mode": "default_stand" if args_cli.default_stand_reset else "motion_prior",
         "action_mode": (
             "reference_actions"
@@ -1363,6 +1541,24 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         "max_active_right_arm_action_delta_l2": max(
             [row["max_active_right_arm_action_delta_l2"] for row in valid], default=0.0
         ),
+        "rms_root_roll_pitch_ang_vel_rps": _safe_mean(
+            [row["rms_root_roll_pitch_ang_vel_rps"] for row in valid]
+        ),
+        "p95_root_roll_pitch_ang_vel_rps": max(
+            [row["p95_root_roll_pitch_ang_vel_rps"] for row in valid], default=0.0
+        ),
+        "rms_base_lateral_speed_mps": _safe_mean(
+            [row["rms_base_lateral_speed_mps"] for row in valid]
+        ),
+        "rms_lower_body_joint_vel_rps": _safe_mean(
+            [row["rms_lower_body_joint_vel_rps"] for row in valid]
+        ),
+        "p95_lower_body_action_delta_l2": max(
+            [row["p95_lower_body_action_delta_l2"] for row in valid], default=0.0
+        ),
+        "p95_left_arm_action_delta_l2": max(
+            [row["p95_left_arm_action_delta_l2"] for row in valid], default=0.0
+        ),
         "mean_brush_tip_speed_mps": _safe_mean([row["mean_brush_tip_speed_mps"] for row in valid]),
         "max_brush_tip_speed_mps": max([row["max_brush_tip_speed_mps"] for row in valid], default=0.0),
         "mean_brush_tip_accel_mps2": _safe_mean([row["mean_brush_tip_accel_mps2"] for row in valid]),
@@ -1402,6 +1598,37 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     print(json.dumps(summary, indent=2))
     print(f"[INFO] Wrote {output}")
     print(f"[INFO] Wrote {csv_path}")
+    if args_cli.distill_dataset_output:
+        observations = torch.cat(teacher_dataset_observations, dim=0)
+        actions = torch.cat(teacher_dataset_actions, dim=0)
+        exported_prior_ids = torch.cat(teacher_dataset_prior_ids, dim=0)
+        exported_steps = torch.cat(teacher_dataset_steps, dim=0)
+        if observations.shape[1] != STUDENT_OBSERVATION_DIM or actions.shape[1] != ACTION_DIM:
+            raise ValueError(
+                f"distillation tensor dimensions must be {STUDENT_OBSERVATION_DIM}D/{ACTION_DIM}D, "
+                f"got {tuple(observations.shape)}/{tuple(actions.shape)}"
+            )
+        teacher_dataset = {
+            "observations": observations,
+            "actions": actions,
+            "prior_ids": exported_prior_ids,
+            "steps": exported_steps,
+            "metadata": {
+                "axis": args_cli.distill_axis,
+                "observation_dim": STUDENT_OBSERVATION_DIM,
+                "action_dim": ACTION_DIM,
+                "motion_count": num_envs,
+                "sample_count": int(observations.shape[0]),
+                "stride": int(args_cli.distill_stride),
+                "task": args_cli.task,
+                "checkpoint": resume_path,
+                "eval_output": str(output),
+            },
+        }
+        dataset_output = Path(args_cli.distill_dataset_output)
+        dataset_output.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(teacher_dataset, dataset_output)
+        print(f"[INFO] Wrote {dataset_output}")
     env.close()
 
 

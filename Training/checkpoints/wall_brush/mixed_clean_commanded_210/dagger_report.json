@@ -1,0 +1,53 @@
+{
+  "horizontal": {
+    "action_dim": 27,
+    "axis": "horizontal",
+    "base_sample_count": 25500,
+    "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/2026-06-26_13-13-53-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-a_accepted102_velocitymatched_fromscratch_8192env_20000iter_20260626/model_19999.pt",
+    "dagger": {
+      "horizontal_teacher_checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/2026-06-26_13-13-53-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-a_accepted102_velocitymatched_fromscratch_8192env_20000iter_20260626/model_19999.pt",
+      "stride": 2,
+      "student_checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_distilled_epsfixed_20260710/model_0.pt",
+      "teacher_blend": 0.25,
+      "vertical_teacher_checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/2026-07-07_11-04-42-Vertical-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-a_vertical_wall_brush_onecolumn108_model19999_continue10000_jittertrend_20260707/model_29998.pt"
+    },
+    "dagger_sample_count": 25500,
+    "eval_output": "/project/huyue/logs/wall_brush/distillation/teachers_clean_20260710/horizontal_teacher_eval.json",
+    "motion_count": 102,
+    "observation_dim": 994,
+    "sample_count": 51000,
+    "stride": 2,
+    "task": "Isaac-Motion-Tracking-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0"
+  },
+  "horizontal_teacher_checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/2026-06-26_13-13-53-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-a_accepted102_velocitymatched_fromscratch_8192env_20000iter_20260626/model_19999.pt",
+  "mean_done_step": 500.0000305175781,
+  "num_envs": 210,
+  "num_steps": 500,
+  "stride": 2,
+  "student_checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_distilled_epsfixed_20260710/model_0.pt",
+  "student_teacher_mse": 0.002213177693173999,
+  "survived_count": 210,
+  "task": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+  "teacher_blend": 0.25,
+  "vertical": {
+    "action_dim": 27,
+    "axis": "vertical",
+    "base_sample_count": 27000,
+    "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/2026-07-07_11-04-42-Vertical-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-a_vertical_wall_brush_onecolumn108_model19999_continue10000_jittertrend_20260707/model_29998.pt",
+    "dagger": {
+      "horizontal_teacher_checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/2026-06-26_13-13-53-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-a_accepted102_velocitymatched_fromscratch_8192env_20000iter_20260626/model_19999.pt",
+      "stride": 2,
+      "student_checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_distilled_epsfixed_20260710/model_0.pt",
+      "teacher_blend": 0.25,
+      "vertical_teacher_checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/2026-07-07_11-04-42-Vertical-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-a_vertical_wall_brush_onecolumn108_model19999_continue10000_jittertrend_20260707/model_29998.pt"
+    },
+    "dagger_sample_count": 27000,
+    "eval_output": "/project/huyue/logs/wall_brush/distillation/teachers_clean_20260710/vertical_teacher_eval.json",
+    "motion_count": 108,
+    "observation_dim": 994,
+    "sample_count": 54000,
+    "stride": 2,
+    "task": "Isaac-Motion-Tracking-Vertical-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0"
+  },
+  "vertical_teacher_checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/2026-07-07_11-04-42-Vertical-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-a_vertical_wall_brush_onecolumn108_model19999_continue10000_jittertrend_20260707/model_29998.pt"
+}

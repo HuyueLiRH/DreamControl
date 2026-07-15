@@ -72,6 +72,22 @@ class G1WallBrushWarmstartPPORunnerCfg(G1WallBrushPPORunnerCfg):
 
 
 @configclass
+class G1WallBrushStabilityFineTunePPORunnerCfg(G1WallBrushWarmstartPPORunnerCfg):
+    """Small trust-region updates for stability without erasing the distilled task policy."""
+
+    def __post_init__(self):
+        super().__post_init__()
+
+        self.save_interval = 25
+        self.policy.init_noise_std = 0.003
+        self.algorithm.learning_rate = 2.0e-5
+        self.algorithm.clip_param = 0.08
+        self.algorithm.entropy_coef = 2.0e-5
+        self.algorithm.num_learning_epochs = 2
+        self.algorithm.desired_kl = 0.002
+
+
+@configclass
 class G1WallBrushStancePPORunnerCfg(G1FlatPPORunnerCfg):
     def __post_init__(self):
         super().__post_init__()
