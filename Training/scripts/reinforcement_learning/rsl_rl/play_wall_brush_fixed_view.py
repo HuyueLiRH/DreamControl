@@ -5,6 +5,10 @@ import argparse
 import os
 import sys
 import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from wall_brush_task_planner import resolve_body_index  # isort: skip
 
 from isaaclab.app import AppLauncher
 
@@ -43,11 +47,11 @@ parser.add_argument("--show_wall_brush_markers", action="store_true", default=Tr
 parser.add_argument("--hide_wall_brush_markers", action="store_true", default=False, help="Disable review markers for Newton/renderer compatibility.")
 parser.add_argument("--disable_review_wall_material", action="store_true", default=False, help="Do not override the wall material.")
 parser.add_argument("--prior_id", type=int, default=0, help="Deterministic prior ID for qualitative review. Use -1 for random reset.")
-parser.add_argument("--brush_link", type=str, default="right_hand_index_1_link", help="Brush mount link name.")
+parser.add_argument("--brush_link", type=str, default="right_wrist_yaw_link", help="Brush mount link name.")
 parser.add_argument(
     "--brush_tip_mode",
     choices=("link_origin", "kimodo_local_fingertip"),
-    default="link_origin",
+    default="kimodo_local_fingertip",
     help="Display the selected link origin or the calibrated KIMODO fingertip proxy.",
 )
 parser.add_argument(
@@ -327,7 +331,7 @@ def _update_markers(raw_env, markers, trail: list[torch.Tensor]):
     wall_marker, tip_marker, row_marker, trail_marker, illegal_marker = markers
     asset: Articulation = raw_env.scene["robot"]
     motion_res = _motion_state(raw_env)
-    body_id = asset.body_names.index(args_cli.brush_link)
+    body_id = resolve_body_index(asset.body_names, args_cli.brush_link)
     env_origin = raw_env.scene.env_origins[0]
     wall_mid = motion_res["wall_mid"][0] + env_origin
     wall_y = torch.linspace(wall_mid[1] - WALL_HALF_Y, wall_mid[1] + WALL_HALF_Y, 13, device=raw_env.device)
