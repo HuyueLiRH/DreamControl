@@ -647,6 +647,9 @@ def _has_motion_lib(env) -> bool:
 def _motion_state(env, time_offset: float = 0.0):
     if not _has_motion_lib(env):
         return None
+    sequence_resolver = getattr(env, "wall_brush_sequence_motion_state", None)
+    if callable(sequence_resolver):
+        return sequence_resolver(time_offset=time_offset)
     motion_times = (
         env.episode_length_buf * env.step_dt
         + env.start_motion_times.clone().detach().to(device=env.device, dtype=torch.float32)

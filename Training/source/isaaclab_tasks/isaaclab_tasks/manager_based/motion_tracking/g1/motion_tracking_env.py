@@ -226,13 +226,26 @@ def get_keypts(joint_angles, joint_names, pk2_robot):
     return keypts
 
 
+def _resolve_motion_state(env: ManagerBasedRLEnv, time_offset: float = 0.0):
+    """Resolve a task-specific sequence reference or the standard single-motion reference."""
+
+    sequence_resolver = getattr(env, "wall_brush_sequence_motion_state", None)
+    if callable(sequence_resolver):
+        return sequence_resolver(time_offset=time_offset)
+    motion_times = (
+        env.episode_length_buf * env.step_dt
+        + env.start_motion_times.clone().detach().to(device=env.device, dtype=torch.float32)
+        + time_offset
+    )
+    return env.motion_lib.get_motion_state(env.motion_ids, motion_times)
+
+
 def keypts_deviation_ref_l2(env: ManagerBasedRLEnv, asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"), keypts_mask: List = KEYPTS_MASK) -> torch.Tensor:
     """Penalize deviation of keypoints from the reference keypoints."""
     # extract the used quantities (to enable type-hinting)
     asset: Articulation = env.scene[asset_cfg.name]
     # compute out of limits constraints
-    motion_times = env.episode_length_buf * env.step_dt + env.start_motion_times.clone().detach().to(device=env.device, dtype=torch.float32)
-    motion_res = env.motion_lib.get_motion_state(env.motion_ids, motion_times)
+    motion_res = _resolve_motion_state(env)
     joints = asset.data.joint_pos[:, asset_cfg.joint_ids]
     keypts_robot = get_keypts(joints, env.joint_names, env.pk2_robot)
     
@@ -249,8 +262,7 @@ def joint_deviation_ref_l1(env: ManagerBasedRLEnv, asset_cfg: SceneEntityCfg = S
     # extract the used quantities (to enable type-hinting)
     asset: Articulation = env.scene[asset_cfg.name]
     # compute out of limits constraints
-    motion_times = env.episode_length_buf * env.step_dt + env.start_motion_times.clone().detach().to(device=env.device, dtype=torch.float32)
-    motion_res = env.motion_lib.get_motion_state(env.motion_ids, motion_times)
+    motion_res = _resolve_motion_state(env)
     ref_joint_pos = motion_res["dof_pos"]
     angle = (asset.data.joint_pos[:, asset_cfg.joint_ids] - ref_joint_pos)*torch.tensor(joint_mask, device=env.device).unsqueeze(0)
     return torch.sum(torch.abs(angle), dim=1)
@@ -266,8 +278,7 @@ def position_tracking_error(env: ManagerBasedRLEnv, asset_cfg: SceneEntityCfg = 
     # extract the asset (to enable type hinting)
     asset: RigidObject = env.scene[asset_cfg.name]
     
-    motion_times = env.episode_length_buf * env.step_dt + env.start_motion_times.clone().detach().to(device=env.device, dtype=torch.float32)
-    motion_res = env.motion_lib.get_motion_state(env.motion_ids, motion_times)
+    motion_res = _resolve_motion_state(env)
     root_pos = motion_res["root_pos"]
     root_pos_robot = asset.data.root_pos_w - env.scene.env_origins
     
@@ -283,8 +294,7 @@ def orientation_tracking_error(env: ManagerBasedRLEnv, asset_cfg: SceneEntityCfg
     # extract the asset (to enable type hinting)
     asset: Articulation = env.scene[asset_cfg.name]
     
-    motion_times = env.episode_length_buf * env.step_dt + env.start_motion_times.clone().detach().to(device=env.device, dtype=torch.float32)
-    motion_res = env.motion_lib.get_motion_state(env.motion_ids, motion_times)
+    motion_res = _resolve_motion_state(env)
     root_rot = motion_res["root_rot"]
     return math_utils.quat_error_magnitude(root_rot, asset.data.root_quat_w)
 
@@ -470,8 +480,7 @@ def target_ref(env: ManagerBasedRLEnv, time_offset: float = 0., visualize_marker
         global_keypts = torch.zeros((env.scene.num_envs, 39, 3), device=env.device) + env.scene.env_origins.unsqueeze(1)
         root_rot[:, 0] = 1.0  # set the w component to 1.0 for identity quaternion
     else:
-        motion_times = env.episode_length_buf * env.step_dt + env.start_motion_times.clone().detach().to(device=env.device, dtype=torch.float32) + time_offset
-        motion_res = env.motion_lib.get_motion_state(env.motion_ids, motion_times)
+        motion_res = _resolve_motion_state(env, time_offset=time_offset)
         ref_joint_pos = motion_res["dof_pos"]
         ref_joint_vel = torch.zeros((env.scene.num_envs, 27), device=env.device)
         root_pos = motion_res["root_pos"]

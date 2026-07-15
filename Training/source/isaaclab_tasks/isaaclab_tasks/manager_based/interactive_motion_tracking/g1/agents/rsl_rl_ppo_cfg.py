@@ -88,6 +88,18 @@ class G1WallBrushStabilityFineTunePPORunnerCfg(G1WallBrushWarmstartPPORunnerCfg)
 
 
 @configclass
+class G1WallBrushSequenceRobustPPORunnerCfg(G1WallBrushStabilityFineTunePPORunnerCfg):
+    """Conservative PPO updates for long-horizon no-reset wall-brush sequences."""
+
+    def __post_init__(self):
+        super().__post_init__()
+
+        self.num_steps_per_env = 48
+        self.max_iterations = 5000
+        self.save_interval = 25
+
+
+@configclass
 class G1WallBrushStancePPORunnerCfg(G1FlatPPORunnerCfg):
     def __post_init__(self):
         super().__post_init__()
