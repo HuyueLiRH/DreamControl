@@ -10,6 +10,9 @@ import os
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from wall_brush_task_planner import parse_prior_ids  # isort: skip
+
 from isaaclab.app import AppLauncher
 
 import cli_args  # isort: skip
@@ -19,6 +22,7 @@ parser = argparse.ArgumentParser(description="Evaluate a wall-brush policy on de
 parser.add_argument("--disable_fabric", action="store_true", default=False, help="Disable fabric and use USD I/O.")
 parser.add_argument("--num_envs", type=int, default=102, help="Number of environments to evaluate.")
 parser.add_argument("--num_steps", type=int, default=500, help="Maximum policy steps per evaluated episode.")
+parser.add_argument("--prior_ids", type=str, default="", help="Comma-separated deterministic prior IDs; count must equal num_envs.")
 parser.add_argument("--task", type=str, default="Isaac-Motion-Tracking-Wall-Brush-v0", help="Task name.")
 parser.add_argument("--agent", type=str, default="rsl_rl_cfg_entry_point", help="RL agent config entry point.")
 parser.add_argument("--seed", type=int, default=None, help="Environment seed.")
@@ -279,7 +283,11 @@ def _reset_to_prior_ids(raw_env, num_envs: int):
     """Place each env at the first frame of a deterministic prior motion."""
     device = raw_env.device
     env_ids = torch.arange(num_envs, device=device)
-    prior_ids = torch.arange(num_envs, device=device, dtype=torch.long) % int(raw_env.total_motions)
+    prior_ids = torch.tensor(
+        parse_prior_ids(args_cli.prior_ids, num_envs=num_envs, total_motions=int(raw_env.total_motions)),
+        device=device,
+        dtype=torch.long,
+    )
     raw_env.motion_ids[env_ids] = prior_ids
     raw_env.start_motion_times[env_ids] = 0.0
     raw_env.episode_length_buf[env_ids] = 0
@@ -314,7 +322,11 @@ def _reset_to_default_stand(raw_env, num_envs: int):
     """Place each env at the asset default standing state while preserving deterministic prior IDs."""
     device = raw_env.device
     env_ids = torch.arange(num_envs, device=device)
-    prior_ids = torch.arange(num_envs, device=device, dtype=torch.long) % int(raw_env.total_motions)
+    prior_ids = torch.tensor(
+        parse_prior_ids(args_cli.prior_ids, num_envs=num_envs, total_motions=int(raw_env.total_motions)),
+        device=device,
+        dtype=torch.long,
+    )
     raw_env.motion_ids[env_ids] = prior_ids
     raw_env.start_motion_times[env_ids] = 0.0
     raw_env.episode_length_buf[env_ids] = 0
@@ -1279,6 +1291,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         ),
         "action_smoothing_alpha": smoothing_alpha,
         "num_envs": num_envs,
+        "prior_ids": [int(value) for value in prior_ids.detach().cpu().tolist()],
         "num_steps": args_cli.num_steps,
         "contact_x_threshold_m": args_cli.contact_x_threshold,
         "row_yz_threshold_m": args_cli.row_yz_threshold,

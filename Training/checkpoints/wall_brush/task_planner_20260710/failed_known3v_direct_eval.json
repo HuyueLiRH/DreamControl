@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "diagnostic": "mixed_policy_multi_stroke_no_physical_reset_sequence",
+  "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+  "prior_file": "/project/huyue/src/TrajGen/sample/Wall_Brush_Heldout_Crosshatch_3H3V_20260710/wall_brush_heldout_crosshatch_3h3v_interpolated.npz",
+  "prior_ids": [
+    3,
+    4,
+    5
+  ],
+  "horizontal_count": 3,
+  "mixed_checkpoint_used": true,
+  "steps_per_stroke": 499,
+  "segments": [
+    {
+      "axis": "vertical",
+      "source_prior_id": 3,
+      "combined_prior_id": 3,
+      "steps_requested": 499,
+      "ended_early": false,
+      "active_steps": 161,
+      "contact_ratio": 1.0,
+      "row_ratio": 1.0,
+      "combined_ratio": 1.0,
+      "strict_row_ratio_3cm": 1.0,
+      "strict_combined_ratio_3cm": 1.0,
+      "ordered_anchor_hits": 3,
+      "strict_ordered_anchor_hits_3cm": 3,
+      "row_coverage": 0.8296037688851357,
+      "max_foot_slip_m": 0.0052416822873055935,
+      "min_root_z_m": 0.7866261601448059,
+      "min_root_cos_z": 0.9843471646308899,
+      "first_action_jump_l2": null,
+      "segment_success": true,
+      "strict_segment_success": false,
+      "sequence_index": 0
+    },
+    {
+      "axis": "vertical",
+      "source_prior_id": 4,
+      "combined_prior_id": 4,
+      "steps_requested": 499,
+      "ended_early": false,
+      "active_steps": 161,
+      "contact_ratio": 1.0,
+      "row_ratio": 1.0,
+      "combined_ratio": 1.0,
+      "strict_row_ratio_3cm": 1.0,
+      "strict_combined_ratio_3cm": 1.0,
+      "ordered_anchor_hits": 3,
+      "strict_ordered_anchor_hits_3cm": 3,
+      "row_coverage": 0.8618550971150398,
+      "max_foot_slip_m": 0.005468330811709166,
+      "min_root_z_m": 0.7863113880157471,
+      "min_root_cos_z": 0.9839438199996948,
+      "first_action_jump_l2": 0.5595809817314148,
+      "segment_success": true,
+      "strict_segment_success": true,
+      "sequence_index": 1
+    },
+    {
+      "axis": "vertical",
+      "source_prior_id": 5,
+      "combined_prior_id": 4,
+      "steps_requested": 499,
+      "ended_early": true,
+      "active_steps": 161,
+      "contact_ratio": 1.0,
+      "row_ratio": 1.0,
+      "combined_ratio": 1.0,
+      "strict_row_ratio_3cm": 1.0,
+      "strict_combined_ratio_3cm": 1.0,
+      "ordered_anchor_hits": 3,
+      "strict_ordered_anchor_hits_3cm": 3,
+      "row_coverage": 0.8340634629130363,
+      "max_foot_slip_m": 0.015791121870279312,
+      "min_root_z_m": 0.7689422965049744,
+      "min_root_cos_z": 0.603162944316864,
+      "first_action_jump_l2": 0.40688109397888184,
+      "segment_success": false,
+      "strict_segment_success": false,
+      "sequence_index": 2
+    }
+  ],
+  "transitions": [
+    {
+      "physical_state_preserved": true,
+      "reference_clock_reset": true,
+      "reference_only_fields_changed": [
+        "motion_ids",
+        "start_motion_times",
+        "episode_length_buf"
+      ],
+      "state_delta": {
+        "root_position_max_abs_m": 0.0,
+        "root_quaternion_max_abs": 0.0,
+        "joint_position_max_abs_rad": 0.0
+      },
+      "metrics": {
+        "root_height_m": 0.787713348865509,
+        "torso_upright_deg": 3.7636397949540643,
+        "root_position_error_to_next_start_m": 0.005948483012616634,
+        "root_orientation_error_to_next_start_deg": 1.598988652229309,
+        "mean_joint_error_to_next_start_rad": 0.03552563488483429,
+        "brush_tip_error_to_next_start_m": 0.005296159069985151
+      },
+      "readiness": {
+        "ready_for_direct_chain": true,
+        "recommended_transition": "direct",
+        "failed_checks": [],
+        "checks": {
+          "root_height_m": {
+            "passed": true,
+            "threshold": ">= 0.65 m",
+            "value": 0.787713348865509
+          },
+          "torso_upright_deg": {
+            "passed": true,
+            "threshold": "<= 15 deg",
+            "value": 3.7636397949540643
+          },
+          "root_position_error_to_next_start_m": {
+            "passed": true,
+            "threshold": "<= 0.12 m",
+            "value": 0.005948483012616634
+          },
+          "root_orientation_error_to_next_start_deg": {
+            "passed": true,
+            "threshold": "<= 15 deg",
+            "value": 1.598988652229309
+          },
+          "mean_joint_error_to_next_start_rad": {
+            "passed": true,
+            "threshold": "<= 0.35 rad",
+            "value": 0.03552563488483429
+          },
+          "brush_tip_error_to_next_start_m": {
+            "passed": true,
+            "threshold": "<= 0.20 m",
+            "value": 0.005296159069985151
+          }
+        },
+        "stand_reposition_design": {
+          "phases": [
+            "recover_to_stand",
+            "stabilize",
+            "reposition_to_next_prior_start",
+            "handoff"
+          ],
+          "handoff_requires": [
+            "upright and root-height gate",
+            "joint/root error within next-prior thresholds",
+            "feet stable and no illegal collision"
+          ]
+        }
+      },
+      "from_prior_id": 3,
+      "to_prior_id": 4
+    },
+    {
+      "physical_state_preserved": true,
+      "reference_clock_reset": true,
+      "reference_only_fields_changed": [
+        "motion_ids",
+        "start_motion_times",
+        "episode_length_buf"
+      ],
+      "state_delta": {
+        "root_position_max_abs_m": 0.0,
+        "root_quaternion_max_abs": 0.0,
+        "joint_position_max_abs_rad": 0.0
+      },
+      "metrics": {
+        "root_height_m": 0.7865216135978699,
+        "torso_upright_deg": 4.287062256944801,
+        "root_position_error_to_next_start_m": 0.0062584844417870045,
+        "root_orientation_error_to_next_start_deg": 1.9005733728408813,
+        "mean_joint_error_to_next_start_rad": 0.0423840694129467,
+        "brush_tip_error_to_next_start_m": 0.010240977630019188
+      },
+      "readiness": {
+        "ready_for_direct_chain": true,
+        "recommended_transition": "direct",
+        "failed_checks": [],
+        "checks": {
+          "root_height_m": {
+            "passed": true,
+            "threshold": ">= 0.65 m",
+            "value": 0.7865216135978699
+          },
+          "torso_upright_deg": {
+            "passed": true,
+            "threshold": "<= 15 deg",
+            "value": 4.287062256944801
+          },
+          "root_position_error_to_next_start_m": {
+            "passed": true,
+            "threshold": "<= 0.12 m",
+            "value": 0.0062584844417870045
+          },
+          "root_orientation_error_to_next_start_deg": {
+            "passed": true,
+            "threshold": "<= 15 deg",
+            "value": 1.9005733728408813
+          },
+          "mean_joint_error_to_next_start_rad": {
+            "passed": true,
+            "threshold": "<= 0.35 rad",
+            "value": 0.0423840694129467
+          },
+          "brush_tip_error_to_next_start_m": {
+            "passed": true,
+            "threshold": "<= 0.20 m",
+            "value": 0.010240977630019188
+          }
+        },
+        "stand_reposition_design": {
+          "phases": [
+            "recover_to_stand",
+            "stabilize",
+            "reposition_to_next_prior_start",
+            "handoff"
+          ],
+          "handoff_requires": [
+            "upright and root-height gate",
+            "joint/root error within next-prior thresholds",
+            "feet stable and no illegal collision"
+          ]
+        }
+      },
+      "from_prior_id": 4,
+      "to_prior_id": 5
+    }
+  ],
+  "direct_chain_success": false,
+  "strict_direct_chain_success": false,
+  "requires_transition_controller": true,
+  "recommended_transition": "stand_reposition",
+  "continuous_execution_audit": {
+    "initial_physical_reset_count": 1,
+    "handoff_physical_reset_count": 0,
+    "total_physical_reset_count": 1,
+    "reference_clock_reset_count": 2,
+    "physical_state_preserved_at_every_handoff": true,
+    "segment_success_count": 2,
+    "strict_segment_success_count": 1,
+    "segment_count": 3,
+    "continuous_no_reset_between_strokes": false,
+    "video_files": [],
+    "single_continuous_video": false,
+    "acceptance_pass": false
+  },
+  "video": {
+    "requested": false,
+    "spec": null,
+    "files": []
+  }
+}

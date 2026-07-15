@@ -1,0 +1,560 @@
+{
+  "schema_version": 1,
+  "planner": "mixed_wall_brush_area_planner",
+  "region": {
+    "region_id": "wide_wall_requires_reposition",
+    "wall_x": 0.47,
+    "y_min": -0.225,
+    "y_max": 0.225,
+    "z_min": 0.835,
+    "z_max": 1.045
+  },
+  "config": {
+    "brush_width": 0.05,
+    "overlap": 0.2,
+    "horizontal_span": 0.15,
+    "vertical_span": 0.24,
+    "max_station_width": 0.15,
+    "vertical_reach_min": 0.835,
+    "vertical_reach_max": 1.045,
+    "wall_x_min": 0.41,
+    "wall_x_max": 0.49,
+    "coverage_resolution": 0.002,
+    "max_direct_horizontal_strokes": 5,
+    "max_direct_vertical_strokes": 2
+  },
+  "requested_mode": "auto",
+  "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+  "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+  "station_count": 3,
+  "stroke_count": 15,
+  "requires_reposition_controller": true,
+  "requires_stabilization_controller": false,
+  "continuous_execution_ready": false,
+  "blocked_reason": "multi-station plan requires a validated stand-and-reposition controller",
+  "stations": [
+    {
+      "station_id": "station-00",
+      "base_y_m": -0.15000000000000002,
+      "global_region_yz": [
+        -0.225,
+        -0.07500000000000001,
+        0.835,
+        1.045
+      ],
+      "local_region_yz": [
+        -0.07499999999999998,
+        0.07500000000000001,
+        0.835,
+        1.045
+      ],
+      "selected_mode": "horizontal",
+      "requires_reposition_from_previous": false,
+      "direct_chain_limit_pass": true,
+      "requires_stabilization_controller": false,
+      "strokes": [
+        {
+          "stroke_id": "station-00-stroke-000",
+          "station_index": 0,
+          "sequence_index": 0,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.07499999999999998,
+            0.86
+          ],
+          "local_end_yz": [
+            0.07500000000000001,
+            0.86
+          ],
+          "global_start_yz": [
+            -0.225,
+            0.86
+          ],
+          "global_end_yz": [
+            -0.07500000000000001,
+            0.86
+          ],
+          "target_params_p0_p1_wall_x": [
+            0.86,
+            1.3877787807814457e-17,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": true
+        },
+        {
+          "stroke_id": "station-00-stroke-001",
+          "station_index": 0,
+          "sequence_index": 1,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.07499999999999998,
+            0.9
+          ],
+          "local_end_yz": [
+            0.07500000000000001,
+            0.9
+          ],
+          "global_start_yz": [
+            -0.225,
+            0.9
+          ],
+          "global_end_yz": [
+            -0.07500000000000001,
+            0.9
+          ],
+          "target_params_p0_p1_wall_x": [
+            0.9,
+            1.3877787807814457e-17,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": false
+        },
+        {
+          "stroke_id": "station-00-stroke-002",
+          "station_index": 0,
+          "sequence_index": 2,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.07499999999999998,
+            0.9400000000000001
+          ],
+          "local_end_yz": [
+            0.07500000000000001,
+            0.9400000000000001
+          ],
+          "global_start_yz": [
+            -0.225,
+            0.9400000000000001
+          ],
+          "global_end_yz": [
+            -0.07500000000000001,
+            0.9400000000000001
+          ],
+          "target_params_p0_p1_wall_x": [
+            0.9400000000000001,
+            1.3877787807814457e-17,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": false
+        },
+        {
+          "stroke_id": "station-00-stroke-003",
+          "station_index": 0,
+          "sequence_index": 3,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.07499999999999998,
+            0.9800000000000001
+          ],
+          "local_end_yz": [
+            0.07500000000000001,
+            0.9800000000000001
+          ],
+          "global_start_yz": [
+            -0.225,
+            0.9800000000000001
+          ],
+          "global_end_yz": [
+            -0.07500000000000001,
+            0.9800000000000001
+          ],
+          "target_params_p0_p1_wall_x": [
+            0.9800000000000001,
+            1.3877787807814457e-17,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": false
+        },
+        {
+          "stroke_id": "station-00-stroke-004",
+          "station_index": 0,
+          "sequence_index": 4,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.07499999999999998,
+            1.02
+          ],
+          "local_end_yz": [
+            0.07500000000000001,
+            1.02
+          ],
+          "global_start_yz": [
+            -0.225,
+            1.02
+          ],
+          "global_end_yz": [
+            -0.07500000000000001,
+            1.02
+          ],
+          "target_params_p0_p1_wall_x": [
+            1.02,
+            1.3877787807814457e-17,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": false
+        }
+      ]
+    },
+    {
+      "station_id": "station-01",
+      "base_y_m": -1.3877787807814457e-17,
+      "global_region_yz": [
+        -0.07500000000000001,
+        0.07499999999999998,
+        0.835,
+        1.045
+      ],
+      "local_region_yz": [
+        -0.075,
+        0.075,
+        0.835,
+        1.045
+      ],
+      "selected_mode": "horizontal",
+      "requires_reposition_from_previous": true,
+      "direct_chain_limit_pass": true,
+      "requires_stabilization_controller": false,
+      "strokes": [
+        {
+          "stroke_id": "station-01-stroke-000",
+          "station_index": 1,
+          "sequence_index": 0,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.075,
+            0.86
+          ],
+          "local_end_yz": [
+            0.075,
+            0.86
+          ],
+          "global_start_yz": [
+            -0.07500000000000001,
+            0.86
+          ],
+          "global_end_yz": [
+            0.07499999999999998,
+            0.86
+          ],
+          "target_params_p0_p1_wall_x": [
+            0.86,
+            0.0,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": false
+        },
+        {
+          "stroke_id": "station-01-stroke-001",
+          "station_index": 1,
+          "sequence_index": 1,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.075,
+            0.9
+          ],
+          "local_end_yz": [
+            0.075,
+            0.9
+          ],
+          "global_start_yz": [
+            -0.07500000000000001,
+            0.9
+          ],
+          "global_end_yz": [
+            0.07499999999999998,
+            0.9
+          ],
+          "target_params_p0_p1_wall_x": [
+            0.9,
+            0.0,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": false
+        },
+        {
+          "stroke_id": "station-01-stroke-002",
+          "station_index": 1,
+          "sequence_index": 2,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.075,
+            0.9400000000000001
+          ],
+          "local_end_yz": [
+            0.075,
+            0.9400000000000001
+          ],
+          "global_start_yz": [
+            -0.07500000000000001,
+            0.9400000000000001
+          ],
+          "global_end_yz": [
+            0.07499999999999998,
+            0.9400000000000001
+          ],
+          "target_params_p0_p1_wall_x": [
+            0.9400000000000001,
+            0.0,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": false
+        },
+        {
+          "stroke_id": "station-01-stroke-003",
+          "station_index": 1,
+          "sequence_index": 3,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.075,
+            0.9800000000000001
+          ],
+          "local_end_yz": [
+            0.075,
+            0.9800000000000001
+          ],
+          "global_start_yz": [
+            -0.07500000000000001,
+            0.9800000000000001
+          ],
+          "global_end_yz": [
+            0.07499999999999998,
+            0.9800000000000001
+          ],
+          "target_params_p0_p1_wall_x": [
+            0.9800000000000001,
+            0.0,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": false
+        },
+        {
+          "stroke_id": "station-01-stroke-004",
+          "station_index": 1,
+          "sequence_index": 4,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.075,
+            1.02
+          ],
+          "local_end_yz": [
+            0.075,
+            1.02
+          ],
+          "global_start_yz": [
+            -0.07500000000000001,
+            1.02
+          ],
+          "global_end_yz": [
+            0.07499999999999998,
+            1.02
+          ],
+          "target_params_p0_p1_wall_x": [
+            1.02,
+            0.0,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": false
+        }
+      ]
+    },
+    {
+      "station_id": "station-02",
+      "base_y_m": 0.14999999999999997,
+      "global_region_yz": [
+        0.07499999999999998,
+        0.22499999999999995,
+        0.835,
+        1.045
+      ],
+      "local_region_yz": [
+        -0.07499999999999998,
+        0.07499999999999998,
+        0.835,
+        1.045
+      ],
+      "selected_mode": "horizontal",
+      "requires_reposition_from_previous": true,
+      "direct_chain_limit_pass": true,
+      "requires_stabilization_controller": false,
+      "strokes": [
+        {
+          "stroke_id": "station-02-stroke-000",
+          "station_index": 2,
+          "sequence_index": 0,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.075,
+            0.86
+          ],
+          "local_end_yz": [
+            0.075,
+            0.86
+          ],
+          "global_start_yz": [
+            0.07499999999999997,
+            0.86
+          ],
+          "global_end_yz": [
+            0.22499999999999998,
+            0.86
+          ],
+          "target_params_p0_p1_wall_x": [
+            0.86,
+            0.0,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": false
+        },
+        {
+          "stroke_id": "station-02-stroke-001",
+          "station_index": 2,
+          "sequence_index": 1,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.075,
+            0.9
+          ],
+          "local_end_yz": [
+            0.075,
+            0.9
+          ],
+          "global_start_yz": [
+            0.07499999999999997,
+            0.9
+          ],
+          "global_end_yz": [
+            0.22499999999999998,
+            0.9
+          ],
+          "target_params_p0_p1_wall_x": [
+            0.9,
+            0.0,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": false
+        },
+        {
+          "stroke_id": "station-02-stroke-002",
+          "station_index": 2,
+          "sequence_index": 2,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.075,
+            0.9400000000000001
+          ],
+          "local_end_yz": [
+            0.075,
+            0.9400000000000001
+          ],
+          "global_start_yz": [
+            0.07499999999999997,
+            0.9400000000000001
+          ],
+          "global_end_yz": [
+            0.22499999999999998,
+            0.9400000000000001
+          ],
+          "target_params_p0_p1_wall_x": [
+            0.9400000000000001,
+            0.0,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": false
+        },
+        {
+          "stroke_id": "station-02-stroke-003",
+          "station_index": 2,
+          "sequence_index": 3,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.075,
+            0.9800000000000001
+          ],
+          "local_end_yz": [
+            0.075,
+            0.9800000000000001
+          ],
+          "global_start_yz": [
+            0.07499999999999997,
+            0.9800000000000001
+          ],
+          "global_end_yz": [
+            0.22499999999999998,
+            0.9800000000000001
+          ],
+          "target_params_p0_p1_wall_x": [
+            0.9800000000000001,
+            0.0,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": false
+        },
+        {
+          "stroke_id": "station-02-stroke-004",
+          "station_index": 2,
+          "sequence_index": 4,
+          "axis": "horizontal",
+          "local_start_yz": [
+            -0.075,
+            1.02
+          ],
+          "local_end_yz": [
+            0.075,
+            1.02
+          ],
+          "global_start_yz": [
+            0.07499999999999997,
+            1.02
+          ],
+          "global_end_yz": [
+            0.22499999999999998,
+            1.02
+          ],
+          "target_params_p0_p1_wall_x": [
+            1.02,
+            0.0,
+            0.47
+          ],
+          "task_id": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+          "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+          "physical_reset_before_stroke": false
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "resolution_m": 0.002,
+    "target_area_m2": 0.09449999999999999,
+    "coverage_ratio": 1.0,
+    "missed_ratio": 0.0,
+    "overpaint_ratio": 0.37396825396825395
+  }
+}

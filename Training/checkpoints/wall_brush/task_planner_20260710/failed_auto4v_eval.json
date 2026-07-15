@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "diagnostic": "mixed_policy_multi_stroke_no_physical_reset_sequence",
+  "checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+  "prior_file": "/project/huyue/src/TrajGen/sample/Wall_Brush_AreaPlan_Auto4V_20260710/wall_brush_area_plan_auto4v.npz",
+  "prior_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "horizontal_count": 0,
+  "mixed_checkpoint_used": true,
+  "steps_per_stroke": 499,
+  "segments": [
+    {
+      "axis": "vertical",
+      "source_prior_id": 0,
+      "combined_prior_id": 0,
+      "steps_requested": 499,
+      "ended_early": false,
+      "active_steps": 161,
+      "contact_ratio": 1.0,
+      "row_ratio": 1.0,
+      "combined_ratio": 1.0,
+      "strict_row_ratio_3cm": 1.0,
+      "strict_combined_ratio_3cm": 1.0,
+      "ordered_anchor_hits": 3,
+      "strict_ordered_anchor_hits_3cm": 3,
+      "row_coverage": 0.8306575119495392,
+      "max_foot_slip_m": 0.00524979829788208,
+      "min_root_z_m": 0.7866258025169373,
+      "min_root_cos_z": 0.9843582510948181,
+      "first_action_jump_l2": null,
+      "segment_success": true,
+      "strict_segment_success": false,
+      "sequence_index": 0
+    },
+    {
+      "axis": "vertical",
+      "source_prior_id": 1,
+      "combined_prior_id": 1,
+      "steps_requested": 499,
+      "ended_early": false,
+      "active_steps": 161,
+      "contact_ratio": 1.0,
+      "row_ratio": 1.0,
+      "combined_ratio": 1.0,
+      "strict_row_ratio_3cm": 1.0,
+      "strict_combined_ratio_3cm": 1.0,
+      "ordered_anchor_hits": 3,
+      "strict_ordered_anchor_hits_3cm": 3,
+      "row_coverage": 0.8600585609674454,
+      "max_foot_slip_m": 0.005135155748575926,
+      "min_root_z_m": 0.7864052057266235,
+      "min_root_cos_z": 0.9840564131736755,
+      "first_action_jump_l2": 0.4952821135520935,
+      "segment_success": true,
+      "strict_segment_success": true,
+      "sequence_index": 1
+    },
+    {
+      "axis": "vertical",
+      "source_prior_id": 2,
+      "combined_prior_id": 0,
+      "steps_requested": 499,
+      "ended_early": true,
+      "active_steps": 161,
+      "contact_ratio": 1.0,
+      "row_ratio": 1.0,
+      "combined_ratio": 1.0,
+      "strict_row_ratio_3cm": 1.0,
+      "strict_combined_ratio_3cm": 1.0,
+      "ordered_anchor_hits": 3,
+      "strict_ordered_anchor_hits_3cm": 3,
+      "row_coverage": 0.8265172839164734,
+      "max_foot_slip_m": 0.016076108440756798,
+      "min_root_z_m": 0.7661851644515991,
+      "min_root_cos_z": 0.5263891220092773,
+      "first_action_jump_l2": 0.3502545952796936,
+      "segment_success": false,
+      "strict_segment_success": false,
+      "sequence_index": 2
+    },
+    {
+      "axis": "vertical",
+      "source_prior_id": 3,
+      "combined_prior_id": 3,
+      "steps_requested": 499,
+      "ended_early": false,
+      "active_steps": 161,
+      "contact_ratio": 1.0,
+      "row_ratio": 1.0,
+      "combined_ratio": 1.0,
+      "strict_row_ratio_3cm": 1.0,
+      "strict_combined_ratio_3cm": 1.0,
+      "ordered_anchor_hits": 3,
+      "strict_ordered_anchor_hits_3cm": 3,
+      "row_coverage": 0.9116572588682175,
+      "max_foot_slip_m": 0.015807759016752243,
+      "min_root_z_m": 0.7871779799461365,
+      "min_root_cos_z": 0.9824631214141846,
+      "first_action_jump_l2": 15.025362968444824,
+      "segment_success": true,
+      "strict_segment_success": true,
+      "sequence_index": 3
+    }
+  ],
+  "transitions": [
+    {
+      "physical_state_preserved": true,
+      "reference_clock_reset": true,
+      "reference_only_fields_changed": [
+        "motion_ids",
+        "start_motion_times",
+        "episode_length_buf"
+      ],
+      "state_delta": {
+        "root_position_max_abs_m": 0.0,
+        "root_quaternion_max_abs": 0.0,
+        "joint_position_max_abs_rad": 0.0
+      },
+      "metrics": {
+        "root_height_m": 0.787677526473999,
+        "torso_upright_deg": 3.7517588886646536,
+        "root_position_error_to_next_start_m": 0.006196343339979649,
+        "root_orientation_error_to_next_start_deg": 1.615535855293274,
+        "mean_joint_error_to_next_start_rad": 0.033861126750707626,
+        "brush_tip_error_to_next_start_m": 0.0036934008821845055
+      },
+      "readiness": {
+        "ready_for_direct_chain": true,
+        "recommended_transition": "direct",
+        "failed_checks": [],
+        "checks": {
+          "root_height_m": {
+            "passed": true,
+            "threshold": ">= 0.65 m",
+            "value": 0.787677526473999
+          },
+          "torso_upright_deg": {
+            "passed": true,
+            "threshold": "<= 15 deg",
+            "value": 3.7517588886646536
+          },
+          "root_position_error_to_next_start_m": {
+            "passed": true,
+            "threshold": "<= 0.12 m",
+            "value": 0.006196343339979649
+          },
+          "root_orientation_error_to_next_start_deg": {
+            "passed": true,
+            "threshold": "<= 15 deg",
+            "value": 1.615535855293274
+          },
+          "mean_joint_error_to_next_start_rad": {
+            "passed": true,
+            "threshold": "<= 0.35 rad",
+            "value": 0.033861126750707626
+          },
+          "brush_tip_error_to_next_start_m": {
+            "passed": true,
+            "threshold": "<= 0.20 m",
+            "value": 0.0036934008821845055
+          }
+        },
+        "stand_reposition_design": {
+          "phases": [
+            "recover_to_stand",
+            "stabilize",
+            "reposition_to_next_prior_start",
+            "handoff"
+          ],
+          "handoff_requires": [
+            "upright and root-height gate",
+            "joint/root error within next-prior thresholds",
+            "feet stable and no illegal collision"
+          ]
+        }
+      },
+      "from_prior_id": 0,
+      "to_prior_id": 1
+    },
+    {
+      "physical_state_preserved": true,
+      "reference_clock_reset": true,
+      "reference_only_fields_changed": [
+        "motion_ids",
+        "start_motion_times",
+        "episode_length_buf"
+      ],
+      "state_delta": {
+        "root_position_max_abs_m": 0.0,
+        "root_quaternion_max_abs": 0.0,
+        "joint_position_max_abs_rad": 0.0
+      },
+      "metrics": {
+        "root_height_m": 0.7864747047424316,
+        "torso_upright_deg": 4.260115112824961,
+        "root_position_error_to_next_start_m": 0.006168081425130367,
+        "root_orientation_error_to_next_start_deg": 1.9276986122131348,
+        "mean_joint_error_to_next_start_rad": 0.040020901709795,
+        "brush_tip_error_to_next_start_m": 0.008005176670849323
+      },
+      "readiness": {
+        "ready_for_direct_chain": true,
+        "recommended_transition": "direct",
+        "failed_checks": [],
+        "checks": {
+          "root_height_m": {
+            "passed": true,
+            "threshold": ">= 0.65 m",
+            "value": 0.7864747047424316
+          },
+          "torso_upright_deg": {
+            "passed": true,
+            "threshold": "<= 15 deg",
+            "value": 4.260115112824961
+          },
+          "root_position_error_to_next_start_m": {
+            "passed": true,
+            "threshold": "<= 0.12 m",
+            "value": 0.006168081425130367
+          },
+          "root_orientation_error_to_next_start_deg": {
+            "passed": true,
+            "threshold": "<= 15 deg",
+            "value": 1.9276986122131348
+          },
+          "mean_joint_error_to_next_start_rad": {
+            "passed": true,
+            "threshold": "<= 0.35 rad",
+            "value": 0.040020901709795
+          },
+          "brush_tip_error_to_next_start_m": {
+            "passed": true,
+            "threshold": "<= 0.20 m",
+            "value": 0.008005176670849323
+          }
+        },
+        "stand_reposition_design": {
+          "phases": [
+            "recover_to_stand",
+            "stabilize",
+            "reposition_to_next_prior_start",
+            "handoff"
+          ],
+          "handoff_requires": [
+            "upright and root-height gate",
+            "joint/root error within next-prior thresholds",
+            "feet stable and no illegal collision"
+          ]
+        }
+      },
+      "from_prior_id": 1,
+      "to_prior_id": 2
+    },
+    {
+      "physical_state_preserved": true,
+      "reference_clock_reset": true,
+      "reference_only_fields_changed": [
+        "motion_ids",
+        "start_motion_times",
+        "episode_length_buf"
+      ],
+      "state_delta": {
+        "root_position_max_abs_m": 0.0,
+        "root_quaternion_max_abs": 0.0,
+        "joint_position_max_abs_rad": 0.0
+      },
+      "metrics": {
+        "root_height_m": 0.7891513109207153,
+        "torso_upright_deg": 4.548034928404917,
+        "root_position_error_to_next_start_m": 0.001346298959106207,
+        "root_orientation_error_to_next_start_deg": 0.44783711433410645,
+        "mean_joint_error_to_next_start_rad": 0.034743230789899826,
+        "brush_tip_error_to_next_start_m": 0.10801620781421661
+      },
+      "readiness": {
+        "ready_for_direct_chain": true,
+        "recommended_transition": "direct",
+        "failed_checks": [],
+        "checks": {
+          "root_height_m": {
+            "passed": true,
+            "threshold": ">= 0.65 m",
+            "value": 0.7891513109207153
+          },
+          "torso_upright_deg": {
+            "passed": true,
+            "threshold": "<= 15 deg",
+            "value": 4.548034928404917
+          },
+          "root_position_error_to_next_start_m": {
+            "passed": true,
+            "threshold": "<= 0.12 m",
+            "value": 0.001346298959106207
+          },
+          "root_orientation_error_to_next_start_deg": {
+            "passed": true,
+            "threshold": "<= 15 deg",
+            "value": 0.44783711433410645
+          },
+          "mean_joint_error_to_next_start_rad": {
+            "passed": true,
+            "threshold": "<= 0.35 rad",
+            "value": 0.034743230789899826
+          },
+          "brush_tip_error_to_next_start_m": {
+            "passed": true,
+            "threshold": "<= 0.20 m",
+            "value": 0.10801620781421661
+          }
+        },
+        "stand_reposition_design": {
+          "phases": [
+            "recover_to_stand",
+            "stabilize",
+            "reposition_to_next_prior_start",
+            "handoff"
+          ],
+          "handoff_requires": [
+            "upright and root-height gate",
+            "joint/root error within next-prior thresholds",
+            "feet stable and no illegal collision"
+          ]
+        }
+      },
+      "from_prior_id": 2,
+      "to_prior_id": 3
+    }
+  ],
+  "direct_chain_success": false,
+  "strict_direct_chain_success": false,
+  "requires_transition_controller": true,
+  "recommended_transition": "stand_reposition",
+  "continuous_execution_audit": {
+    "initial_physical_reset_count": 1,
+    "handoff_physical_reset_count": 0,
+    "total_physical_reset_count": 1,
+    "reference_clock_reset_count": 3,
+    "physical_state_preserved_at_every_handoff": true,
+    "segment_success_count": 3,
+    "strict_segment_success_count": 2,
+    "segment_count": 4,
+    "continuous_no_reset_between_strokes": false,
+    "video_files": [],
+    "single_continuous_video": false,
+    "acceptance_pass": false
+  },
+  "video": {
+    "requested": false,
+    "spec": null,
+    "files": []
+  }
+}
