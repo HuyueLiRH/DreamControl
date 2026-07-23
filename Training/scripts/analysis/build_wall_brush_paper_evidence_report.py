@@ -85,6 +85,11 @@ def heldout_group(rows: list[dict]) -> dict:
     }
 
 
+def percentile(values: list[float], fraction: float) -> float:
+    ordered = sorted(values)
+    return ordered[int(fraction * (len(ordered) - 1))]
+
+
 def main() -> None:
     args = parse_args()
     matrix_summary_path = args.matrix_root / "summary.json"
@@ -190,6 +195,65 @@ def main() -> None:
         ]
         for group in sequence["groups"]
     ]
+    sequence_results = []
+    for path in args.sequence_summary.parent.glob("*.json"):
+        if path.name in {"summary.json", "run_manifest.json"}:
+            continue
+        sequence_results.append(load_json(path))
+    if len(sequence_results) != int(sequence["sequence_count"]):
+        raise ValueError("raw sequence result count does not match the sequence summary")
+    segment_position_rows = []
+    for index in range(max(len(result["segments"]) for result in sequence_results)):
+        segments = [result["segments"][index] for result in sequence_results if len(result["segments"]) > index]
+        jumps = [
+            float(segment["first_action_jump_l2"])
+            for segment in segments
+            if segment.get("first_action_jump_l2") is not None
+        ]
+        segment_position_rows.append(
+            {
+                "stroke_index": index + 1,
+                "sample_count": len(segments),
+                "broad_success_rate": statistics.mean(
+                    bool(segment["segment_success"]) for segment in segments
+                ),
+                "strict_success_rate": statistics.mean(
+                    bool(segment["strict_segment_success"]) for segment in segments
+                ),
+                "mean_action_jump_l2": statistics.mean(jumps) if jumps else 0.0,
+            }
+        )
+    same_direction_jumps = []
+    switched_direction_jumps = []
+    for result in sequence_results:
+        for index, segment in enumerate(result["segments"][1:], start=1):
+            previous_horizontal = int(result["prior_ids"][index - 1]) < 102
+            current_horizontal = int(result["prior_ids"][index]) < 102
+            target = same_direction_jumps if previous_horizontal == current_horizontal else switched_direction_jumps
+            target.append(float(segment["first_action_jump_l2"]))
+    handoff_groups = {
+        "same_direction": {
+            "count": len(same_direction_jumps),
+            "mean_action_jump_l2": statistics.mean(same_direction_jumps),
+            "p95_action_jump_l2": percentile(same_direction_jumps, 0.95),
+            "max_action_jump_l2": max(same_direction_jumps),
+        },
+        "direction_switch": {
+            "count": len(switched_direction_jumps),
+            "mean_action_jump_l2": statistics.mean(switched_direction_jumps),
+            "p95_action_jump_l2": percentile(switched_direction_jumps, 0.95),
+            "max_action_jump_l2": max(switched_direction_jumps),
+        },
+    }
+    overall_sequence = {
+        "count": len(sequence_results),
+        "broad_chain_success_rate": statistics.mean(
+            bool(result["direct_chain_success"]) for result in sequence_results
+        ),
+        "strict_chain_success_rate": statistics.mean(
+            bool(result["strict_direct_chain_success"]) for result in sequence_results
+        ),
+    }
 
     paired_rows = list(csv.DictReader(paired_path.open(encoding="utf-8")))
     paired_summary = {}
@@ -221,6 +285,9 @@ def main() -> None:
         "paired_mcnemar": paired_summary,
         "heldout_interpolation": heldout_groups,
         "continuous_sequences": sequence,
+        "continuous_sequence_overall": overall_sequence,
+        "segment_position_analysis": segment_position_rows,
+        "handoff_direction_analysis": handoff_groups,
         "provenance": {
             str(path.resolve()): sha256_file(path)
             for path in required
@@ -250,7 +317,7 @@ def main() -> None:
         "",
         "## In-Range Interpolation",
         "",
-        f"Checkpoint: `{heldout['checkpoint']}`",
+        f"Checkpoint: `{heldout['summary']['checkpoint']}`",
         "",
         markdown_table(
             [
@@ -286,6 +353,45 @@ def main() -> None:
         ),
         "",
         "The statistical unit is one complete sequence, not one stroke.",
+        "",
+        "## Continuous Failure Analysis",
+        "",
+        (
+            f"Overall broad chain success: {100.0 * overall_sequence['broad_chain_success_rate']:.1f}% "
+            f"({sum(bool(result['direct_chain_success']) for result in sequence_results)}/"
+            f"{len(sequence_results)}); strict chain success: "
+            f"{100.0 * overall_sequence['strict_chain_success_rate']:.1f}% "
+            f"({sum(bool(result['strict_direct_chain_success']) for result in sequence_results)}/"
+            f"{len(sequence_results)})."
+        ),
+        "",
+        markdown_table(
+            ["Stroke index", "Samples", "Broad success (%)", "Strict success (%)", "Mean action jump"],
+            [
+                [
+                    str(row["stroke_index"]),
+                    str(row["sample_count"]),
+                    f"{100.0 * row['broad_success_rate']:.1f}",
+                    f"{100.0 * row['strict_success_rate']:.1f}",
+                    f"{row['mean_action_jump_l2']:.3f}",
+                ]
+                for row in segment_position_rows
+            ],
+        ),
+        "",
+        markdown_table(
+            ["Handoff", "Count", "Mean action jump", "p95", "Max"],
+            [
+                [
+                    label.replace("_", " "),
+                    str(group["count"]),
+                    f"{group['mean_action_jump_l2']:.3f}",
+                    f"{group['p95_action_jump_l2']:.3f}",
+                    f"{group['max_action_jump_l2']:.3f}",
+                ]
+                for label, group in handoff_groups.items()
+            ],
+        ),
     ]
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "paper_evidence_tables.md").write_text(
