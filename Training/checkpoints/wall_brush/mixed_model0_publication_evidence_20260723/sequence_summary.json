@@ -1,0 +1,75 @@
+{
+  "groups": [
+    {
+      "broad_chain_success_rate": 0.2,
+      "category": "HHH",
+      "mean_max_action_jump_l2": 3.9669235706329347,
+      "no_handoff_reset_rate": 1,
+      "sequence_count": 5,
+      "smooth_handoff_chain_rate": 0.2,
+      "strict_chain_success_rate": 0.2
+    },
+    {
+      "broad_chain_success_rate": 0.4,
+      "category": "HVH",
+      "mean_max_action_jump_l2": 8.574591565132142,
+      "no_handoff_reset_rate": 1,
+      "sequence_count": 5,
+      "smooth_handoff_chain_rate": 0,
+      "strict_chain_success_rate": 0
+    },
+    {
+      "broad_chain_success_rate": 0,
+      "category": "HVHVHV",
+      "mean_max_action_jump_l2": 13.749013137817382,
+      "no_handoff_reset_rate": 1,
+      "sequence_count": 5,
+      "smooth_handoff_chain_rate": 0,
+      "strict_chain_success_rate": 0
+    },
+    {
+      "broad_chain_success_rate": 0.4,
+      "category": "VHV",
+      "mean_max_action_jump_l2": 2.738538646697998,
+      "no_handoff_reset_rate": 1,
+      "sequence_count": 5,
+      "smooth_handoff_chain_rate": 0,
+      "strict_chain_success_rate": 0
+    },
+    {
+      "broad_chain_success_rate": 0.8,
+      "category": "VVV",
+      "mean_max_action_jump_l2": 0.7723925709724426,
+      "no_handoff_reset_rate": 1,
+      "sequence_count": 5,
+      "smooth_handoff_chain_rate": 0.2,
+      "strict_chain_success_rate": 0.4
+    },
+    {
+      "broad_chain_success_rate": 0,
+      "category": "random6",
+      "mean_max_action_jump_l2": 14.791653442382813,
+      "no_handoff_reset_rate": 1,
+      "sequence_count": 5,
+      "smooth_handoff_chain_rate": 0,
+      "strict_chain_success_rate": 0
+    }
+  ],
+  "run_manifest": {
+    "checkpoint": "/project/huyue/logs/wall_brush/publication_matrix_v2_20260723/full/seed_42/round1/model_0.pt",
+    "checkpoint_sha256": "1c5c112ccbe582b8d81264aedd46fab476df3da79eadd8ddf839e5a1d73c9f7e",
+    "horizontal_count": 102,
+    "observation_corruption": false,
+    "policy_mode": "deterministic",
+    "prior_file": "/project/huyue/src/TrajGen/sample/Wall_Brush_Mixed_102H_108V_20260708/wall_brush_mixed_102h_108v_prior_references_dreamcontrol_staged250_visual_source_v1.npz",
+    "prior_sha256": "bb76310125266438a6f2a8453e2d2747b61533c26639aa3279f669ef1e2e81b2",
+    "seed": 7,
+    "sequence_count": 30,
+    "steps_per_stroke": 499,
+    "suite": "/project/huyue/logs/wall_brush/publication_sequence_suite_20260723/suite.json",
+    "suite_sha256": "ae3bd72fcc5393b7b233e59d9ca5eb78fee26c10739577986c600e2b482fdb9d",
+    "task": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0"
+  },
+  "sequence_count": 30,
+  "statistical_unit": "complete_sequence"
+}

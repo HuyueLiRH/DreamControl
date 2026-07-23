@@ -1,0 +1,13 @@
+{
+  "action_smoothing_alpha": 1.0,
+  "checkpoint": "/project/huyue/logs/wall_brush/publication_matrix_v2_20260723/full/seed_42/round1/model_0.pt",
+  "checkpoint_sha256": "1c5c112ccbe582b8d81264aedd46fab476df3da79eadd8ddf839e5a1d73c9f7e",
+  "heldout_file": "/project/huyue/src/TrajGen/sample/Wall_Brush_Heldout_40_20260723/wall_brush_heldout_20h20v_interpolated_seed20260723_provenance_v2.npz",
+  "heldout_sha256": "cc8d95c2e4514ddf543dfbbe7e00b4b4610454dcac7b928adb268360d15919d4",
+  "mixed_prior": "/project/huyue/src/TrajGen/sample/Wall_Brush_Mixed_102H_108V_20260708/wall_brush_mixed_102h_108v_prior_references_dreamcontrol_staged250_visual_source_v1.npz",
+  "mixed_prior_sha256": "bb76310125266438a6f2a8453e2d2747b61533c26639aa3279f669ef1e2e81b2",
+  "num_envs": 40,
+  "num_steps": 500,
+  "observation_corruption": false,
+  "protocol": "40_motion_target_parameter_interpolation"
+}

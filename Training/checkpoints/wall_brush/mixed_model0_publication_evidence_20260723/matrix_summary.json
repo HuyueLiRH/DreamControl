@@ -1,0 +1,507 @@
+[
+  {
+    "dagger_round": 1,
+    "metrics": {
+      "action_jitter": {
+        "mean": 0.07972091031926018,
+        "stdev": 0.004133443118448416
+      },
+      "base_lateral_speed_rms_mps": {
+        "mean": 0.024647292119288254,
+        "stdev": 0.0005917019923091441
+      },
+      "broad_success_rate": {
+        "mean": 0.9952380952380953,
+        "stdev": 0.0
+      },
+      "coverage": {
+        "mean": 0.9137845151954227,
+        "stdev": 0.0032572546431397947
+      },
+      "left_arm_action_delta_p95_l2": {
+        "mean": 0.20863200724124908,
+        "stdev": 0.020075717271410564
+      },
+      "lower_body_action_delta_p95_l2": {
+        "mean": 0.48157064119974774,
+        "stdev": 0.03614000904721852
+      },
+      "lower_body_joint_vel_rms_rps": {
+        "mean": 0.15424478981229994,
+        "stdev": 0.002123714212229501
+      },
+      "max_action_delta_l2": {
+        "mean": 0.9893314441045126,
+        "stdev": 0.0736074734482785
+      },
+      "max_foot_slip_m": {
+        "mean": 0.040901475896437965,
+        "stdev": 0.0003712010040838801
+      },
+      "max_tip_jerk_mps3": {
+        "mean": 401.40343221028644,
+        "stdev": 79.19529606177186
+      },
+      "milestone_rate": {
+        "mean": 0.9841269841269842,
+        "stdev": 0.007273929674533114
+      },
+      "root_roll_pitch_ang_vel_p95_rps": {
+        "mean": 0.5223613083362579,
+        "stdev": 0.13131955128827832
+      },
+      "root_roll_pitch_ang_vel_rms_rps": {
+        "mean": 0.12415559287109072,
+        "stdev": 0.0010740432586522444
+      },
+      "row_error_m": {
+        "mean": 0.008688467041781497,
+        "stdev": 0.00017852809689645156
+      },
+      "strict_success_rate": {
+        "mean": 0.8555555555555555,
+        "stdev": 0.01802828046285801
+      },
+      "survival_rate": {
+        "mean": 0.9952380952380953,
+        "stdev": 0.0
+      },
+      "tip_accel_mps2": {
+        "mean": 0.3988498721330885,
+        "stdev": 0.051571449314446335
+      },
+      "tip_error_m": {
+        "mean": 0.010771290323002234,
+        "stdev": 0.000183393979607451
+      },
+      "tip_jerk_mps3": {
+        "mean": 13.98971646399725,
+        "stdev": 1.347345257830396
+      },
+      "torso_angle_terminations": {
+        "mean": 1.0,
+        "stdev": 0.0
+      },
+      "validation_mse": {
+        "mean": 0.0013151071422422926,
+        "stdev": 9.423089907537522e-06
+      },
+      "wall_error_m": {
+        "mean": 0.005457799785423077,
+        "stdev": 6.466933597177059e-05
+      }
+    },
+    "observation_ablation": "no_direction_command",
+    "seeds": [
+      7,
+      42,
+      123
+    ],
+    "split_seed": 42,
+    "variant": "controlled_no_direction"
+  },
+  {
+    "dagger_round": 1,
+    "metrics": {
+      "action_jitter": {
+        "mean": 2.002681370034362,
+        "stdev": 1.7388858213796572
+      },
+      "base_lateral_speed_rms_mps": {
+        "mean": 0.24619145718487825,
+        "stdev": 0.2145068069383786
+      },
+      "broad_success_rate": {
+        "mean": 0.0,
+        "stdev": 0.0
+      },
+      "coverage": {
+        "mean": 0.3519079289653084,
+        "stdev": 0.30896024671816974
+      },
+      "left_arm_action_delta_p95_l2": {
+        "mean": 1.5075849294662476,
+        "stdev": 1.382612923095851
+      },
+      "lower_body_action_delta_p95_l2": {
+        "mean": 2.8973289330800376,
+        "stdev": 2.6206792455961905
+      },
+      "lower_body_joint_vel_rms_rps": {
+        "mean": 1.2950822987339714,
+        "stdev": 1.1587544086678154
+      },
+      "max_action_delta_l2": {
+        "mean": 8.313128471374512,
+        "stdev": 7.199645712750803
+      },
+      "max_foot_slip_m": {
+        "mean": 0.8172897895177206,
+        "stdev": 0.7105410734256089
+      },
+      "max_tip_jerk_mps3": {
+        "mean": 13915.5830078125,
+        "stdev": 16318.418589474466
+      },
+      "milestone_rate": {
+        "mean": 0.0,
+        "stdev": 0.0
+      },
+      "root_roll_pitch_ang_vel_p95_rps": {
+        "mean": 4.189624468485515,
+        "stdev": 3.6803641744594695
+      },
+      "root_roll_pitch_ang_vel_rms_rps": {
+        "mean": 1.0640336329286748,
+        "stdev": 0.9304217925206746
+      },
+      "row_error_m": {
+        "mean": 0.28945844889138683,
+        "stdev": 0.2553272981275734
+      },
+      "strict_success_rate": {
+        "mean": 0.0,
+        "stdev": 0.0
+      },
+      "survival_rate": {
+        "mean": 0.0,
+        "stdev": 0.0
+      },
+      "tip_accel_mps2": {
+        "mean": 33.090136987512764,
+        "stdev": 28.86589244808097
+      },
+      "tip_error_m": {
+        "mean": 0.3219433925368569,
+        "stdev": 0.28471171123423616
+      },
+      "tip_jerk_mps3": {
+        "mean": 1167.3213645241478,
+        "stdev": 1011.1999754022124
+      },
+      "torso_angle_terminations": {
+        "mean": 206.33333333333334,
+        "stdev": 2.886751345948129
+      },
+      "validation_mse": {
+        "mean": 0.004459677108873923,
+        "stdev": 0.0001312611301148726
+      },
+      "wall_error_m": {
+        "mean": 0.11153247051618316,
+        "stdev": 0.10247084341306306
+      }
+    },
+    "observation_ablation": "no_future_references",
+    "seeds": [
+      7,
+      42,
+      123
+    ],
+    "split_seed": 42,
+    "variant": "controlled_no_future"
+  },
+  {
+    "dagger_round": 0,
+    "metrics": {
+      "action_jitter": {
+        "mean": 0.40359744488788546,
+        "stdev": 0.023920336494998067
+      },
+      "base_lateral_speed_rms_mps": {
+        "mean": 0.13976643023405974,
+        "stdev": 0.00792427372188531
+      },
+      "broad_success_rate": {
+        "mean": 0.32857142857142857,
+        "stdev": 0.029738085706659027
+      },
+      "coverage": {
+        "mean": 0.7351302977095545,
+        "stdev": 0.010262047376772892
+      },
+      "left_arm_action_delta_p95_l2": {
+        "mean": 1.3792326052983601,
+        "stdev": 0.5242920400541217
+      },
+      "lower_body_action_delta_p95_l2": {
+        "mean": 3.902334690093994,
+        "stdev": 1.3422994190350992
+      },
+      "lower_body_joint_vel_rms_rps": {
+        "mean": 0.8098157509792014,
+        "stdev": 0.04768455972681301
+      },
+      "max_action_delta_l2": {
+        "mean": 13.817476272583008,
+        "stdev": 4.655188551464232
+      },
+      "max_foot_slip_m": {
+        "mean": 0.9747604926427206,
+        "stdev": 0.20727820181890821
+      },
+      "max_tip_jerk_mps3": {
+        "mean": 11223.108072916666,
+        "stdev": 1579.3898907303528
+      },
+      "milestone_rate": {
+        "mean": 0.23015873015873015,
+        "stdev": 0.011983864182969444
+      },
+      "root_roll_pitch_ang_vel_p95_rps": {
+        "mean": 6.598225990931193,
+        "stdev": 2.626591180775189
+      },
+      "root_roll_pitch_ang_vel_rms_rps": {
+        "mean": 0.7923449891820962,
+        "stdev": 0.04735407665757887
+      },
+      "row_error_m": {
+        "mean": 0.034288131892615085,
+        "stdev": 0.0017784421847482912
+      },
+      "strict_success_rate": {
+        "mean": 0.09999999999999999,
+        "stdev": 0.008247860988423228
+      },
+      "survival_rate": {
+        "mean": 0.32222222222222224,
+        "stdev": 0.024436197330699447
+      },
+      "tip_accel_mps2": {
+        "mean": 3.923497742459268,
+        "stdev": 0.332615045742315
+      },
+      "tip_error_m": {
+        "mean": 0.04041027371210979,
+        "stdev": 0.001991965523457981
+      },
+      "tip_jerk_mps3": {
+        "mean": 132.34422810731826,
+        "stdev": 14.142303171093737
+      },
+      "torso_angle_terminations": {
+        "mean": 134.0,
+        "stdev": 3.4641016151377544
+      },
+      "validation_mse": {
+        "mean": 0.0008877438376657665,
+        "stdev": 1.6768292411568062e-06
+      },
+      "wall_error_m": {
+        "mean": 0.016745977912786564,
+        "stdev": 0.0008253683979845575
+      }
+    },
+    "observation_ablation": "none",
+    "seeds": [
+      7,
+      42,
+      123
+    ],
+    "split_seed": 42,
+    "variant": "full"
+  },
+  {
+    "dagger_round": 1,
+    "metrics": {
+      "action_jitter": {
+        "mean": 0.07652996876055286,
+        "stdev": 0.0019186345650268786
+      },
+      "base_lateral_speed_rms_mps": {
+        "mean": 0.024220758805140144,
+        "stdev": 0.0003205523265012449
+      },
+      "broad_success_rate": {
+        "mean": 0.9952380952380953,
+        "stdev": 0.0
+      },
+      "coverage": {
+        "mean": 0.9133683035297999,
+        "stdev": 0.0014602108606895576
+      },
+      "left_arm_action_delta_p95_l2": {
+        "mean": 0.1993870089451472,
+        "stdev": 0.013605271745009634
+      },
+      "lower_body_action_delta_p95_l2": {
+        "mean": 0.4463162422180176,
+        "stdev": 0.013429267821613
+      },
+      "lower_body_joint_vel_rms_rps": {
+        "mean": 0.15244270483889277,
+        "stdev": 0.001667337901362688
+      },
+      "max_action_delta_l2": {
+        "mean": 0.9542927344640096,
+        "stdev": 0.055050447308398566
+      },
+      "max_foot_slip_m": {
+        "mean": 0.0405752162138621,
+        "stdev": 0.0003890747072846629
+      },
+      "max_tip_jerk_mps3": {
+        "mean": 385.5299886067708,
+        "stdev": 71.77037574332634
+      },
+      "milestone_rate": {
+        "mean": 0.9857142857142858,
+        "stdev": 0.0047619047619048005
+      },
+      "root_roll_pitch_ang_vel_p95_rps": {
+        "mean": 0.5104670027891794,
+        "stdev": 0.1315796816908997
+      },
+      "root_roll_pitch_ang_vel_rms_rps": {
+        "mean": 0.12309624867306815,
+        "stdev": 0.0007825983407998415
+      },
+      "row_error_m": {
+        "mean": 0.008500353511541136,
+        "stdev": 8.552448073092503e-05
+      },
+      "strict_success_rate": {
+        "mean": 0.8571428571428571,
+        "stdev": 0.0047619047619048005
+      },
+      "survival_rate": {
+        "mean": 0.9952380952380953,
+        "stdev": 0.0
+      },
+      "tip_accel_mps2": {
+        "mean": 0.3733084004549753,
+        "stdev": 0.02880191074504632
+      },
+      "tip_error_m": {
+        "mean": 0.01069204403190977,
+        "stdev": 0.00020869906388006876
+      },
+      "tip_jerk_mps3": {
+        "mean": 13.564659908082751,
+        "stdev": 0.9533785154376758
+      },
+      "torso_angle_terminations": {
+        "mean": 1.0,
+        "stdev": 0.0
+      },
+      "validation_mse": {
+        "mean": 0.0012873196974396706,
+        "stdev": 4.5307689197193795e-06
+      },
+      "wall_error_m": {
+        "mean": 0.005588783008149929,
+        "stdev": 0.00034433168311414134
+      }
+    },
+    "observation_ablation": "none",
+    "seeds": [
+      7,
+      42,
+      123
+    ],
+    "split_seed": 42,
+    "variant": "full"
+  },
+  {
+    "dagger_round": 2,
+    "metrics": {
+      "action_jitter": {
+        "mean": 0.06522146313199921,
+        "stdev": 0.0004495787093353987
+      },
+      "base_lateral_speed_rms_mps": {
+        "mean": 0.023617867485339207,
+        "stdev": 0.00010412743736075573
+      },
+      "broad_success_rate": {
+        "mean": 1.0,
+        "stdev": 0.0
+      },
+      "coverage": {
+        "mean": 0.924046211110221,
+        "stdev": 0.00040717183027034055
+      },
+      "left_arm_action_delta_p95_l2": {
+        "mean": 0.08615842461585999,
+        "stdev": 0.005915330818365935
+      },
+      "lower_body_action_delta_p95_l2": {
+        "mean": 0.2981977065404256,
+        "stdev": 0.0029886337361500043
+      },
+      "lower_body_joint_vel_rms_rps": {
+        "mean": 0.1483574799720257,
+        "stdev": 0.00010228783946421402
+      },
+      "max_action_delta_l2": {
+        "mean": 1.1455864508946736,
+        "stdev": 0.03578651069251658
+      },
+      "max_foot_slip_m": {
+        "mean": 0.039920241882403694,
+        "stdev": 0.00034045122179161136
+      },
+      "max_tip_jerk_mps3": {
+        "mean": 274.20331319173175,
+        "stdev": 42.85771619362065
+      },
+      "milestone_rate": {
+        "mean": 1.0,
+        "stdev": 0.0
+      },
+      "root_roll_pitch_ang_vel_p95_rps": {
+        "mean": 0.24964781602223715,
+        "stdev": 0.0034397532348478884
+      },
+      "root_roll_pitch_ang_vel_rms_rps": {
+        "mean": 0.1198363231761115,
+        "stdev": 0.000345576806388274
+      },
+      "row_error_m": {
+        "mean": 0.0087298951969142,
+        "stdev": 0.00021223295698514735
+      },
+      "strict_success_rate": {
+        "mean": 0.9158730158730158,
+        "stdev": 0.007273929674533114
+      },
+      "survival_rate": {
+        "mean": 1.0,
+        "stdev": 0.0
+      },
+      "tip_accel_mps2": {
+        "mean": 0.270143608867176,
+        "stdev": 0.005905390240788366
+      },
+      "tip_error_m": {
+        "mean": 0.01055887738863627,
+        "stdev": 0.0002115068711372027
+      },
+      "tip_jerk_mps3": {
+        "mean": 12.165761305036998,
+        "stdev": 0.17865913857229265
+      },
+      "torso_angle_terminations": {
+        "mean": 0.0,
+        "stdev": 0.0
+      },
+      "validation_mse": {
+        "mean": 0.0012772241219257314,
+        "stdev": 8.306286207939753e-06
+      },
+      "wall_error_m": {
+        "mean": 0.005080084272083782,
+        "stdev": 0.00018792731437037997
+      }
+    },
+    "observation_ablation": "none",
+    "seeds": [
+      7,
+      42,
+      123
+    ],
+    "split_seed": 42,
+    "variant": "full"
+  }
+]

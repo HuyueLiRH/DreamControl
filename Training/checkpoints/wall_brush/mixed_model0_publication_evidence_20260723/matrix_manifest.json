@@ -1,0 +1,171 @@
+{
+  "collection_seed": 7,
+  "epochs": 100,
+  "evaluation": {
+    "action_smoothing_alpha": 1.0,
+    "deterministic": true,
+    "observation_corruption": false,
+    "priors": 210,
+    "steps": 500
+  },
+  "evaluation_seed": 7,
+  "expected_runs": [
+    {
+      "dagger_round": 0,
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_7/round0",
+      "seed": 7,
+      "variant": "full"
+    },
+    {
+      "dagger_round": 1,
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_7/round1",
+      "seed": 7,
+      "variant": "full"
+    },
+    {
+      "dagger_round": 2,
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_7/round2",
+      "seed": 7,
+      "variant": "full"
+    },
+    {
+      "dagger_round": 0,
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_42/round0",
+      "seed": 42,
+      "variant": "full"
+    },
+    {
+      "dagger_round": 1,
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_42/round1",
+      "seed": 42,
+      "variant": "full"
+    },
+    {
+      "dagger_round": 2,
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_42/round2",
+      "seed": 42,
+      "variant": "full"
+    },
+    {
+      "dagger_round": 0,
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_123/round0",
+      "seed": 123,
+      "variant": "full"
+    },
+    {
+      "dagger_round": 1,
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_123/round1",
+      "seed": 123,
+      "variant": "full"
+    },
+    {
+      "dagger_round": 2,
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_123/round2",
+      "seed": 123,
+      "variant": "full"
+    },
+    {
+      "dagger_round": 1,
+      "observation_ablation": "no_direction_command",
+      "relative_dir": "controlled_no_direction/seed_7/round1",
+      "seed": 7,
+      "variant": "controlled_no_direction"
+    },
+    {
+      "dagger_round": 1,
+      "observation_ablation": "no_direction_command",
+      "relative_dir": "controlled_no_direction/seed_42/round1",
+      "seed": 42,
+      "variant": "controlled_no_direction"
+    },
+    {
+      "dagger_round": 1,
+      "observation_ablation": "no_direction_command",
+      "relative_dir": "controlled_no_direction/seed_123/round1",
+      "seed": 123,
+      "variant": "controlled_no_direction"
+    },
+    {
+      "dagger_round": 1,
+      "observation_ablation": "no_future_references",
+      "relative_dir": "controlled_no_future/seed_7/round1",
+      "seed": 7,
+      "variant": "controlled_no_future"
+    },
+    {
+      "dagger_round": 1,
+      "observation_ablation": "no_future_references",
+      "relative_dir": "controlled_no_future/seed_42/round1",
+      "seed": 42,
+      "variant": "controlled_no_future"
+    },
+    {
+      "dagger_round": 1,
+      "observation_ablation": "no_future_references",
+      "relative_dir": "controlled_no_future/seed_123/round1",
+      "seed": 123,
+      "variant": "controlled_no_future"
+    }
+  ],
+  "experiment": "mixed_wall_brush_model0_publication_matrix",
+  "external_inputs": {
+    "/project/huyue/logs/wall_brush/distillation/teachers_clean_20260710/horizontal_teacher.pt": "248aee58b29d1333c078ab2448880ffe9cc885eb346c57c14c75953a179c28ce",
+    "/project/huyue/logs/wall_brush/distillation/teachers_clean_20260710/vertical_teacher.pt": "a76b617b7d80ffb7188696925f818d4d4e0097708768d0c55e5de72977d70b24",
+    "/project/huyue/src/DreamControl/Training/HumanoidVerse/humanoidverse/data/robots/g1/g1_kimodo_g1skel34_robot_only_collision_attached_single_articulation.usd": "3014e395ab7b7c71b3a8874ad01a5057bbc6125d7726a89b6067f3309d553770",
+    "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/2026-06-26_13-13-53-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-a_accepted102_velocitymatched_fromscratch_8192env_20000iter_20260626/model_19999.pt": "e017edd04524cd31c549347ca8de52a3c3c370a6368a60fa9eece3b4d0812404",
+    "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/2026-07-07_11-04-42-Vertical-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-a_vertical_wall_brush_onecolumn108_model19999_continue10000_jittertrend_20260707/model_29998.pt": "91f571e68457453a6d1cd78421ce036c544f59fb8ea40313c7f48a5bbbd55232",
+    "/project/huyue/src/TrajGen/sample/Wall_Brush_Mixed_102H_108V_20260708/wall_brush_mixed_102h_108v_prior_references_dreamcontrol_staged250_visual_source_v1.npz": "bb76310125266438a6f2a8453e2d2747b61533c26639aa3279f669ef1e2e81b2"
+  },
+  "manifest_fingerprint": "b3bccedc20e0b98ebb62fb63cb58a66206010542a0c98ee55d6597921835a644",
+  "patience": 15,
+  "schema_version": 2,
+  "seeds": [
+    7,
+    42,
+    123
+  ],
+  "source_sha256": {
+    "scripts/analysis/publication_evidence_integrity.py": "5edc884dc43caa54a13e2374af5110955c93df1eb309b10c956451b817103e67",
+    "scripts/analysis/summarize_wall_brush_publication_matrix.py": "c31f23ea73bd838842d1421c7b8339f4e6176da136afd96cfaf3a726a197f643",
+    "scripts/reinforcement_learning/rsl_rl/collect_wall_brush_dagger.py": "333e4d7f3838bb4b5118619b8dc3c3af6e8f1ea42de57ebde7091ef4bc2523a2",
+    "scripts/reinforcement_learning/rsl_rl/eval_wall_brush_policy_102prior.py": "b4b289d473fd012f168501b23201eb09e22678a7c2c815d97ce27afcda6150ba",
+    "scripts/reinforcement_learning/rsl_rl/train_wall_brush_distilled_student.py": "c7392245510f40776ea6d4b255803d6aa66d9f296bc628f0e9087abfcf697938",
+    "scripts/reinforcement_learning/rsl_rl/wall_brush_distillation_contract.py": "c535ba5c269788ccfa5b4cd141d263350d434ed169c3b1beb69cf6eef6917c7c",
+    "scripts/workstation_run_mixed_wall_brush_publication_matrix.sh": "b00089d02de7ec21baef207d2ec6188b2d88ce656034b6116645241a950c757d"
+  },
+  "split_seed": 42,
+  "variants": {
+    "controlled_no_direction": {
+      "dagger_rounds": [
+        1
+      ],
+      "dataset_source": "full_same_seed_round1_dataset",
+      "observation_ablation": "no_direction_command"
+    },
+    "controlled_no_future": {
+      "dagger_rounds": [
+        1
+      ],
+      "dataset_source": "full_same_seed_round1_dataset",
+      "observation_ablation": "no_future_references"
+    },
+    "full": {
+      "dagger_rounds": [
+        0,
+        1,
+        2
+      ],
+      "dataset_source": "own_on_policy_dagger",
+      "observation_ablation": "none"
+    }
+  }
+}

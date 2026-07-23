@@ -1,0 +1,197 @@
+{
+  "dagger_collection_count": 6,
+  "dagger_collections": [
+    {
+      "report_sha256": "003bc4cf627758fd4928f02c5cd3d88f3fe05b4b963d68856367f5b6c6baf990",
+      "round_index": 1,
+      "seed": 7
+    },
+    {
+      "report_sha256": "de1d7e4e2b0cf826c4e72832e9137a3624e8758cae11e53674a4a78ce298f4a8",
+      "round_index": 2,
+      "seed": 7
+    },
+    {
+      "report_sha256": "0f86fc6c5c9493fd0315e66b78fd355d4d6fc01e719ee5ca215cd1f1b7b3c6f9",
+      "round_index": 1,
+      "seed": 42
+    },
+    {
+      "report_sha256": "036f687b4df05dd2acc9f090ffedb97a55acef0a008d7373f2184ace32d4a7a4",
+      "round_index": 2,
+      "seed": 42
+    },
+    {
+      "report_sha256": "4b65727ecedda419494ac0803a39d1b6dce23471813161b07bb6b854ffb598d3",
+      "round_index": 1,
+      "seed": 123
+    },
+    {
+      "report_sha256": "f230e6c366cc91c97b6922ce4a3282f511902a62a468fc04595bd85cb9197e26",
+      "round_index": 2,
+      "seed": 123
+    }
+  ],
+  "fresh_root_sequential_run": true,
+  "manifest_fingerprint": "b3bccedc20e0b98ebb62fb63cb58a66206010542a0c98ee55d6597921835a644",
+  "manifest_sha256": "a19e60b8a82c4b36013e1fe8849412bffae7c18d36ad9fd053405dc262dd1a83",
+  "observation_corruption": {
+    "enabled": false,
+    "evaluator_observation_noise_scale_field": "not used when environment corruption is disabled",
+    "evidence": "immutable wrapper source explicitly sets env.observations.policy.enable_corruption=false"
+  },
+  "run_count": 15,
+  "runs": [
+    {
+      "checkpoint_sha256": "18cc7423c3b7dc9ced692a6f4c9359199c321129522a7e25a6bc14571649aa90",
+      "dagger_round": 0,
+      "eval_sha256": "be0144dc1cd0c7d707bfed9d8c1292c7ab7a9eb69bdc95c8e1c7ff81d46daa6b",
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_7/round0",
+      "report_sha256": "ff9c527453a57bf3d793bdc80fde36ab85da9ed6991b95c4d490e6e5d4c49c74",
+      "seed": 7,
+      "variant": "full"
+    },
+    {
+      "checkpoint_sha256": "ea35b8c4884bfebc828896e4cf42a90357a53af2cfce3011029249ad670bb158",
+      "dagger_round": 1,
+      "eval_sha256": "ea2e470227adbbdcba88f61f07016a03ba7fff5399c9391a7d9d82489f8c7e03",
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_7/round1",
+      "report_sha256": "1f1bdab979da9b3195feeca6e69128e45410fbec3a6198e4560922c91a2d5f11",
+      "seed": 7,
+      "variant": "full"
+    },
+    {
+      "checkpoint_sha256": "4e05649a3691e791518e672fc09580f6c167e10a95e04865b634a34aaedfdbce",
+      "dagger_round": 2,
+      "eval_sha256": "3d70e1fed32e17b6d586fd65817048a05a54374d897966b09f8c65d724618039",
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_7/round2",
+      "report_sha256": "5b2f92116607600b60cd555d710a5e54a1fd35be99e89080c43abf4f6595e325",
+      "seed": 7,
+      "variant": "full"
+    },
+    {
+      "checkpoint_sha256": "c2237a6f523584a5bfd262603c1da5c05115ce9ebd1092cd2b77194669c0db42",
+      "dagger_round": 0,
+      "eval_sha256": "59119148bff06f51a9b1b8f2b5329f9482422e897327fa33f1d5b3e951e8e56c",
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_42/round0",
+      "report_sha256": "fb4b2dba0f181bbdd11917c7fa73c7f64c9704517dbfbc0d8f856b0ff4bed010",
+      "seed": 42,
+      "variant": "full"
+    },
+    {
+      "checkpoint_sha256": "1c5c112ccbe582b8d81264aedd46fab476df3da79eadd8ddf839e5a1d73c9f7e",
+      "dagger_round": 1,
+      "eval_sha256": "531f07d815fc4a7a8330118248c4056edec8922d86eec4a6aa3abc1981e26a4e",
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_42/round1",
+      "report_sha256": "1aa440c0a998b432e7e176124dd6af08730b0ec7314a34d53c012e214eb25594",
+      "seed": 42,
+      "variant": "full"
+    },
+    {
+      "checkpoint_sha256": "480bda55bf0b536a976e0f487c9b939afc0a73d489616a2fd42f7ed046b10f67",
+      "dagger_round": 2,
+      "eval_sha256": "45c821e7b544da581ba43ab355f73d1a692bf60a8fc264d038e8b0b63ba08da5",
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_42/round2",
+      "report_sha256": "e3d4f67c2f1a88fb19d7cebf990fd1b77b28ef8a3824238936010ae27189f103",
+      "seed": 42,
+      "variant": "full"
+    },
+    {
+      "checkpoint_sha256": "e106d9aa2507f737ead233e29b078b8fe0f63f90e1f7a2ed642d4f7829e2621a",
+      "dagger_round": 0,
+      "eval_sha256": "7a3eeee48614cf633a59acc5dd9b6414d912f6ea5ef6dc21a040858417ebc063",
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_123/round0",
+      "report_sha256": "d7df786c4fbf54c10d5944bc4d234f01728cd6df0a85b689d4cb3b0ec79c19ec",
+      "seed": 123,
+      "variant": "full"
+    },
+    {
+      "checkpoint_sha256": "d045944e87b4df5b21cde65c829592c81b3039b3532f0199cdc5df6e85ac0685",
+      "dagger_round": 1,
+      "eval_sha256": "bcc0f9d8edab7262a5f718afd3d43f554adbf049941eab2e81cabe1ea406a228",
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_123/round1",
+      "report_sha256": "96b749d1db304077a332a305124ec9310d30e4b81cfd16fefbf2c9499da72fc2",
+      "seed": 123,
+      "variant": "full"
+    },
+    {
+      "checkpoint_sha256": "fec8174c2ecb8bae2d0e6ff0717f0853a1fcb78886b39d9a5a684ed34a330fd0",
+      "dagger_round": 2,
+      "eval_sha256": "f6e6c217336231cd0f597efbfe658d8d266f31d6e02053237cefb0253fb82a3c",
+      "observation_ablation": "none",
+      "relative_dir": "full/seed_123/round2",
+      "report_sha256": "2086de3a336e86c957a85354a437705dd754e7abf91018ba3397a5d2578a8cf1",
+      "seed": 123,
+      "variant": "full"
+    },
+    {
+      "checkpoint_sha256": "f34742e3e4a99492b54ce4a632aed9492e6ba28d9d67e6c87d523d053e9cffaa",
+      "dagger_round": 1,
+      "eval_sha256": "5e249577133e583fa3900b65158d7a365459781a57a8595b665852e5ca013f29",
+      "observation_ablation": "no_direction_command",
+      "relative_dir": "controlled_no_direction/seed_7/round1",
+      "report_sha256": "12aa0203757d394ab76fdea1885ff276eb5dddaba791b8c81bc7dba552f12263",
+      "seed": 7,
+      "variant": "controlled_no_direction"
+    },
+    {
+      "checkpoint_sha256": "691a5c9a177ad988c549a804174f4e278270ea32622d21057c896b15abf23123",
+      "dagger_round": 1,
+      "eval_sha256": "f84e90a5513f480b10fcf5defd506b39b1d9bcf97706bcb792e258ee1c2365b1",
+      "observation_ablation": "no_direction_command",
+      "relative_dir": "controlled_no_direction/seed_42/round1",
+      "report_sha256": "bc142f3e8cab77612ade004af5e4f6374a0ae7ea4c92e79ac27815d2eecd5ca6",
+      "seed": 42,
+      "variant": "controlled_no_direction"
+    },
+    {
+      "checkpoint_sha256": "f010b192a3f598634a5ca85f15e6157c1a6bc8e38fe81061f4314e023056ebde",
+      "dagger_round": 1,
+      "eval_sha256": "33990ce06a063b9dd2492b21333b9c91df0d1faa9345a2541209d1bf72b618f4",
+      "observation_ablation": "no_direction_command",
+      "relative_dir": "controlled_no_direction/seed_123/round1",
+      "report_sha256": "b03313cc30054fe8bab157cd9845e21b6dc7ed17d32f283904df29c9fc8c6076",
+      "seed": 123,
+      "variant": "controlled_no_direction"
+    },
+    {
+      "checkpoint_sha256": "af620c62639ef7e64cd0a0efebb7a2558b528952cc6cb6dac4b079110f398ce5",
+      "dagger_round": 1,
+      "eval_sha256": "a66957138fee8fd58e267cd4c858e2a4f673b02bf567b854316a18768449a831",
+      "observation_ablation": "no_future_references",
+      "relative_dir": "controlled_no_future/seed_7/round1",
+      "report_sha256": "0dc38eea216e2361dde60e0d47be1ed39685fc3daaf38c41af402a0ff1b96344",
+      "seed": 7,
+      "variant": "controlled_no_future"
+    },
+    {
+      "checkpoint_sha256": "65f9bd7ef5484dce8ffbc63f4b094d5c65dd3fef7cbe46a6c9198675258654a0",
+      "dagger_round": 1,
+      "eval_sha256": "d362fba359995551898b45f5aed6d8c20e4125f5e28e07a66fc738e9b517987b",
+      "observation_ablation": "no_future_references",
+      "relative_dir": "controlled_no_future/seed_42/round1",
+      "report_sha256": "116bab444f328b7aff31cb001e258ddfa299a24d8cf6f6e84ec18358b875a932",
+      "seed": 42,
+      "variant": "controlled_no_future"
+    },
+    {
+      "checkpoint_sha256": "e606422ddcd12f3714b10e6f3b836ea96b9b7dc5ad330512c404dfae0d21373b",
+      "dagger_round": 1,
+      "eval_sha256": "dfa11526c4f425b2f7337afe7a86d75bda22118997ad4293143d3a08de1ce8dc",
+      "observation_ablation": "no_future_references",
+      "relative_dir": "controlled_no_future/seed_123/round1",
+      "report_sha256": "a953ddcf1244731342122c9fab966cecf6c5fd4865cec37699a0870d4c6950fd",
+      "seed": 123,
+      "variant": "controlled_no_future"
+    }
+  ],
+  "status": "pass"
+}
