@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import json
 import math
 import random
@@ -16,8 +17,10 @@ from torch import nn
 from wall_brush_distillation_contract import (
     ACTION_DIM,
     NORMALIZATION_EPS,
+    OBSERVATION_ABLATIONS,
     STUDENT_OBSERVATION_DIM,
     TEACHER_OBSERVATION_DIM,
+    observation_ablation_ranges,
     validate_teacher_dataset_metadata,
 )
 
@@ -37,6 +40,18 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--validation_fraction", type=float, default=0.15)
     parser.add_argument("--patience", type=int, default=15)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--split_seed",
+        type=int,
+        default=42,
+        help="Fixed trajectory split seed; keep this constant when measuring training-seed variance.",
+    )
+    parser.add_argument(
+        "--observation_ablation",
+        choices=OBSERVATION_ABLATIONS,
+        default="none",
+        help="Zero and structurally disconnect selected observation features.",
+    )
     return parser.parse_args()
 
 
@@ -45,6 +60,14 @@ def _torch_load(path: str | Path, device: str | torch.device = "cpu"):
         return torch.load(path, map_location=device, weights_only=False)
     except TypeError:
         return torch.load(path, map_location=device)
+
+
+def sha256_file(path: str | Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def _load_teacher_dataset(path: str | Path, axis: str) -> dict:
@@ -108,6 +131,28 @@ class ActorMLP(nn.Module):
 
     def forward(self, normalized_observation: torch.Tensor) -> torch.Tensor:
         return self.mlp(normalized_observation)
+
+
+def apply_observation_ablation(
+    observations: torch.Tensor,
+    masked_ranges: tuple[tuple[int, int], ...],
+) -> torch.Tensor:
+    """Zero ablated raw features before normalization."""
+
+    if not masked_ranges:
+        return observations
+    masked = observations.clone()
+    for start, end in masked_ranges:
+        masked[:, start:end] = 0.0
+    return masked
+
+
+def zero_masked_first_layer(model: ActorMLP, masked_ranges: tuple[tuple[int, int], ...]) -> None:
+    """Make the saved actor invariant to ablated features at inference time."""
+
+    with torch.no_grad():
+        for start, end in masked_ranges:
+            model.mlp[0].weight[:, start:end] = 0.0
 
 
 def adapt_normalized_first_layer(
@@ -234,8 +279,10 @@ def main() -> None:
 
     horizontal = _load_teacher_dataset(args.horizontal_dataset, "horizontal")
     vertical = _load_teacher_dataset(args.vertical_dataset, "vertical")
-    h_train, h_validation = split_by_prior_id(horizontal["prior_ids"], args.validation_fraction, args.seed)
-    v_train, v_validation = split_by_prior_id(vertical["prior_ids"], args.validation_fraction, args.seed + 1)
+    h_train, h_validation = split_by_prior_id(horizontal["prior_ids"], args.validation_fraction, args.split_seed)
+    v_train, v_validation = split_by_prior_id(
+        vertical["prior_ids"], args.validation_fraction, args.split_seed + 1
+    )
 
     def combine(mask_h: torch.Tensor, mask_v: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         observations = torch.cat([horizontal["observations"][mask_h], vertical["observations"][mask_v]])
@@ -247,6 +294,9 @@ def main() -> None:
 
     train_observations, train_actions, train_axes = combine(h_train, v_train)
     validation_observations, validation_actions, validation_axes = combine(h_validation, v_validation)
+    masked_ranges = observation_ablation_ranges(args.observation_ablation)
+    train_observations = apply_observation_ablation(train_observations, masked_ranges)
+    validation_observations = apply_observation_ablation(validation_observations, masked_ranges)
     mean = train_observations.mean(dim=0)
     variance = train_observations.var(dim=0, unbiased=False).clamp_min(1.0e-8)
     std = variance.sqrt().clamp_min(1.0e-4)
@@ -264,6 +314,7 @@ def main() -> None:
         raise ValueError("template checkpoint must contain actor_state_dict and critic_state_dict")
     model = ActorMLP().to(device)
     _initialize_actor_from_template(model, template["actor_state_dict"], mean, std)
+    zero_masked_first_layer(model, masked_ranges)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate, weight_decay=args.weight_decay)
 
     axis_counts = torch.bincount(train_axis, minlength=2).float()
@@ -291,6 +342,7 @@ def main() -> None:
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             optimizer.step()
+            zero_masked_first_layer(model, masked_ranges)
             weighted_loss_sum += float(loss.item()) * indices.numel()
             sample_count += indices.numel()
 
@@ -327,12 +379,20 @@ def main() -> None:
     set_normalizer_count(critic_state, int(train_x.shape[0]))
     report = {
         "horizontal_dataset": str(Path(args.horizontal_dataset).resolve()),
+        "horizontal_dataset_sha256": sha256_file(args.horizontal_dataset),
         "vertical_dataset": str(Path(args.vertical_dataset).resolve()),
+        "vertical_dataset_sha256": sha256_file(args.vertical_dataset),
         "template_checkpoint": str(Path(args.template_checkpoint).resolve()),
+        "template_checkpoint_sha256": sha256_file(args.template_checkpoint),
         "output_checkpoint": str(Path(args.output_checkpoint).resolve()),
         "observation_dim": STUDENT_OBSERVATION_DIM,
         "action_dim": ACTION_DIM,
         "normalization_eps": NORMALIZATION_EPS,
+        "seed": args.seed,
+        "train_seed": args.seed,
+        "split_seed": args.split_seed,
+        "observation_ablation": args.observation_ablation,
+        "masked_observation_ranges": [list(item) for item in masked_ranges],
         "training_sample_count": int(train_x.shape[0]),
         "validation_sample_count": int(validation_x.shape[0]),
         "best_epoch": best_epoch,

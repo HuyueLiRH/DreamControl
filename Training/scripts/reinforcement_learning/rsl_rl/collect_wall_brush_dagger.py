@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -27,6 +28,7 @@ parser.add_argument("--base_vertical_dataset", required=True)
 parser.add_argument("--output_dir", required=True)
 parser.add_argument("--teacher_blend", type=float, default=0.25)
 parser.add_argument("--stride", type=int, default=2)
+parser.add_argument("--round_index", type=int, default=1)
 cli_args.add_rsl_rl_args(parser)
 AppLauncher.add_app_launcher_args(parser)
 args_cli, hydra_args = parser.parse_known_args()
@@ -55,6 +57,7 @@ from wall_brush_distillation_contract import (
     STUDENT_OBSERVATION_DIM,
     TEACHER_OBSERVATION_DIM,
     VERTICAL_MOTION_COUNT,
+    validate_dagger_round_lineage,
     validate_teacher_dataset_metadata,
 )
 
@@ -64,6 +67,14 @@ def _torch_load(path: str | Path, device="cpu"):
         return torch.load(path, map_location=device, weights_only=False)
     except TypeError:
         return torch.load(path, map_location=device)
+
+
+def sha256_file(path: str | Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 class CheckpointActor:
@@ -171,19 +182,31 @@ def aggregate_teacher_dataset(
     if not torch.allclose(observations[:, -2:].cpu(), expected_command.expand(observations.shape[0], -1)):
         raise ValueError(f"{axis} DAgger observations contain the wrong command")
 
+    base_metadata = dict(base["metadata"])
+    round_index = int(provenance["round_index"])
+    parent_dagger = validate_dagger_round_lineage(base_metadata, round_index, axis)
+    dataset_provenance = {
+        **provenance,
+        "axis": axis,
+        "base_dataset_path": str(Path(base_path).resolve()),
+        "base_dataset_sha256": sha256_file(base_path),
+    }
+    dagger_history = list(base_metadata.get("dagger_history", []))
     payload = {
         "observations": torch.cat([base["observations"].cpu(), observations.cpu()]),
         "actions": torch.cat([base["actions"].cpu(), actions.cpu()]),
         "prior_ids": torch.cat([base["prior_ids"].cpu(), prior_ids.cpu()]),
         "steps": torch.cat([base["steps"].cpu(), steps.cpu()]),
-        "metadata": dict(base["metadata"]),
+        "metadata": base_metadata,
     }
     payload["metadata"].update(
         {
             "sample_count": int(payload["observations"].shape[0]),
             "base_sample_count": int(base["observations"].shape[0]),
             "dagger_sample_count": int(observations.shape[0]),
-            "dagger": provenance,
+            "dagger": dataset_provenance,
+            "parent_dagger": parent_dagger,
+            "dagger_history": [*dagger_history, dataset_provenance],
         }
     )
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -197,6 +220,8 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         raise ValueError("teacher_blend must be in [0, 1]")
     if args_cli.stride <= 0:
         raise ValueError("stride must be positive")
+    if args_cli.round_index <= 0:
+        raise ValueError("round_index must be positive")
     agent_cfg = cli_args.update_rsl_rl_cfg(agent_cfg, args_cli)
     env_cfg.scene.num_envs = args_cli.num_envs
     env_cfg.seed = args_cli.seed
@@ -268,8 +293,13 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     output_dir = Path(args_cli.output_dir)
     provenance = {
         "student_checkpoint": str(Path(args_cli.student_checkpoint).resolve()),
+        "student_checkpoint_sha256": sha256_file(args_cli.student_checkpoint),
         "horizontal_teacher_checkpoint": str(Path(args_cli.horizontal_teacher_checkpoint).resolve()),
+        "horizontal_teacher_checkpoint_sha256": sha256_file(args_cli.horizontal_teacher_checkpoint),
         "vertical_teacher_checkpoint": str(Path(args_cli.vertical_teacher_checkpoint).resolve()),
+        "vertical_teacher_checkpoint_sha256": sha256_file(args_cli.vertical_teacher_checkpoint),
+        "collector_seed": int(args_cli.seed),
+        "round_index": int(args_cli.round_index),
         "teacher_blend": float(args_cli.teacher_blend),
         "stride": int(args_cli.stride),
     }
