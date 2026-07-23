@@ -24,6 +24,7 @@ import cli_args  # isort: skip
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--task", required=True)
+parser.add_argument("--seed", type=int, default=7)
 parser.add_argument("--prior_file", required=True)
 parser.add_argument("--prior_ids", required=True, help="Comma-separated sequence of prior IDs.")
 parser.add_argument("--horizontal_count", required=True, type=int)
@@ -550,6 +551,10 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     payload = {
         "schema_version": 1,
         "diagnostic": "mixed_policy_multi_stroke_no_physical_reset_sequence",
+        "task": args_cli.task,
+        "seed": int(args_cli.seed),
+        "observation_corruption": False,
+        "policy_mode": "deterministic",
         "checkpoint": args_cli.checkpoint,
         "prior_file": args_cli.prior_file,
         "prior_ids": prior_ids,

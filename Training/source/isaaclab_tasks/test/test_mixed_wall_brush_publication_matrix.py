@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import sys
 import tempfile
 import unittest
@@ -159,12 +160,14 @@ class MixedWallBrushPublicationMatrixTest(unittest.TestCase):
                 marker,
                 manifest["manifest_fingerprint"],
                 "train:test",
+                [],
                 [output],
             )
             integrity.validate_stage_marker(
                 marker,
                 manifest["manifest_fingerprint"],
                 "train:test",
+                [],
                 [output],
             )
             output.write_bytes(b"tampered")
@@ -173,6 +176,27 @@ class MixedWallBrushPublicationMatrixTest(unittest.TestCase):
                     marker,
                     manifest["manifest_fingerprint"],
                     "train:test",
+                    [],
+                    [output],
+                )
+
+            stage_input = root / "dataset.pt"
+            stage_input.write_bytes(b"dataset")
+            output.write_bytes(b"checkpoint")
+            integrity.write_stage_marker(
+                marker,
+                manifest["manifest_fingerprint"],
+                "train:test",
+                [stage_input],
+                [output],
+            )
+            stage_input.write_bytes(b"changed dataset")
+            with self.assertRaises(ValueError):
+                integrity.validate_stage_marker(
+                    marker,
+                    manifest["manifest_fingerprint"],
+                    "train:test",
+                    [stage_input],
                     [output],
                 )
 
@@ -219,6 +243,49 @@ class MixedWallBrushPublicationMatrixTest(unittest.TestCase):
         self.assertEqual(summary.exact_mcnemar_pvalue(0, 0), 1.0)
         self.assertAlmostEqual(summary.exact_mcnemar_pvalue(0, 10), 0.001953125)
         self.assertEqual(summary.exact_mcnemar_pvalue(5, 5), 1.0)
+
+    def test_paired_statistics_align_by_prior_id_and_reject_duplicates(self):
+        summary = _load_summary_module()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            first = root / "first.json"
+            second = root / "second.json"
+            first.write_text(
+                json.dumps(
+                    {
+                        "per_prior": [
+                            {"prior_id": 0, "n_successes": 1, "acceptance_target_pass": True},
+                            {"prior_id": 1, "n_successes": 0, "acceptance_target_pass": False},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            second.write_text(
+                json.dumps(
+                    {
+                        "per_prior": [
+                            {"prior_id": 1, "n_successes": 1, "acceptance_target_pass": True},
+                            {"prior_id": 0, "n_successes": 1, "acceptance_target_pass": True},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            rows = summary.paired_success_rows(first, second, "test", 7)
+            broad = next(row for row in rows if row["metric"] == "broad_success")
+            self.assertEqual(broad["first_only"], 0)
+            self.assertEqual(broad["second_only"], 1)
+
+            duplicate = {
+                "per_prior": [
+                    {"prior_id": 0, "n_successes": 1, "acceptance_target_pass": True},
+                    {"prior_id": 0, "n_successes": 0, "acceptance_target_pass": False},
+                ]
+            }
+            first.write_text(json.dumps(duplicate), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                summary.paired_success_rows(first, second, "test", 7)
 
     def test_heldout_suite_is_reproducible_and_explicitly_interpolated(self):
         self.assertTrue(HELDOUT_BUILDER.exists())

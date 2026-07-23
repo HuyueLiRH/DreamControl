@@ -35,11 +35,32 @@ with open(source_path, "rb") as stream:
 with np.load(heldout_path, allow_pickle=False) as archive:
     recorded_path = str(np.asarray(archive["heldout_source_path"]).reshape(()))
     recorded_sha = str(np.asarray(archive["heldout_source_sha256"]).reshape(()))
+    protocol = str(np.asarray(archive["heldout_protocol"]).reshape(()))
+    seed = int(np.asarray(archive["heldout_seed"]).reshape(()))
+    motion_count = int(np.asarray(archive["mixed_motion_count"]).reshape(()))
+    horizontal_count = int(np.asarray(archive["horizontal_motion_count"]).reshape(()))
+    vertical_count = int(np.asarray(archive["vertical_motion_count"]).reshape(()))
+    max_corner_weight = float(np.asarray(archive["heldout_max_corner_weight"]).reshape(()))
 if recorded_path != str(__import__("pathlib").Path(source_path).resolve()):
     raise ValueError(f"heldout source path mismatch: {recorded_path}")
 if recorded_sha != digest.hexdigest():
     raise ValueError("heldout source SHA256 does not match the active mixed prior")
+if (protocol, seed, motion_count, horizontal_count, vertical_count) != (
+    "target_parameter_interpolation",
+    20260723,
+    40,
+    20,
+    20,
+):
+    raise ValueError("heldout bundle protocol metadata is invalid")
+if abs(max_corner_weight - 0.92) > 1.0e-6:
+    raise ValueError("heldout max-corner-weight does not match the registered protocol")
 PY
+
+if [[ ! -f "$OUTPUT_DIR/run_manifest.json" && -f "$OUTPUT_DIR/eval40.json" ]]; then
+  echo "[ERROR] Refusing to attach a new manifest to an existing heldout result: $OUTPUT_DIR" >&2
+  exit 2
+fi
 
 python - "$CHECKPOINT" "$MIXED_PRIOR" "$HELDOUT_FILE" "$OUTPUT_DIR/run_manifest.json" <<'PY'
 import hashlib
@@ -84,7 +105,7 @@ from pathlib import Path
 
 result_path, checkpoint = sys.argv[1:]
 result = json.load(open(result_path, encoding="utf-8"))
-if Path(result["checkpoint"]).resolve() != Path(checkpoint).resolve():
+if Path(result["summary"]["checkpoint"]).resolve() != Path(checkpoint).resolve():
     raise ValueError("heldout result checkpoint identity mismatch")
 if len(result["per_prior"]) != 40:
     raise ValueError("heldout result does not contain exactly 40 motions")
@@ -98,6 +119,7 @@ else
     --seed 7 \
     --num_envs 40 \
     --num_steps 500 \
+    --observation_noise_scale 0.0 \
     --action_smoothing_alpha 1.0 \
     --brush_link right_wrist_yaw_link \
     --brush_tip_mode kimodo_local_fingertip \
@@ -118,10 +140,21 @@ from pathlib import Path
 
 result_path, checkpoint = sys.argv[1:]
 result = json.load(open(result_path, encoding="utf-8"))
-if Path(result["checkpoint"]).resolve() != Path(checkpoint).resolve():
+if Path(result["summary"]["checkpoint"]).resolve() != Path(checkpoint).resolve():
     raise ValueError("heldout result checkpoint identity mismatch")
 if len(result["per_prior"]) != 40:
     raise ValueError("heldout result does not contain exactly 40 motions")
+if sorted(int(row["prior_id"]) for row in result["per_prior"]) != list(range(40)):
+    raise ValueError("heldout result prior IDs are not exactly 0..39")
+summary = result["summary"]
+for key, expected in {
+    "task": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+    "num_steps": 500,
+    "action_smoothing_alpha": 1.0,
+    "observation_noise_scale": 0.0,
+}.items():
+    if summary.get(key) != expected:
+        raise ValueError(f"heldout evaluation protocol mismatch for {key}")
 PY
 
 echo "[INFO] Held-out interpolation eval: $OUTPUT_DIR/eval40.json"

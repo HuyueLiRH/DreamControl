@@ -77,6 +77,57 @@ def sha256_file(path: str | Path) -> str:
     return digest.hexdigest()
 
 
+def validate_collection_lineage(
+    student_checkpoint: str | Path,
+    horizontal_dataset: str | Path,
+    vertical_dataset: str | Path,
+    round_index: int,
+) -> dict:
+    student = _torch_load(student_checkpoint)
+    distillation = student.get("infos", {}).get("distillation")
+    if not isinstance(distillation, dict):
+        raise ValueError("student checkpoint is missing distillation lineage metadata")
+    expected_dataset_hashes = {
+        "horizontal_dataset_sha256": sha256_file(horizontal_dataset),
+        "vertical_dataset_sha256": sha256_file(vertical_dataset),
+    }
+    for key, expected_sha in expected_dataset_hashes.items():
+        if distillation.get(key) != expected_sha:
+            raise ValueError(f"student checkpoint {key} does not match the active base dataset")
+
+    horizontal = _torch_load(horizontal_dataset)
+    vertical = _torch_load(vertical_dataset)
+    horizontal_dagger = horizontal.get("metadata", {}).get("dagger")
+    vertical_dagger = vertical.get("metadata", {}).get("dagger")
+    if round_index == 1:
+        if horizontal_dagger is not None or vertical_dagger is not None:
+            raise ValueError("round 1 student must use original non-DAgger teacher datasets")
+    else:
+        if not isinstance(horizontal_dagger, dict) or not isinstance(vertical_dagger, dict):
+            raise ValueError("later DAgger rounds require H/V base-dataset lineage")
+        lineage_fields = (
+            "student_checkpoint_sha256",
+            "horizontal_teacher_checkpoint_sha256",
+            "vertical_teacher_checkpoint_sha256",
+            "collector_seed",
+            "round_index",
+            "teacher_blend",
+            "stride",
+        )
+        for field in lineage_fields:
+            if horizontal_dagger.get(field) != vertical_dagger.get(field):
+                raise ValueError(f"H/V base datasets disagree on DAgger lineage field {field}")
+        if int(horizontal_dagger["round_index"]) != round_index - 1:
+            raise ValueError("base datasets do not come from the immediately preceding DAgger round")
+    return {
+        "horizontal_dataset_sha256": expected_dataset_hashes["horizontal_dataset_sha256"],
+        "vertical_dataset_sha256": expected_dataset_hashes["vertical_dataset_sha256"],
+        "student_train_seed": int(distillation["train_seed"]),
+        "student_split_seed": int(distillation["split_seed"]),
+        "student_observation_ablation": distillation["observation_ablation"],
+    }
+
+
 class CheckpointActor:
     """Minimal deterministic RSL actor reader for feed-forward wall-brush checkpoints."""
 
@@ -222,6 +273,12 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         raise ValueError("stride must be positive")
     if args_cli.round_index <= 0:
         raise ValueError("round_index must be positive")
+    student_distillation_lineage = validate_collection_lineage(
+        args_cli.student_checkpoint,
+        args_cli.base_horizontal_dataset,
+        args_cli.base_vertical_dataset,
+        args_cli.round_index,
+    )
     agent_cfg = cli_args.update_rsl_rl_cfg(agent_cfg, args_cli)
     env_cfg.scene.num_envs = args_cli.num_envs
     env_cfg.seed = args_cli.seed
@@ -302,6 +359,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         "round_index": int(args_cli.round_index),
         "teacher_blend": float(args_cli.teacher_blend),
         "stride": int(args_cli.stride),
+        "student_distillation_lineage": student_distillation_lineage,
     }
     horizontal_metadata = aggregate_teacher_dataset(
         args_cli.base_horizontal_dataset,

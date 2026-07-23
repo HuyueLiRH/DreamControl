@@ -123,6 +123,14 @@ payload = {
     "patience": int(patience),
     "variants": variants,
     "expected_runs": expected_runs,
+    "paths": {
+        "mixed_prior": str(Path(mixed_prior).resolve()),
+        "teacher_dataset_dir": str(Path(teacher_dataset_dir).resolve()),
+        "template_checkpoint": str(Path(template_checkpoint).resolve()),
+        "horizontal_checkpoint": str(Path(horizontal_checkpoint).resolve()),
+        "vertical_checkpoint": str(Path(vertical_checkpoint).resolve()),
+        "robot_usd": str(Path(robot_usd).resolve()),
+    },
     "evaluation": {
         "priors": 210,
         "steps": 500,
@@ -146,9 +154,23 @@ run_stage() {
   local log_file="$2"
   local stage="$3"
   shift 3
+  local inputs=()
   local outputs=()
+  local mode=""
   while [[ "$#" -gt 0 && "$1" != "--" ]]; do
-    outputs+=("$1")
+    if [[ "$1" == "--input" || "$1" == "--output" ]]; then
+      mode="$1"
+      shift
+      continue
+    fi
+    if [[ "$mode" == "--input" ]]; then
+      inputs+=("$1")
+    elif [[ "$mode" == "--output" ]]; then
+      outputs+=("$1")
+    else
+      echo "[ERROR] run_stage paths require --input or --output" >&2
+      exit 2
+    fi
     shift
   done
   if [[ "$#" -eq 0 ]]; then
@@ -164,6 +186,10 @@ run_stage() {
       --manifest-fingerprint "$MANIFEST_FINGERPRINT"
       --stage "$stage"
     )
+    local input
+    for input in "${inputs[@]}"; do
+      validate_args+=(--input "$input")
+    done
     local output
     for output in "${outputs[@]}"; do
       validate_args+=(--output "$output")
@@ -195,6 +221,10 @@ run_stage() {
     --manifest-fingerprint "$MANIFEST_FINGERPRINT"
     --stage "$stage"
   )
+  local input
+  for input in "${inputs[@]}"; do
+    mark_args+=(--input "$input")
+  done
   for output in "${outputs[@]}"; do
     mark_args+=(--output "$output")
   done
@@ -207,8 +237,11 @@ train_student() {
   local seed="$3"
   local ablation="$4"
   run_stage "$output_dir/TRAIN_DONE.json" "$output_dir/train.log" "train:$output_dir" \
-    "$output_dir/model_0.pt" \
-    "$output_dir/distillation_report.json" \
+    --input "$dataset_dir/horizontal_teacher.pt" \
+    --input "$dataset_dir/vertical_teacher.pt" \
+    --input "$TEMPLATE_CHECKPOINT" \
+    --output "$output_dir/model_0.pt" \
+    --output "$output_dir/distillation_report.json" \
     -- \
     python scripts/reinforcement_learning/rsl_rl/train_wall_brush_distilled_student.py \
       --horizontal_dataset "$dataset_dir/horizontal_teacher.pt" \
@@ -230,9 +263,16 @@ collect_dagger() {
   local output_dir="$3"
   local round_index="$4"
   run_stage "$output_dir/COLLECT_DONE.json" "$output_dir/collect.log" "collect:$output_dir" \
-    "$output_dir/horizontal_teacher.pt" \
-    "$output_dir/vertical_teacher.pt" \
-    "$output_dir/dagger_report.json" \
+    --input "$base_dataset_dir/horizontal_teacher.pt" \
+    --input "$base_dataset_dir/vertical_teacher.pt" \
+    --input "$student_checkpoint" \
+    --input "$HORIZONTAL_CHECKPOINT" \
+    --input "$VERTICAL_CHECKPOINT" \
+    --input "$MIXED_PRIOR" \
+    --input "$KIMODO_G1SKEL34_USD" \
+    --output "$output_dir/horizontal_teacher.pt" \
+    --output "$output_dir/vertical_teacher.pt" \
+    --output "$output_dir/dagger_report.json" \
     -- \
     python scripts/reinforcement_learning/rsl_rl/collect_wall_brush_dagger.py \
       --task "$TASK" \
@@ -259,7 +299,10 @@ evaluate_student() {
   local checkpoint="$1"
   local output_dir="$2"
   run_stage "$output_dir/EVAL_DONE.json" "$output_dir/eval.log" "eval:$output_dir" \
-    "$output_dir/eval210.json" \
+    --input "$checkpoint" \
+    --input "$MIXED_PRIOR" \
+    --input "$KIMODO_G1SKEL34_USD" \
+    --output "$output_dir/eval210.json" \
     -- \
     python scripts/reinforcement_learning/rsl_rl/eval_wall_brush_policy_102prior.py \
       --task "$TASK" \
@@ -268,6 +311,7 @@ evaluate_student() {
       --seed "$EVAL_SEED" \
       --num_envs 210 \
       --num_steps 500 \
+      --observation_noise_scale 0.0 \
       --action_smoothing_alpha 1.0 \
       --brush_link right_wrist_yaw_link \
       --brush_tip_mode kimodo_local_fingertip \

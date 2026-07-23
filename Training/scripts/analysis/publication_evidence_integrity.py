@@ -42,14 +42,22 @@ def write_stage_marker(
     marker: Path,
     manifest_fingerprint: str,
     stage: str,
+    inputs: list[Path],
     outputs: list[Path],
 ) -> None:
+    missing_inputs = [str(path) for path in inputs if not path.is_file()]
+    if missing_inputs:
+        raise ValueError(f"stage {stage} is missing required inputs: {missing_inputs}")
     missing = [str(path) for path in outputs if not path.is_file()]
     if missing:
         raise ValueError(f"stage {stage} did not produce required outputs: {missing}")
     payload = {
         "manifest_fingerprint": manifest_fingerprint,
         "stage": stage,
+        "inputs": {
+            str(path.resolve()): sha256_file(path)
+            for path in inputs
+        },
         "outputs": {
             str(path.resolve()): sha256_file(path)
             for path in outputs
@@ -63,6 +71,7 @@ def validate_stage_marker(
     marker: Path,
     manifest_fingerprint: str,
     stage: str,
+    inputs: list[Path],
     outputs: list[Path],
 ) -> None:
     if not marker.is_file():
@@ -72,6 +81,16 @@ def validate_stage_marker(
         raise ValueError(f"stage marker has the wrong manifest fingerprint: {marker}")
     if payload.get("stage") != stage:
         raise ValueError(f"stage marker has the wrong stage identity: {marker}")
+    expected_inputs = {str(path.resolve()) for path in inputs}
+    recorded_inputs = payload.get("inputs", {})
+    if set(recorded_inputs) != expected_inputs:
+        raise ValueError(f"stage marker input set does not match: {marker}")
+    for path in inputs:
+        resolved = str(path.resolve())
+        if not path.is_file():
+            raise ValueError(f"recorded stage input is missing: {path}")
+        if sha256_file(path) != recorded_inputs[resolved]:
+            raise ValueError(f"recorded stage input hash changed: {path}")
     expected_paths = {str(path.resolve()) for path in outputs}
     recorded = payload.get("outputs", {})
     if set(recorded) != expected_paths:
@@ -92,6 +111,7 @@ def parse_args() -> argparse.Namespace:
         subparser.add_argument("--marker", required=True, type=Path)
         subparser.add_argument("--manifest-fingerprint", required=True)
         subparser.add_argument("--stage", required=True)
+        subparser.add_argument("--input", action="append", default=[], type=Path)
         subparser.add_argument("--output", action="append", required=True, type=Path)
     return parser.parse_args()
 
@@ -99,9 +119,9 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     if args.command == "mark-stage":
-        write_stage_marker(args.marker, args.manifest_fingerprint, args.stage, args.output)
+        write_stage_marker(args.marker, args.manifest_fingerprint, args.stage, args.input, args.output)
     else:
-        validate_stage_marker(args.marker, args.manifest_fingerprint, args.stage, args.output)
+        validate_stage_marker(args.marker, args.manifest_fingerprint, args.stage, args.input, args.output)
 
 
 if __name__ == "__main__":

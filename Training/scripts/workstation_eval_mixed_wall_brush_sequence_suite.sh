@@ -13,6 +13,16 @@ KIMODO_G1SKEL34_USD="${KIMODO_G1SKEL34_USD:-$DREAMCONTROL_ROOT/Training/Humanoid
 export KIMODO_G1SKEL34_USD
 mkdir -p "$OUTPUT_DIR"
 
+if [[ ! -f "$OUTPUT_DIR/run_manifest.json" ]]; then
+  shopt -s nullglob
+  existing_results=("$OUTPUT_DIR"/*.json)
+  shopt -u nullglob
+  if [[ "${#existing_results[@]}" -gt 0 ]]; then
+    echo "[ERROR] Refusing to attach a new manifest to existing sequence results: $OUTPUT_DIR" >&2
+    exit 2
+  fi
+fi
+
 python - "$CHECKPOINT" "$SUITE_JSON" "$OUTPUT_DIR/run_manifest.json" <<'PY'
 import hashlib
 import json
@@ -38,6 +48,12 @@ payload = {
     "prior_file": str(prior_path.resolve()),
     "prior_sha256": sha256(prior_path),
     "sequence_count": len(suite["sequences"]),
+    "task": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+    "seed": 7,
+    "steps_per_stroke": 499,
+    "horizontal_count": int(suite["horizontal_count"]),
+    "observation_corruption": False,
+    "policy_mode": "deterministic",
 }
 if manifest_path.exists():
     existing = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -76,6 +92,16 @@ if result["prior_ids"] != expected_ids:
     raise ValueError(f"stale sequence prior IDs: {output}")
 if len(result["segments"]) != len(expected_ids):
     raise ValueError(f"sequence segment count mismatch: {output}")
+for key, expected in {
+    "task": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+    "seed": 7,
+    "steps_per_stroke": 499,
+    "horizontal_count": int(suite["horizontal_count"]),
+    "observation_corruption": False,
+    "policy_mode": "deterministic",
+}.items():
+    if result.get(key) != expected:
+        raise ValueError(f"sequence protocol mismatch for {key}: {output}")
 PY
     echo "[SKIP verified] $output"
     continue

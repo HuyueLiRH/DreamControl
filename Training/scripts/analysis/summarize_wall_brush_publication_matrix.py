@@ -10,7 +10,7 @@ import math
 import statistics
 from pathlib import Path
 
-from publication_evidence_integrity import payload_fingerprint
+from publication_evidence_integrity import payload_fingerprint, validate_stage_marker
 
 
 METRICS = {
@@ -56,10 +56,36 @@ def load_run(specification: dict, root: Path, manifest: dict) -> dict:
         raise ValueError(f"expected run artifacts are missing: {run_dir}")
     report = _load_json(report_path)
     payload = _load_json(path)
+    summary = payload["summary"]
     expected_checkpoint = (run_dir / "model_0.pt").resolve()
-    if Path(payload["checkpoint"]).resolve() != expected_checkpoint:
+    manifest_fingerprint = manifest["manifest_fingerprint"]
+    validate_stage_marker(
+        run_dir / "TRAIN_DONE.json",
+        manifest_fingerprint,
+        f"train:{run_dir}",
+        [
+            Path(report["horizontal_dataset"]),
+            Path(report["vertical_dataset"]),
+            Path(report["template_checkpoint"]),
+        ],
+        [run_dir / "model_0.pt", report_path],
+    )
+    validate_stage_marker(
+        run_dir / "EVAL_DONE.json",
+        manifest_fingerprint,
+        f"eval:{run_dir}",
+        [
+            run_dir / "model_0.pt",
+            Path(manifest["paths"]["mixed_prior"]),
+            Path(manifest["paths"]["robot_usd"]),
+        ],
+        [path],
+    )
+    if Path(summary["checkpoint"]).resolve() != expected_checkpoint:
         raise ValueError(f"evaluation checkpoint identity mismatch: {path}")
-    if len(payload["per_prior"]) != int(manifest["evaluation"]["priors"]):
+    expected_prior_ids = list(range(int(manifest["evaluation"]["priors"])))
+    prior_ids = sorted(int(row["prior_id"]) for row in payload["per_prior"])
+    if prior_ids != expected_prior_ids:
         raise ValueError(f"evaluation prior count mismatch: {path}")
     if int(report["train_seed"]) != int(specification["seed"]):
         raise ValueError(f"training seed mismatch: {report_path}")
@@ -69,7 +95,15 @@ def load_run(specification: dict, root: Path, manifest: dict) -> dict:
         raise ValueError(f"observation ablation mismatch: {report_path}")
     if Path(report["output_checkpoint"]).resolve() != expected_checkpoint:
         raise ValueError(f"distillation output checkpoint mismatch: {report_path}")
-    summary = payload["summary"]
+    expected_protocol = {
+        "task": "Isaac-Motion-Tracking-Mixed-Clean-Commanded-Wall-Brush-NoWallCollision-DreamControl-KimodoFingertipVelocityMatchedAntiJitter-v0",
+        "num_steps": int(manifest["evaluation"]["steps"]),
+        "action_smoothing_alpha": float(manifest["evaluation"]["action_smoothing_alpha"]),
+        "observation_noise_scale": 0.0,
+    }
+    for key, expected in expected_protocol.items():
+        if summary.get(key) != expected:
+            raise ValueError(f"evaluation protocol mismatch for {key}: {path}")
     row = {
         "variant": specification["variant"],
         "observation_ablation": report["observation_ablation"],
@@ -99,17 +133,19 @@ def exact_mcnemar_pvalue(first_only: int, second_only: int) -> float:
 
 
 def paired_success_rows(first_path: Path, second_path: Path, label: str, seed: int) -> list[dict]:
-    first = _load_json(first_path)["per_prior"]
-    second = _load_json(second_path)["per_prior"]
-    if len(first) != len(second):
-        raise ValueError(f"paired comparison has different prior counts: {first_path} vs {second_path}")
+    first_rows = _load_json(first_path)["per_prior"]
+    second_rows = _load_json(second_path)["per_prior"]
+    first = {int(row["prior_id"]): row for row in first_rows}
+    second = {int(row["prior_id"]): row for row in second_rows}
+    if len(first) != len(first_rows) or len(second) != len(second_rows) or set(first) != set(second):
+        raise ValueError(f"paired comparison has invalid prior alignment: {first_path} vs {second_path}")
     fields = {
         "broad_success": lambda row: bool(row["n_successes"]),
         "strict_success": lambda row: bool(row["acceptance_target_pass"]),
     }
     rows = []
     for metric, predicate in fields.items():
-        pairs = [(predicate(a), predicate(b)) for a, b in zip(first, second)]
+        pairs = [(predicate(first[prior_id]), predicate(second[prior_id])) for prior_id in sorted(first)]
         first_only = sum(a and not b for a, b in pairs)
         second_only = sum(b and not a for a, b in pairs)
         first_rate = statistics.mean(a for a, _ in pairs)
@@ -162,6 +198,33 @@ def main() -> None:
             f"missing={sorted(str(path) for path in expected_paths - observed_paths)}, "
             f"extra={sorted(str(path) for path in observed_paths - expected_paths)}"
         )
+    for seed in manifest["seeds"]:
+        for round_index in (1, 2):
+            dataset_dir = args.root / "full" / f"seed_{seed}" / f"round{round_index}_dataset"
+            base_dir = (
+                Path(manifest["paths"]["teacher_dataset_dir"])
+                if round_index == 1
+                else args.root / "full" / f"seed_{seed}" / "round1_dataset"
+            )
+            validate_stage_marker(
+                dataset_dir / "COLLECT_DONE.json",
+                manifest["manifest_fingerprint"],
+                f"collect:{dataset_dir}",
+                [
+                    base_dir / "horizontal_teacher.pt",
+                    base_dir / "vertical_teacher.pt",
+                    args.root / "full" / f"seed_{seed}" / f"round{round_index - 1}" / "model_0.pt",
+                    Path(manifest["paths"]["horizontal_checkpoint"]),
+                    Path(manifest["paths"]["vertical_checkpoint"]),
+                    Path(manifest["paths"]["mixed_prior"]),
+                    Path(manifest["paths"]["robot_usd"]),
+                ],
+                [
+                    dataset_dir / "horizontal_teacher.pt",
+                    dataset_dir / "vertical_teacher.pt",
+                    dataset_dir / "dagger_report.json",
+                ],
+            )
     run_rows = [load_run(specification, args.root, manifest) for specification in expected_runs]
     run_rows.sort(key=lambda row: (row["variant"], row["dagger_round"], row["seed"]))
 

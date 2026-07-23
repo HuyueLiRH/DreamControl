@@ -89,12 +89,19 @@ def main() -> None:
     args = parse_args()
     matrix_summary_path = args.matrix_root / "summary.json"
     paired_path = args.matrix_root / "paired_comparisons.csv"
-    required = [matrix_summary_path, paired_path, args.heldout_eval, args.sequence_summary]
+    audit_path = args.matrix_root / "evidence_audit.json"
+    required = [matrix_summary_path, paired_path, audit_path, args.heldout_eval, args.sequence_summary]
     missing = [str(path) for path in required if not path.is_file()]
     if missing:
         raise ValueError(f"paper evidence inputs are missing: {missing}")
 
     matrix = load_json(matrix_summary_path)
+    matrix_manifest = load_json(args.matrix_root / "manifest.json")
+    matrix_audit = load_json(audit_path)
+    if matrix_audit.get("status") != "pass":
+        raise ValueError("publication matrix lineage audit did not pass")
+    if matrix_audit["manifest_fingerprint"] != matrix_manifest["manifest_fingerprint"]:
+        raise ValueError("publication matrix audit targets a different manifest")
     groups = {
         (item["variant"], int(item["dagger_round"])): item
         for item in matrix
@@ -108,9 +115,12 @@ def main() -> None:
     }
     if set(groups) != expected_groups:
         raise ValueError(f"unexpected publication matrix groups: {sorted(groups)}")
+    expected_seeds = [7, 42, 123]
+    if sorted(int(seed) for seed in matrix_manifest["seeds"]) != expected_seeds:
+        raise ValueError("matrix manifest seeds are not exactly 7, 42, and 123")
     for item in groups.values():
-        if len(item["seeds"]) != 3:
-            raise ValueError("paper matrix requires exactly three optimization seeds per group")
+        if sorted(int(seed) for seed in item["seeds"]) != expected_seeds:
+            raise ValueError("paper matrix group seeds are not exactly 7, 42, and 123")
 
     headers = [
         "Method",
@@ -134,6 +144,7 @@ def main() -> None:
     ]
 
     heldout = load_json(args.heldout_eval)
+    heldout_manifest = load_json(args.heldout_eval.parent / "run_manifest.json")
     heldout_rows = heldout["per_prior"]
     if len(heldout_rows) != 40:
         raise ValueError("held-out interpolation protocol requires exactly 40 motions")
@@ -160,6 +171,13 @@ def main() -> None:
     sequence = load_json(args.sequence_summary)
     if sequence["statistical_unit"] != "complete_sequence":
         raise ValueError("continuous evaluation must use complete sequences as the statistical unit")
+    expected_checkpoint = (args.matrix_root / "full" / "seed_42" / "round1" / "model_0.pt").resolve()
+    if Path(heldout_manifest["checkpoint"]).resolve() != expected_checkpoint:
+        raise ValueError("heldout evaluation does not use the registered model_0 reproduction")
+    if Path(sequence["run_manifest"]["checkpoint"]).resolve() != expected_checkpoint:
+        raise ValueError("sequence evaluation does not use the registered model_0 reproduction")
+    if heldout_manifest["checkpoint_sha256"] != sequence["run_manifest"]["checkpoint_sha256"]:
+        raise ValueError("heldout and sequence evaluations use different checkpoint contents")
     sequence_rows = [
         [
             group["category"],

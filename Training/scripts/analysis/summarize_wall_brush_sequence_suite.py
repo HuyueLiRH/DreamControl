@@ -73,6 +73,17 @@ def main() -> None:
             raise ValueError(f"prior ID mismatch: {result_path}")
         if len(result["segments"]) != len(sequence["prior_ids"]):
             raise ValueError(f"segment count mismatch: {result_path}")
+        protocol_fields = (
+            "task",
+            "seed",
+            "steps_per_stroke",
+            "horizontal_count",
+            "observation_corruption",
+            "policy_mode",
+        )
+        for field in protocol_fields:
+            if result.get(field) != run_manifest.get(field):
+                raise ValueError(f"sequence protocol mismatch for {field}: {result_path}")
         jumps = [
             float(segment["first_action_jump_l2"])
             for segment in result["segments"][1:]
