@@ -5,6 +5,10 @@ import argparse
 import os
 import sys
 import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from wall_brush_task_planner import resolve_body_index  # isort: skip
 
 from isaaclab.app import AppLauncher
 
@@ -43,6 +47,19 @@ parser.add_argument("--show_wall_brush_markers", action="store_true", default=Tr
 parser.add_argument("--hide_wall_brush_markers", action="store_true", default=False, help="Disable review markers for Newton/renderer compatibility.")
 parser.add_argument("--disable_review_wall_material", action="store_true", default=False, help="Do not override the wall material.")
 parser.add_argument("--prior_id", type=int, default=0, help="Deterministic prior ID for qualitative review. Use -1 for random reset.")
+parser.add_argument("--brush_link", type=str, default="right_wrist_yaw_link", help="Brush mount link name.")
+parser.add_argument(
+    "--brush_tip_mode",
+    choices=("link_origin", "kimodo_local_fingertip"),
+    default="kimodo_local_fingertip",
+    help="Display the selected link origin or the calibrated KIMODO fingertip proxy.",
+)
+parser.add_argument(
+    "--brush_tip_local_offset",
+    type=_triple,
+    default=(0.1733, 0.0075, 0.0102),
+    help="Local fingertip proxy offset as x,y,z in the selected brush link frame.",
+)
 parser.add_argument("--trail_points", type=int, default=120, help="Maximum brush-tip trail points to display.")
 parser.add_argument("--illegal_clearance", type=float, default=0.05, help="Red-marker clearance threshold for non-brush body links.")
 parser.add_argument("--torso_clearance", type=float, default=0.10, help="Red-marker clearance threshold for torso/pelvis/head links.")
@@ -88,6 +105,7 @@ from packaging import version
 from rsl_rl.runners import DistillationRunner, OnPolicyRunner
 
 import isaaclab.sim as sim_utils
+import isaaclab.utils.math as math_utils
 from isaaclab.assets import Articulation
 from isaaclab.envs import DirectMARLEnv, DirectMARLEnvCfg, DirectRLEnvCfg, ManagerBasedRLEnvCfg, multi_agent_to_single_agent
 from isaaclab.markers import VisualizationMarkers, VisualizationMarkersCfg
@@ -109,7 +127,6 @@ def _as_torch(value):
     return value.torch if hasattr(value, "torch") else value
 
 
-BRUSH_LINK = "right_hand_index_1_link"
 RIGHT_HAND_NAMES = {
     "right_wrist_roll_link",
     "right_wrist_pitch_link",
@@ -314,7 +331,7 @@ def _update_markers(raw_env, markers, trail: list[torch.Tensor]):
     wall_marker, tip_marker, row_marker, trail_marker, illegal_marker = markers
     asset: Articulation = raw_env.scene["robot"]
     motion_res = _motion_state(raw_env)
-    body_id = asset.body_names.index(BRUSH_LINK)
+    body_id = resolve_body_index(asset.body_names, args_cli.brush_link)
     env_origin = raw_env.scene.env_origins[0]
     wall_mid = motion_res["wall_mid"][0] + env_origin
     wall_y = torch.linspace(wall_mid[1] - WALL_HALF_Y, wall_mid[1] + WALL_HALF_Y, 13, device=raw_env.device)
@@ -332,6 +349,14 @@ def _update_markers(raw_env, markers, trail: list[torch.Tensor]):
 
     body_state_w = _as_torch(asset.data.body_state_w)
     brush_tip_world = body_state_w[0, body_id, :3]
+    if args_cli.brush_tip_mode == "kimodo_local_fingertip":
+        link_quat = math_utils.quat_unique(body_state_w[0:1, body_id, 3:7])
+        local_offset = torch.tensor(
+            args_cli.brush_tip_local_offset,
+            device=raw_env.device,
+            dtype=brush_tip_world.dtype,
+        ).reshape(1, 3)
+        brush_tip_world = brush_tip_world + math_utils.quat_apply(link_quat, local_offset)[0]
     tip_marker.visualize(translations=brush_tip_world.unsqueeze(0))
 
     start = motion_res["wall_start"][0] + env_origin
@@ -421,6 +446,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         env = multi_agent_to_single_agent(env)
 
     if args_cli.video:
+        env.metadata["render_fps"] = max(1, int(round(1.0 / float(env.unwrapped.step_dt))))
         video_kwargs = {
             "video_folder": os.path.join(log_dir, "videos", args_cli.view_name),
             "step_trigger": lambda step: step == 0,
@@ -446,7 +472,16 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             runner = DistillationRunner(env, agent_cfg.to_dict(), log_dir=None, device=agent_cfg.device)
         else:
             raise ValueError(f"Unsupported runner class: {agent_cfg.class_name}")
-        runner.load(resume_path)
+        runner.load(
+            resume_path,
+            load_cfg={
+                "actor": True,
+                "critic": True,
+                "optimizer": False,
+                "iteration": False,
+                "rnd": True,
+            },
+        )
         policy = runner.get_inference_policy(device=env.unwrapped.device)
 
     obs = _policy_obs(env)

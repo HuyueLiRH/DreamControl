@@ -1,0 +1,5559 @@
+{
+  "active_stroke_frame_range": [
+    100,
+    179
+  ],
+  "axis": "horizontal",
+  "coordinate_frame": "DreamControl wall plane: x=wall normal, y=horizontal, z=vertical",
+  "metadata": {
+    "control_fps": 50.0,
+    "control_steps_per_episode": 500,
+    "episode_length_s": 10.0,
+    "fps": 25.0,
+    "source_fps": 30.0
+  },
+  "patch_param_names": [
+    "height_y",
+    "center_x",
+    "width_x",
+    "wall_z",
+    "brush_offset_z",
+    "constraint_z"
+  ],
+  "prior_count": 102,
+  "priors": [
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        0.84
+      ],
+      "mid_yz": [
+        0.015,
+        0.84
+      ],
+      "name": "y0p84_x0p015_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.24,
+        "height_y": 0.84,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 0,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.06,
+          0.84
+        ],
+        [
+          0.41,
+          0.015,
+          0.84
+        ],
+        [
+          0.41,
+          0.09,
+          0.84
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        0.84
+      ],
+      "mid_yz": [
+        0.015,
+        0.84
+      ],
+      "name": "y0p84_x0p015_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.28,
+        "height_y": 0.84,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 1,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.06,
+          0.84
+        ],
+        [
+          0.45,
+          0.015,
+          0.84
+        ],
+        [
+          0.45,
+          0.09,
+          0.84
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        0.84
+      ],
+      "mid_yz": [
+        0.015,
+        0.84
+      ],
+      "name": "y0p84_x0p015_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.32,
+        "height_y": 0.84,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 2,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.06,
+          0.84
+        ],
+        [
+          0.49,
+          0.015,
+          0.84
+        ],
+        [
+          0.49,
+          0.09,
+          0.84
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        0.84
+      ],
+      "mid_yz": [
+        0.045,
+        0.84
+      ],
+      "name": "y0p84_x0p045_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.24,
+        "height_y": 0.84,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 3,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.03,
+          0.84
+        ],
+        [
+          0.41,
+          0.045,
+          0.84
+        ],
+        [
+          0.41,
+          0.12,
+          0.84
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        0.84
+      ],
+      "mid_yz": [
+        0.045,
+        0.84
+      ],
+      "name": "y0p84_x0p045_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.28,
+        "height_y": 0.84,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 4,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.03,
+          0.84
+        ],
+        [
+          0.45,
+          0.045,
+          0.84
+        ],
+        [
+          0.45,
+          0.12,
+          0.84
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        0.84
+      ],
+      "mid_yz": [
+        0.045,
+        0.84
+      ],
+      "name": "y0p84_x0p045_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.32,
+        "height_y": 0.84,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 5,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.03,
+          0.84
+        ],
+        [
+          0.49,
+          0.045,
+          0.84
+        ],
+        [
+          0.49,
+          0.12,
+          0.84
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        0.84
+      ],
+      "mid_yz": [
+        0.075,
+        0.84
+      ],
+      "name": "y0p84_x0p075_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.24,
+        "height_y": 0.84,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 6,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          0.0,
+          0.84
+        ],
+        [
+          0.41,
+          0.075,
+          0.84
+        ],
+        [
+          0.41,
+          0.15,
+          0.84
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        0.84
+      ],
+      "mid_yz": [
+        0.075,
+        0.84
+      ],
+      "name": "y0p84_x0p075_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.28,
+        "height_y": 0.84,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 7,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          0.0,
+          0.84
+        ],
+        [
+          0.45,
+          0.075,
+          0.84
+        ],
+        [
+          0.45,
+          0.15,
+          0.84
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        0.84
+      ],
+      "mid_yz": [
+        -0.015,
+        0.84
+      ],
+      "name": "y0p84_xm0p015_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.24,
+        "height_y": 0.84,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 8,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.09,
+          0.84
+        ],
+        [
+          0.41,
+          -0.015,
+          0.84
+        ],
+        [
+          0.41,
+          0.06,
+          0.84
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        0.84
+      ],
+      "mid_yz": [
+        -0.015,
+        0.84
+      ],
+      "name": "y0p84_xm0p015_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.28,
+        "height_y": 0.84,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 9,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.09,
+          0.84
+        ],
+        [
+          0.45,
+          -0.015,
+          0.84
+        ],
+        [
+          0.45,
+          0.06,
+          0.84
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        0.84
+      ],
+      "mid_yz": [
+        -0.015,
+        0.84
+      ],
+      "name": "y0p84_xm0p015_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.32,
+        "height_y": 0.84,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 10,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.09,
+          0.84
+        ],
+        [
+          0.49,
+          -0.015,
+          0.84
+        ],
+        [
+          0.49,
+          0.06,
+          0.84
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        0.84
+      ],
+      "mid_yz": [
+        -0.045,
+        0.84
+      ],
+      "name": "y0p84_xm0p045_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.24,
+        "height_y": 0.84,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 11,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.12,
+          0.84
+        ],
+        [
+          0.41,
+          -0.045,
+          0.84
+        ],
+        [
+          0.41,
+          0.03,
+          0.84
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        0.84
+      ],
+      "mid_yz": [
+        -0.045,
+        0.84
+      ],
+      "name": "y0p84_xm0p045_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.28,
+        "height_y": 0.84,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 12,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.12,
+          0.84
+        ],
+        [
+          0.45,
+          -0.045,
+          0.84
+        ],
+        [
+          0.45,
+          0.03,
+          0.84
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        0.84
+      ],
+      "mid_yz": [
+        -0.045,
+        0.84
+      ],
+      "name": "y0p84_xm0p045_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.32,
+        "height_y": 0.84,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 13,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.12,
+          0.84
+        ],
+        [
+          0.49,
+          -0.045,
+          0.84
+        ],
+        [
+          0.49,
+          0.03,
+          0.84
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        0.84
+      ],
+      "mid_yz": [
+        -0.075,
+        0.84
+      ],
+      "name": "y0p84_xm0p075_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.28,
+        "height_y": 0.84,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 14,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.15,
+          0.84
+        ],
+        [
+          0.45,
+          -0.075,
+          0.84
+        ],
+        [
+          0.45,
+          0.0,
+          0.84
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        0.84
+      ],
+      "mid_yz": [
+        -0.075,
+        0.84
+      ],
+      "name": "y0p84_xm0p075_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.32,
+        "height_y": 0.84,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 15,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        0.84
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.15,
+          0.84
+        ],
+        [
+          0.49,
+          -0.075,
+          0.84
+        ],
+        [
+          0.49,
+          0.0,
+          0.84
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        0.88
+      ],
+      "mid_yz": [
+        0.015,
+        0.88
+      ],
+      "name": "y0p88_x0p015_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.24,
+        "height_y": 0.88,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 16,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.06,
+          0.88
+        ],
+        [
+          0.41,
+          0.015,
+          0.88
+        ],
+        [
+          0.41,
+          0.09,
+          0.88
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        0.88
+      ],
+      "mid_yz": [
+        0.015,
+        0.88
+      ],
+      "name": "y0p88_x0p015_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.28,
+        "height_y": 0.88,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 17,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.06,
+          0.88
+        ],
+        [
+          0.45,
+          0.015,
+          0.88
+        ],
+        [
+          0.45,
+          0.09,
+          0.88
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        0.88
+      ],
+      "mid_yz": [
+        0.015,
+        0.88
+      ],
+      "name": "y0p88_x0p015_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.32,
+        "height_y": 0.88,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 18,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.06,
+          0.88
+        ],
+        [
+          0.49,
+          0.015,
+          0.88
+        ],
+        [
+          0.49,
+          0.09,
+          0.88
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        0.88
+      ],
+      "mid_yz": [
+        0.045,
+        0.88
+      ],
+      "name": "y0p88_x0p045_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.24,
+        "height_y": 0.88,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 19,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.03,
+          0.88
+        ],
+        [
+          0.41,
+          0.045,
+          0.88
+        ],
+        [
+          0.41,
+          0.12,
+          0.88
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        0.88
+      ],
+      "mid_yz": [
+        0.045,
+        0.88
+      ],
+      "name": "y0p88_x0p045_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.28,
+        "height_y": 0.88,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 20,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.03,
+          0.88
+        ],
+        [
+          0.45,
+          0.045,
+          0.88
+        ],
+        [
+          0.45,
+          0.12,
+          0.88
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        0.88
+      ],
+      "mid_yz": [
+        0.045,
+        0.88
+      ],
+      "name": "y0p88_x0p045_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.32,
+        "height_y": 0.88,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 21,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.03,
+          0.88
+        ],
+        [
+          0.49,
+          0.045,
+          0.88
+        ],
+        [
+          0.49,
+          0.12,
+          0.88
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        0.88
+      ],
+      "mid_yz": [
+        0.075,
+        0.88
+      ],
+      "name": "y0p88_x0p075_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.24,
+        "height_y": 0.88,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 22,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          0.0,
+          0.88
+        ],
+        [
+          0.41,
+          0.075,
+          0.88
+        ],
+        [
+          0.41,
+          0.15,
+          0.88
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        0.88
+      ],
+      "mid_yz": [
+        0.075,
+        0.88
+      ],
+      "name": "y0p88_x0p075_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.28,
+        "height_y": 0.88,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 23,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          0.0,
+          0.88
+        ],
+        [
+          0.45,
+          0.075,
+          0.88
+        ],
+        [
+          0.45,
+          0.15,
+          0.88
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        0.88
+      ],
+      "mid_yz": [
+        0.075,
+        0.88
+      ],
+      "name": "y0p88_x0p075_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.32,
+        "height_y": 0.88,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 24,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          0.0,
+          0.88
+        ],
+        [
+          0.49,
+          0.075,
+          0.88
+        ],
+        [
+          0.49,
+          0.15,
+          0.88
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        0.88
+      ],
+      "mid_yz": [
+        -0.015,
+        0.88
+      ],
+      "name": "y0p88_xm0p015_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.24,
+        "height_y": 0.88,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 25,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.09,
+          0.88
+        ],
+        [
+          0.41,
+          -0.015,
+          0.88
+        ],
+        [
+          0.41,
+          0.06,
+          0.88
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        0.88
+      ],
+      "mid_yz": [
+        -0.015,
+        0.88
+      ],
+      "name": "y0p88_xm0p015_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.28,
+        "height_y": 0.88,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 26,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.09,
+          0.88
+        ],
+        [
+          0.45,
+          -0.015,
+          0.88
+        ],
+        [
+          0.45,
+          0.06,
+          0.88
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        0.88
+      ],
+      "mid_yz": [
+        -0.015,
+        0.88
+      ],
+      "name": "y0p88_xm0p015_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.32,
+        "height_y": 0.88,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 27,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.09,
+          0.88
+        ],
+        [
+          0.49,
+          -0.015,
+          0.88
+        ],
+        [
+          0.49,
+          0.06,
+          0.88
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        0.88
+      ],
+      "mid_yz": [
+        -0.045,
+        0.88
+      ],
+      "name": "y0p88_xm0p045_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.24,
+        "height_y": 0.88,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 28,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.12,
+          0.88
+        ],
+        [
+          0.41,
+          -0.045,
+          0.88
+        ],
+        [
+          0.41,
+          0.03,
+          0.88
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        0.88
+      ],
+      "mid_yz": [
+        -0.045,
+        0.88
+      ],
+      "name": "y0p88_xm0p045_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.28,
+        "height_y": 0.88,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 29,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.12,
+          0.88
+        ],
+        [
+          0.45,
+          -0.045,
+          0.88
+        ],
+        [
+          0.45,
+          0.03,
+          0.88
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        0.88
+      ],
+      "mid_yz": [
+        -0.045,
+        0.88
+      ],
+      "name": "y0p88_xm0p045_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.32,
+        "height_y": 0.88,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 30,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.12,
+          0.88
+        ],
+        [
+          0.49,
+          -0.045,
+          0.88
+        ],
+        [
+          0.49,
+          0.03,
+          0.88
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        0.88
+      ],
+      "mid_yz": [
+        -0.075,
+        0.88
+      ],
+      "name": "y0p88_xm0p075_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.24,
+        "height_y": 0.88,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 31,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.15,
+          0.88
+        ],
+        [
+          0.41,
+          -0.075,
+          0.88
+        ],
+        [
+          0.41,
+          0.0,
+          0.88
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        0.88
+      ],
+      "mid_yz": [
+        -0.075,
+        0.88
+      ],
+      "name": "y0p88_xm0p075_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.32,
+        "height_y": 0.88,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 32,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        0.88
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.15,
+          0.88
+        ],
+        [
+          0.49,
+          -0.075,
+          0.88
+        ],
+        [
+          0.49,
+          0.0,
+          0.88
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        0.92
+      ],
+      "mid_yz": [
+        0.015,
+        0.92
+      ],
+      "name": "y0p92_x0p015_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.24,
+        "height_y": 0.92,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 33,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.06,
+          0.92
+        ],
+        [
+          0.41,
+          0.015,
+          0.92
+        ],
+        [
+          0.41,
+          0.09,
+          0.92
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        0.92
+      ],
+      "mid_yz": [
+        0.015,
+        0.92
+      ],
+      "name": "y0p92_x0p015_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.28,
+        "height_y": 0.92,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 34,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.06,
+          0.92
+        ],
+        [
+          0.45,
+          0.015,
+          0.92
+        ],
+        [
+          0.45,
+          0.09,
+          0.92
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        0.92
+      ],
+      "mid_yz": [
+        0.015,
+        0.92
+      ],
+      "name": "y0p92_x0p015_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.32,
+        "height_y": 0.92,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 35,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.06,
+          0.92
+        ],
+        [
+          0.49,
+          0.015,
+          0.92
+        ],
+        [
+          0.49,
+          0.09,
+          0.92
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        0.92
+      ],
+      "mid_yz": [
+        0.045,
+        0.92
+      ],
+      "name": "y0p92_x0p045_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.24,
+        "height_y": 0.92,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 36,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.03,
+          0.92
+        ],
+        [
+          0.41,
+          0.045,
+          0.92
+        ],
+        [
+          0.41,
+          0.12,
+          0.92
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        0.92
+      ],
+      "mid_yz": [
+        0.045,
+        0.92
+      ],
+      "name": "y0p92_x0p045_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.32,
+        "height_y": 0.92,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 37,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.03,
+          0.92
+        ],
+        [
+          0.49,
+          0.045,
+          0.92
+        ],
+        [
+          0.49,
+          0.12,
+          0.92
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        0.92
+      ],
+      "mid_yz": [
+        0.075,
+        0.92
+      ],
+      "name": "y0p92_x0p075_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.24,
+        "height_y": 0.92,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 38,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          0.0,
+          0.92
+        ],
+        [
+          0.41,
+          0.075,
+          0.92
+        ],
+        [
+          0.41,
+          0.15,
+          0.92
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        0.92
+      ],
+      "mid_yz": [
+        0.075,
+        0.92
+      ],
+      "name": "y0p92_x0p075_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.28,
+        "height_y": 0.92,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 39,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          0.0,
+          0.92
+        ],
+        [
+          0.45,
+          0.075,
+          0.92
+        ],
+        [
+          0.45,
+          0.15,
+          0.92
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        0.92
+      ],
+      "mid_yz": [
+        0.075,
+        0.92
+      ],
+      "name": "y0p92_x0p075_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.32,
+        "height_y": 0.92,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 40,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          0.0,
+          0.92
+        ],
+        [
+          0.49,
+          0.075,
+          0.92
+        ],
+        [
+          0.49,
+          0.15,
+          0.92
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        0.92
+      ],
+      "mid_yz": [
+        -0.015,
+        0.92
+      ],
+      "name": "y0p92_xm0p015_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.24,
+        "height_y": 0.92,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 41,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.09,
+          0.92
+        ],
+        [
+          0.41,
+          -0.015,
+          0.92
+        ],
+        [
+          0.41,
+          0.06,
+          0.92
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        0.92
+      ],
+      "mid_yz": [
+        -0.015,
+        0.92
+      ],
+      "name": "y0p92_xm0p015_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.28,
+        "height_y": 0.92,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 42,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.09,
+          0.92
+        ],
+        [
+          0.45,
+          -0.015,
+          0.92
+        ],
+        [
+          0.45,
+          0.06,
+          0.92
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        0.92
+      ],
+      "mid_yz": [
+        -0.015,
+        0.92
+      ],
+      "name": "y0p92_xm0p015_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.32,
+        "height_y": 0.92,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 43,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.09,
+          0.92
+        ],
+        [
+          0.49,
+          -0.015,
+          0.92
+        ],
+        [
+          0.49,
+          0.06,
+          0.92
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        0.92
+      ],
+      "mid_yz": [
+        -0.045,
+        0.92
+      ],
+      "name": "y0p92_xm0p045_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.24,
+        "height_y": 0.92,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 44,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.12,
+          0.92
+        ],
+        [
+          0.41,
+          -0.045,
+          0.92
+        ],
+        [
+          0.41,
+          0.03,
+          0.92
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        0.92
+      ],
+      "mid_yz": [
+        -0.045,
+        0.92
+      ],
+      "name": "y0p92_xm0p045_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.28,
+        "height_y": 0.92,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 45,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.12,
+          0.92
+        ],
+        [
+          0.45,
+          -0.045,
+          0.92
+        ],
+        [
+          0.45,
+          0.03,
+          0.92
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        0.92
+      ],
+      "mid_yz": [
+        -0.045,
+        0.92
+      ],
+      "name": "y0p92_xm0p045_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.32,
+        "height_y": 0.92,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 46,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.12,
+          0.92
+        ],
+        [
+          0.49,
+          -0.045,
+          0.92
+        ],
+        [
+          0.49,
+          0.03,
+          0.92
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        0.92
+      ],
+      "mid_yz": [
+        -0.075,
+        0.92
+      ],
+      "name": "y0p92_xm0p075_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.24,
+        "height_y": 0.92,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 47,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.15,
+          0.92
+        ],
+        [
+          0.41,
+          -0.075,
+          0.92
+        ],
+        [
+          0.41,
+          0.0,
+          0.92
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        0.92
+      ],
+      "mid_yz": [
+        -0.075,
+        0.92
+      ],
+      "name": "y0p92_xm0p075_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.28,
+        "height_y": 0.92,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 48,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        0.92
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.15,
+          0.92
+        ],
+        [
+          0.45,
+          -0.075,
+          0.92
+        ],
+        [
+          0.45,
+          0.0,
+          0.92
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        0.96
+      ],
+      "mid_yz": [
+        0.015,
+        0.96
+      ],
+      "name": "y0p96_x0p015_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.24,
+        "height_y": 0.96,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 49,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.06,
+          0.96
+        ],
+        [
+          0.41,
+          0.015,
+          0.96
+        ],
+        [
+          0.41,
+          0.09,
+          0.96
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        0.96
+      ],
+      "mid_yz": [
+        0.015,
+        0.96
+      ],
+      "name": "y0p96_x0p015_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.28,
+        "height_y": 0.96,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 50,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.06,
+          0.96
+        ],
+        [
+          0.45,
+          0.015,
+          0.96
+        ],
+        [
+          0.45,
+          0.09,
+          0.96
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        0.96
+      ],
+      "mid_yz": [
+        0.015,
+        0.96
+      ],
+      "name": "y0p96_x0p015_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.32,
+        "height_y": 0.96,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 51,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.06,
+          0.96
+        ],
+        [
+          0.49,
+          0.015,
+          0.96
+        ],
+        [
+          0.49,
+          0.09,
+          0.96
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        0.96
+      ],
+      "mid_yz": [
+        0.045,
+        0.96
+      ],
+      "name": "y0p96_x0p045_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.24,
+        "height_y": 0.96,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 52,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.03,
+          0.96
+        ],
+        [
+          0.41,
+          0.045,
+          0.96
+        ],
+        [
+          0.41,
+          0.12,
+          0.96
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        0.96
+      ],
+      "mid_yz": [
+        0.045,
+        0.96
+      ],
+      "name": "y0p96_x0p045_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.28,
+        "height_y": 0.96,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 53,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.03,
+          0.96
+        ],
+        [
+          0.45,
+          0.045,
+          0.96
+        ],
+        [
+          0.45,
+          0.12,
+          0.96
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        0.96
+      ],
+      "mid_yz": [
+        0.045,
+        0.96
+      ],
+      "name": "y0p96_x0p045_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.32,
+        "height_y": 0.96,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 54,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.03,
+          0.96
+        ],
+        [
+          0.49,
+          0.045,
+          0.96
+        ],
+        [
+          0.49,
+          0.12,
+          0.96
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        0.96
+      ],
+      "mid_yz": [
+        0.075,
+        0.96
+      ],
+      "name": "y0p96_x0p075_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.24,
+        "height_y": 0.96,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 55,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          0.0,
+          0.96
+        ],
+        [
+          0.41,
+          0.075,
+          0.96
+        ],
+        [
+          0.41,
+          0.15,
+          0.96
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        0.96
+      ],
+      "mid_yz": [
+        0.075,
+        0.96
+      ],
+      "name": "y0p96_x0p075_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.28,
+        "height_y": 0.96,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 56,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          0.0,
+          0.96
+        ],
+        [
+          0.45,
+          0.075,
+          0.96
+        ],
+        [
+          0.45,
+          0.15,
+          0.96
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        0.96
+      ],
+      "mid_yz": [
+        0.075,
+        0.96
+      ],
+      "name": "y0p96_x0p075_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.32,
+        "height_y": 0.96,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 57,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          0.0,
+          0.96
+        ],
+        [
+          0.49,
+          0.075,
+          0.96
+        ],
+        [
+          0.49,
+          0.15,
+          0.96
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        0.96
+      ],
+      "mid_yz": [
+        -0.015,
+        0.96
+      ],
+      "name": "y0p96_xm0p015_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.24,
+        "height_y": 0.96,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 58,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.09,
+          0.96
+        ],
+        [
+          0.41,
+          -0.015,
+          0.96
+        ],
+        [
+          0.41,
+          0.06,
+          0.96
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        0.96
+      ],
+      "mid_yz": [
+        -0.015,
+        0.96
+      ],
+      "name": "y0p96_xm0p015_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.28,
+        "height_y": 0.96,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 59,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.09,
+          0.96
+        ],
+        [
+          0.45,
+          -0.015,
+          0.96
+        ],
+        [
+          0.45,
+          0.06,
+          0.96
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        0.96
+      ],
+      "mid_yz": [
+        -0.015,
+        0.96
+      ],
+      "name": "y0p96_xm0p015_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.32,
+        "height_y": 0.96,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 60,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.09,
+          0.96
+        ],
+        [
+          0.49,
+          -0.015,
+          0.96
+        ],
+        [
+          0.49,
+          0.06,
+          0.96
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        0.96
+      ],
+      "mid_yz": [
+        -0.045,
+        0.96
+      ],
+      "name": "y0p96_xm0p045_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.24,
+        "height_y": 0.96,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 61,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.12,
+          0.96
+        ],
+        [
+          0.41,
+          -0.045,
+          0.96
+        ],
+        [
+          0.41,
+          0.03,
+          0.96
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        0.96
+      ],
+      "mid_yz": [
+        -0.045,
+        0.96
+      ],
+      "name": "y0p96_xm0p045_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.28,
+        "height_y": 0.96,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 62,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.12,
+          0.96
+        ],
+        [
+          0.45,
+          -0.045,
+          0.96
+        ],
+        [
+          0.45,
+          0.03,
+          0.96
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        0.96
+      ],
+      "mid_yz": [
+        -0.045,
+        0.96
+      ],
+      "name": "y0p96_xm0p045_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.32,
+        "height_y": 0.96,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 63,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.12,
+          0.96
+        ],
+        [
+          0.49,
+          -0.045,
+          0.96
+        ],
+        [
+          0.49,
+          0.03,
+          0.96
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        0.96
+      ],
+      "mid_yz": [
+        -0.075,
+        0.96
+      ],
+      "name": "y0p96_xm0p075_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.24,
+        "height_y": 0.96,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 64,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.15,
+          0.96
+        ],
+        [
+          0.41,
+          -0.075,
+          0.96
+        ],
+        [
+          0.41,
+          0.0,
+          0.96
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        0.96
+      ],
+      "mid_yz": [
+        -0.075,
+        0.96
+      ],
+      "name": "y0p96_xm0p075_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.28,
+        "height_y": 0.96,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 65,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.15,
+          0.96
+        ],
+        [
+          0.45,
+          -0.075,
+          0.96
+        ],
+        [
+          0.45,
+          0.0,
+          0.96
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        0.96
+      ],
+      "mid_yz": [
+        -0.075,
+        0.96
+      ],
+      "name": "y0p96_xm0p075_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.32,
+        "height_y": 0.96,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 66,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        0.96
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.15,
+          0.96
+        ],
+        [
+          0.49,
+          -0.075,
+          0.96
+        ],
+        [
+          0.49,
+          0.0,
+          0.96
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        1.0
+      ],
+      "mid_yz": [
+        0.015,
+        1.0
+      ],
+      "name": "y1_x0p015_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.24,
+        "height_y": 1.0,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 67,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.06,
+          1.0
+        ],
+        [
+          0.41,
+          0.015,
+          1.0
+        ],
+        [
+          0.41,
+          0.09,
+          1.0
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        1.0
+      ],
+      "mid_yz": [
+        0.015,
+        1.0
+      ],
+      "name": "y1_x0p015_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.28,
+        "height_y": 1.0,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 68,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.06,
+          1.0
+        ],
+        [
+          0.45,
+          0.015,
+          1.0
+        ],
+        [
+          0.45,
+          0.09,
+          1.0
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        1.0
+      ],
+      "mid_yz": [
+        0.015,
+        1.0
+      ],
+      "name": "y1_x0p015_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.32,
+        "height_y": 1.0,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 69,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.06,
+          1.0
+        ],
+        [
+          0.49,
+          0.015,
+          1.0
+        ],
+        [
+          0.49,
+          0.09,
+          1.0
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        1.0
+      ],
+      "mid_yz": [
+        0.045,
+        1.0
+      ],
+      "name": "y1_x0p045_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.24,
+        "height_y": 1.0,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 70,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.03,
+          1.0
+        ],
+        [
+          0.41,
+          0.045,
+          1.0
+        ],
+        [
+          0.41,
+          0.12,
+          1.0
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        1.0
+      ],
+      "mid_yz": [
+        0.045,
+        1.0
+      ],
+      "name": "y1_x0p045_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.28,
+        "height_y": 1.0,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 71,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.03,
+          1.0
+        ],
+        [
+          0.45,
+          0.045,
+          1.0
+        ],
+        [
+          0.45,
+          0.12,
+          1.0
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        1.0
+      ],
+      "mid_yz": [
+        0.045,
+        1.0
+      ],
+      "name": "y1_x0p045_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.32,
+        "height_y": 1.0,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 72,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.03,
+          1.0
+        ],
+        [
+          0.49,
+          0.045,
+          1.0
+        ],
+        [
+          0.49,
+          0.12,
+          1.0
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        1.0
+      ],
+      "mid_yz": [
+        0.075,
+        1.0
+      ],
+      "name": "y1_x0p075_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.24,
+        "height_y": 1.0,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 73,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          0.0,
+          1.0
+        ],
+        [
+          0.41,
+          0.075,
+          1.0
+        ],
+        [
+          0.41,
+          0.15,
+          1.0
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        1.0
+      ],
+      "mid_yz": [
+        0.075,
+        1.0
+      ],
+      "name": "y1_x0p075_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.28,
+        "height_y": 1.0,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 74,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          0.0,
+          1.0
+        ],
+        [
+          0.45,
+          0.075,
+          1.0
+        ],
+        [
+          0.45,
+          0.15,
+          1.0
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        1.0
+      ],
+      "mid_yz": [
+        0.075,
+        1.0
+      ],
+      "name": "y1_x0p075_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.32,
+        "height_y": 1.0,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 75,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          0.0,
+          1.0
+        ],
+        [
+          0.49,
+          0.075,
+          1.0
+        ],
+        [
+          0.49,
+          0.15,
+          1.0
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        1.0
+      ],
+      "mid_yz": [
+        -0.015,
+        1.0
+      ],
+      "name": "y1_xm0p015_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.24,
+        "height_y": 1.0,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 76,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.09,
+          1.0
+        ],
+        [
+          0.41,
+          -0.015,
+          1.0
+        ],
+        [
+          0.41,
+          0.06,
+          1.0
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        1.0
+      ],
+      "mid_yz": [
+        -0.015,
+        1.0
+      ],
+      "name": "y1_xm0p015_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.28,
+        "height_y": 1.0,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 77,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.09,
+          1.0
+        ],
+        [
+          0.45,
+          -0.015,
+          1.0
+        ],
+        [
+          0.45,
+          0.06,
+          1.0
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        1.0
+      ],
+      "mid_yz": [
+        -0.015,
+        1.0
+      ],
+      "name": "y1_xm0p015_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.32,
+        "height_y": 1.0,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 78,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.09,
+          1.0
+        ],
+        [
+          0.49,
+          -0.015,
+          1.0
+        ],
+        [
+          0.49,
+          0.06,
+          1.0
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        1.0
+      ],
+      "mid_yz": [
+        -0.045,
+        1.0
+      ],
+      "name": "y1_xm0p045_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.28,
+        "height_y": 1.0,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 79,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.12,
+          1.0
+        ],
+        [
+          0.45,
+          -0.045,
+          1.0
+        ],
+        [
+          0.45,
+          0.03,
+          1.0
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        1.0
+      ],
+      "mid_yz": [
+        -0.045,
+        1.0
+      ],
+      "name": "y1_xm0p045_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.32,
+        "height_y": 1.0,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 80,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.12,
+          1.0
+        ],
+        [
+          0.49,
+          -0.045,
+          1.0
+        ],
+        [
+          0.49,
+          0.03,
+          1.0
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        1.0
+      ],
+      "mid_yz": [
+        -0.075,
+        1.0
+      ],
+      "name": "y1_xm0p075_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.24,
+        "height_y": 1.0,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 81,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.15,
+          1.0
+        ],
+        [
+          0.41,
+          -0.075,
+          1.0
+        ],
+        [
+          0.41,
+          0.0,
+          1.0
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        1.0
+      ],
+      "mid_yz": [
+        -0.075,
+        1.0
+      ],
+      "name": "y1_xm0p075_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.28,
+        "height_y": 1.0,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 82,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.15,
+          1.0
+        ],
+        [
+          0.45,
+          -0.075,
+          1.0
+        ],
+        [
+          0.45,
+          0.0,
+          1.0
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        1.0
+      ],
+      "mid_yz": [
+        -0.075,
+        1.0
+      ],
+      "name": "y1_xm0p075_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.32,
+        "height_y": 1.0,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 83,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        1.0
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.15,
+          1.0
+        ],
+        [
+          0.49,
+          -0.075,
+          1.0
+        ],
+        [
+          0.49,
+          0.0,
+          1.0
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        1.04
+      ],
+      "mid_yz": [
+        0.015,
+        1.04
+      ],
+      "name": "y1p04_x0p015_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.24,
+        "height_y": 1.04,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 84,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.06,
+          1.04
+        ],
+        [
+          0.41,
+          0.015,
+          1.04
+        ],
+        [
+          0.41,
+          0.09,
+          1.04
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        1.04
+      ],
+      "mid_yz": [
+        0.015,
+        1.04
+      ],
+      "name": "y1p04_x0p015_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.28,
+        "height_y": 1.04,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 85,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.06,
+          1.04
+        ],
+        [
+          0.45,
+          0.015,
+          1.04
+        ],
+        [
+          0.45,
+          0.09,
+          1.04
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.09,
+        1.04
+      ],
+      "mid_yz": [
+        0.015,
+        1.04
+      ],
+      "name": "y1p04_x0p015_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.015,
+        "constraint_z": 0.32,
+        "height_y": 1.04,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 86,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.06,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.06,
+          1.04
+        ],
+        [
+          0.49,
+          0.015,
+          1.04
+        ],
+        [
+          0.49,
+          0.09,
+          1.04
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        1.04
+      ],
+      "mid_yz": [
+        0.045,
+        1.04
+      ],
+      "name": "y1p04_x0p045_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.24,
+        "height_y": 1.04,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 87,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.03,
+          1.04
+        ],
+        [
+          0.41,
+          0.045,
+          1.04
+        ],
+        [
+          0.41,
+          0.12,
+          1.04
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        1.04
+      ],
+      "mid_yz": [
+        0.045,
+        1.04
+      ],
+      "name": "y1p04_x0p045_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.28,
+        "height_y": 1.04,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 88,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.03,
+          1.04
+        ],
+        [
+          0.45,
+          0.045,
+          1.04
+        ],
+        [
+          0.45,
+          0.12,
+          1.04
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.12,
+        1.04
+      ],
+      "mid_yz": [
+        0.045,
+        1.04
+      ],
+      "name": "y1p04_x0p045_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.045,
+        "constraint_z": 0.32,
+        "height_y": 1.04,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 89,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.03,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.03,
+          1.04
+        ],
+        [
+          0.49,
+          0.045,
+          1.04
+        ],
+        [
+          0.49,
+          0.12,
+          1.04
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        1.04
+      ],
+      "mid_yz": [
+        0.075,
+        1.04
+      ],
+      "name": "y1p04_x0p075_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.24,
+        "height_y": 1.04,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 90,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          0.0,
+          1.04
+        ],
+        [
+          0.41,
+          0.075,
+          1.04
+        ],
+        [
+          0.41,
+          0.15,
+          1.04
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        1.04
+      ],
+      "mid_yz": [
+        0.075,
+        1.04
+      ],
+      "name": "y1p04_x0p075_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.28,
+        "height_y": 1.04,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 91,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          0.0,
+          1.04
+        ],
+        [
+          0.45,
+          0.075,
+          1.04
+        ],
+        [
+          0.45,
+          0.15,
+          1.04
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.15,
+        1.04
+      ],
+      "mid_yz": [
+        0.075,
+        1.04
+      ],
+      "name": "y1p04_x0p075_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": 0.075,
+        "constraint_z": 0.32,
+        "height_y": 1.04,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 92,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        0.0,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          0.0,
+          1.04
+        ],
+        [
+          0.49,
+          0.075,
+          1.04
+        ],
+        [
+          0.49,
+          0.15,
+          1.04
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        1.04
+      ],
+      "mid_yz": [
+        -0.015,
+        1.04
+      ],
+      "name": "y1p04_xm0p015_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.24,
+        "height_y": 1.04,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 93,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.09,
+          1.04
+        ],
+        [
+          0.41,
+          -0.015,
+          1.04
+        ],
+        [
+          0.41,
+          0.06,
+          1.04
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        1.04
+      ],
+      "mid_yz": [
+        -0.015,
+        1.04
+      ],
+      "name": "y1p04_xm0p015_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.28,
+        "height_y": 1.04,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 94,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.09,
+          1.04
+        ],
+        [
+          0.45,
+          -0.015,
+          1.04
+        ],
+        [
+          0.45,
+          0.06,
+          1.04
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.06,
+        1.04
+      ],
+      "mid_yz": [
+        -0.015,
+        1.04
+      ],
+      "name": "y1p04_xm0p015_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.015,
+        "constraint_z": 0.32,
+        "height_y": 1.04,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 95,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.09,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.09,
+          1.04
+        ],
+        [
+          0.49,
+          -0.015,
+          1.04
+        ],
+        [
+          0.49,
+          0.06,
+          1.04
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        1.04
+      ],
+      "mid_yz": [
+        -0.045,
+        1.04
+      ],
+      "name": "y1p04_xm0p045_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.24,
+        "height_y": 1.04,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 96,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.12,
+          1.04
+        ],
+        [
+          0.41,
+          -0.045,
+          1.04
+        ],
+        [
+          0.41,
+          0.03,
+          1.04
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        1.04
+      ],
+      "mid_yz": [
+        -0.045,
+        1.04
+      ],
+      "name": "y1p04_xm0p045_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.28,
+        "height_y": 1.04,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 97,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.12,
+          1.04
+        ],
+        [
+          0.45,
+          -0.045,
+          1.04
+        ],
+        [
+          0.45,
+          0.03,
+          1.04
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.03,
+        1.04
+      ],
+      "mid_yz": [
+        -0.045,
+        1.04
+      ],
+      "name": "y1p04_xm0p045_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.045,
+        "constraint_z": 0.32,
+        "height_y": 1.04,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 98,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.12,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.12,
+          1.04
+        ],
+        [
+          0.49,
+          -0.045,
+          1.04
+        ],
+        [
+          0.49,
+          0.03,
+          1.04
+        ]
+      ],
+      "wall_x": 0.49
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        1.04
+      ],
+      "mid_yz": [
+        -0.075,
+        1.04
+      ],
+      "name": "y1p04_xm0p075_w0p15_z0p41",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.24,
+        "height_y": 1.04,
+        "wall_z": 0.41,
+        "width_x": 0.15
+      },
+      "prior_id": 99,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.41,
+          -0.15,
+          1.04
+        ],
+        [
+          0.41,
+          -0.075,
+          1.04
+        ],
+        [
+          0.41,
+          0.0,
+          1.04
+        ]
+      ],
+      "wall_x": 0.41
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        1.04
+      ],
+      "mid_yz": [
+        -0.075,
+        1.04
+      ],
+      "name": "y1p04_xm0p075_w0p15_z0p45",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.28,
+        "height_y": 1.04,
+        "wall_z": 0.45,
+        "width_x": 0.15
+      },
+      "prior_id": 100,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.45,
+          -0.15,
+          1.04
+        ],
+        [
+          0.45,
+          -0.075,
+          1.04
+        ],
+        [
+          0.45,
+          0.0,
+          1.04
+        ]
+      ],
+      "wall_x": 0.45
+    },
+    {
+      "accepted_variant": "right_arm_g1_direct_from_raw_line_default_return",
+      "axis": "horizontal",
+      "constraint_frames": [
+        100,
+        140,
+        179
+      ],
+      "direction": "left_to_right",
+      "edge_case": true,
+      "end_yz": [
+        0.0,
+        1.04
+      ],
+      "mid_yz": [
+        -0.075,
+        1.04
+      ],
+      "name": "y1p04_xm0p075_w0p15_z0p49",
+      "patch_params": {
+        "brush_offset_z": 0.17,
+        "center_x": -0.075,
+        "constraint_z": 0.32,
+        "height_y": 1.04,
+        "wall_z": 0.49,
+        "width_x": 0.15
+      },
+      "prior_id": 101,
+      "review_status": "accepted",
+      "risk_tag": "unknown",
+      "start_yz": [
+        -0.15,
+        1.04
+      ],
+      "stroke_span_m": 0.15,
+      "wall_points_xyz": [
+        [
+          0.49,
+          -0.15,
+          1.04
+        ],
+        [
+          0.49,
+          -0.075,
+          1.04
+        ],
+        [
+          0.49,
+          0.0,
+          1.04
+        ]
+      ],
+      "wall_x": 0.49
+    }
+  ],
+  "schema_version": 1,
+  "source_npz": "/project/huyue/src/TrajGen/sample/Wall_Brush_102_Accepted_20260625/wall_brush_102_prior_references_dreamcontrol_staged250_visual_source_v1.npz",
+  "source_npz_sha256": "6b0226d1fac563631d313a5474cf848130d1fc467910dac4d81534ebac8fa335",
+  "stage_frame_ranges": {
+    "active_stroke": [
+      100,
+      179
+    ],
+    "approach": [
+      50,
+      99
+    ],
+    "recover": [
+      180,
+      219
+    ],
+    "stand_prefix": [
+      0,
+      49
+    ],
+    "stand_suffix": [
+      220,
+      249
+    ]
+  }
+}

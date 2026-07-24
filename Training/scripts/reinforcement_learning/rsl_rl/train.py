@@ -27,6 +27,18 @@ parser.add_argument("--task", type=str, default=None, help="Name of the task.")
 parser.add_argument("--seed", type=int, default=None, help="Seed used for the environment")
 parser.add_argument("--max_iterations", type=int, default=5000, help="RL Policy training iterations.")
 parser.add_argument(
+    "--no_init_at_random_ep_len",
+    action="store_true",
+    default=False,
+    help="Start rollouts at episode phase zero instead of randomizing initial episode lengths.",
+)
+parser.add_argument(
+    "--freeze_obs_normalization",
+    action="store_true",
+    default=False,
+    help="Keep resumed actor/critic observation-normalization statistics fixed during training.",
+)
+parser.add_argument(
     "--reset_optimizer_on_resume",
     action="store_true",
     default=False,
@@ -111,6 +123,8 @@ except ImportError:
 from isaaclab_rl.rsl_rl import RslRlOnPolicyRunnerCfg, RslRlVecEnvWrapper
 
 import isaaclab_tasks  # noqa: F401
+if args_cli.task and "Wall-Brush" in args_cli.task:
+    import isaaclab_tasks.manager_based.interactive_motion_tracking.g1  # noqa: F401
 from isaaclab_tasks.utils import get_checkpoint_path
 from isaaclab_tasks.utils.hydra import hydra_task_config
 
@@ -197,6 +211,24 @@ def _set_actor_action_std(runner: OnPolicyRunner, action_std: float):
     print(f"[INFO]: Resumed actor action std reset to {action_std}.")
 
 
+def _freeze_observation_normalizers(runner: OnPolicyRunner):
+    """Stop resumed normalizer statistics from drifting while retaining normalization."""
+    frozen = []
+    for model_name in ("actor", "critic"):
+        model = getattr(runner.alg, model_name, None)
+        normalizer = getattr(model, "obs_normalizer", None)
+        count = getattr(normalizer, "count", None)
+        if normalizer is None or count is None:
+            continue
+        frozen_count = int(count.item())
+        normalizer.until = frozen_count
+        frozen.append(f"{model_name}={frozen_count}")
+
+    if not frozen:
+        raise RuntimeError("--freeze_obs_normalization requested, but no observation normalizers were found.")
+    print(f"[INFO]: Froze resumed observation normalizers at counts: {', '.join(frozen)}")
+
+
 @hydra_task_config(args_cli.task, "rsl_rl_cfg_entry_point")
 def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agent_cfg: RslRlOnPolicyRunnerCfg):
     """Train with RSL-RL agent."""
@@ -233,6 +265,8 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     if agent_cfg.run_name:
         log_dir += f"_{agent_cfg.run_name}"
     log_dir = os.path.join(log_root_path, log_dir)
+    init_at_random_ep_len = not args_cli.no_init_at_random_ep_len
+    print(f"[INFO]: RSL-RL init_at_random_ep_len={init_at_random_ep_len}")
 
     # create isaac environment
     env = gym.make(args_cli.task, cfg=env_cfg, render_mode="rgb_array" if args_cli.video else None)
@@ -288,15 +322,22 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             runner.load(resume_path)
         if args_cli.resume_action_std is not None:
             _set_actor_action_std(runner, args_cli.resume_action_std)
+        if args_cli.freeze_obs_normalization:
+            _freeze_observation_normalizers(runner)
 
     # dump the configuration into log-directory
     dump_yaml(os.path.join(log_dir, "params", "env.yaml"), env_cfg)
     dump_yaml(os.path.join(log_dir, "params", "agent.yaml"), agent_cfg)
     dump_pickle(os.path.join(log_dir, "params", "env.pkl"), env_cfg)
     dump_pickle(os.path.join(log_dir, "params", "agent.pkl"), agent_cfg)
+    os.makedirs(os.path.join(log_dir, "params"), exist_ok=True)
+    with open(os.path.join(log_dir, "params", "init_at_random_ep_len.txt"), "w", encoding="utf-8") as file:
+        file.write(f"{init_at_random_ep_len}\n")
+    with open(os.path.join(log_dir, "params", "freeze_obs_normalization.txt"), "w", encoding="utf-8") as file:
+        file.write(f"{args_cli.freeze_obs_normalization}\n")
     # import pdb; pdb.set_trace()
     # run training
-    runner.learn(num_learning_iterations=agent_cfg.max_iterations, init_at_random_ep_len=True)
+    runner.learn(num_learning_iterations=agent_cfg.max_iterations, init_at_random_ep_len=init_at_random_ep_len)
 
     # close the simulator
     env.close()

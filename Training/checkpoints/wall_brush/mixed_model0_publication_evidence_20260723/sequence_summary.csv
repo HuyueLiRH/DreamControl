@@ -1,0 +1,7 @@
+category,sequence_count,broad_chain_success_rate,strict_chain_success_rate,no_handoff_reset_rate,smooth_handoff_chain_rate,mean_max_action_jump_l2
+HHH,5,0.2,0.2,1,0.2,3.9669235706329347
+HVH,5,0.4,0,1,0,8.574591565132142
+HVHVHV,5,0,0,1,0,13.749013137817382
+VHV,5,0.4,0,1,0,2.738538646697998
+VVV,5,0.8,0.4,1,0.2,0.7723925709724426
+random6,5,0,0,1,0,14.791653442382813

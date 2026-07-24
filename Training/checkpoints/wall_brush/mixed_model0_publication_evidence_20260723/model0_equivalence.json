@@ -1,0 +1,9 @@
+{
+  "actor_exact_match": true,
+  "actor_key_count": 13,
+  "actor_max_abs_difference": 0.0,
+  "original_checkpoint": "/project/huyue/src/DreamControl/Training/logs/rsl_rl/g1/mixed_clean_commanded_two_teacher_dagger_epsfixed_round1_20260710/model_0.pt",
+  "original_sha256": "64e5b0b7bf092b2b3b60e31cd6f7c361cd989cfa54a4a22822ff751ae5ce023d",
+  "reproduced_checkpoint": "/project/huyue/logs/wall_brush/publication_matrix_v2_20260723/full/seed_42/round1/model_0.pt",
+  "reproduced_sha256": "1c5c112ccbe582b8d81264aedd46fab476df3da79eadd8ddf839e5a1d73c9f7e"
+}
